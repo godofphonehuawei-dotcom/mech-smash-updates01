@@ -1,9 +1,9 @@
 {
   "version": "1.2.3",
-  "gameVersion": "1.2.0",
+  "gameVersion": "1.2.3",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "5dcd5433dd689c96470cc6fb093ca9b0b34206161d701c099b2df2b085a34306",
-  "releaseNotes": "เพิ่มระบบห้อง CO-OP ตั้งชื่อห้องและตั้งรหัสผ่าน จำกัดผู้เล่นรวมเจ้าของห้องสูงสุด 4 คน",
+  "gameSha256": "4c6fa0b546889997e87f7d9b80e89383f17fb77b364aec5dbc2569301187c2d1",
+  "releaseNotes": "แก้ระบบอัปเดตให้เกมเวอร์ชันเก่าตรวจพบและดาวน์โหลดตัวเกมใหม่ พร้อมระบบห้อง CO-OP ตั้งชื่อห้องและตั้งรหัสผ่าน สูงสุด 4 คน",
   "patches": [
     {
       "id": "full-game-updater-1",
