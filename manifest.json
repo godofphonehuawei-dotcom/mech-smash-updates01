@@ -1,9 +1,9 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "gameVersion": "1.2.0",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
   "gameSha256": "cdec9460eedb8e7b5183265a7fb1a26d6e69cf0d589944da2d46747a854e80f0",
-  "releaseNotes": "แก้ปุ่มกลับจากโรงซ่อมหุ่นให้แสดงและกดออกได้ พร้อมรองรับเกมเก่าผ่านระบบแพตช์อัตโนมัติ",
+  "releaseNotes": "แก้ตัวเลือกปุ่มกลับโรงซ่อมหุ่นให้ตรงกับคลาสจริง ทำให้ปุ่มกลับแสดงในหน้าโรงซ่อม",
   "patches": [
     {
       "id": "full-game-updater-1",
@@ -11,9 +11,9 @@
       "sha256": "7207c5bef65476fd3b72cc8c9624532ae4c21db46c93bcbf7c829f266d72b7ea"
     },
     {
-      "id": "workshop-exit-fix-1.2.1",
+      "id": "workshop-exit-fix-1.2.2",
       "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/workshop-exit-fix.mjs",
-      "sha256": "76d9d96565435a75f900b6c7bd2c6b838ce0e124a0dc8e9554e5e6c891c52d35"
+      "sha256": "21a0966125556e1beb9ccdeb3fc48078fe9b837bb6a53b605b0ba5268d2bf517"
     }
   ]
 }
