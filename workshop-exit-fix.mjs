@@ -1,5 +1,5 @@
 export default function(api) {
-  const back = Array.from(document.querySelectorAll('#over > .tb'))
+  const back = Array.from(document.querySelectorAll('#over > .nb'))
     .find(button => button.textContent.trim().startsWith('← กลับ'));
   if (back) {
     const pages = new Set((back.dataset.p || '').split(/\s+/).filter(Boolean));
