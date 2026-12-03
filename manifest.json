@@ -2,7 +2,7 @@
   "version": "1.2.4",
   "gameVersion": "1.2.4",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "44c838b270fc02f47fad892e8a6ed39cf8ee0029782becb6f86e0fe1472121a7",
+  "gameSha256": "e348cb974b82d446907c4560a7e31dd361337f43312f883ed81be34e6dce852c",
   "releaseNotes": "แก้ปุ่มเริ่มเกมบน Android ให้ตอบสนองด้วย click event และปรับการเปิดเต็มจอให้ไม่ขัดขวางการเริ่มเกม",
   "patches": [
     {
