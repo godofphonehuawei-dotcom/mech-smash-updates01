@@ -1,9 +1,9 @@
 {
-  "version": "1.2.3",
-  "gameVersion": "1.2.3",
+  "version": "1.2.4",
+  "gameVersion": "1.2.4",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "4c6fa0b546889997e87f7d9b80e89383f17fb77b364aec5dbc2569301187c2d1",
-  "releaseNotes": "แก้ระบบอัปเดตให้เกมเวอร์ชันเก่าตรวจพบและดาวน์โหลดตัวเกมใหม่ พร้อมระบบห้อง CO-OP ตั้งชื่อห้องและตั้งรหัสผ่าน สูงสุด 4 คน",
+  "gameSha256": "44c838b270fc02f47fad892e8a6ed39cf8ee0029782becb6f86e0fe1472121a7",
+  "releaseNotes": "แก้ปุ่มเริ่มเกมบน Android ให้ตอบสนองด้วย click event และปรับการเปิดเต็มจอให้ไม่ขัดขวางการเริ่มเกม",
   "patches": [
     {
       "id": "full-game-updater-1",
