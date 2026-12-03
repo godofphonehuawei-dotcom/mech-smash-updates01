@@ -471,7 +471,7 @@ $('g10').onpointerdown=e=>{e.preventDefault();const c=COST*9;if(S2.scrap<c){$('g
  selT=hi;$('gr').style.color=TIERS[hi].c;$('gr').textContent='ได้: '+got.map(i=>TIERS[i].n).join(', ')+(ref?' (ซ้ำคืน '+ref+' Scrap)':'');sv();ui()};
 // Mobile-safe start: use the synthesized click event instead of pointerdown.
 // preventDefault() on pointerdown can suppress click activation in some Android WebViews.
-go.addEventListener('click',e=>{
+$('go').addEventListener('click',e=>{
  e.preventDefault();
  try{
   if(!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches)goFS(true);
