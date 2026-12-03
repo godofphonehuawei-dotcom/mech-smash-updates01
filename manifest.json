@@ -2,13 +2,13 @@
   "version": "1.2.0",
   "gameVersion": "1.2.0",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "e1b1c7bd61d51f822962fe30cb1978be07ebe96fd27fb065eb9d9d00c2ab9c94",
+  "gameSha256": "cdec9460eedb8e7b5183265a7fb1a26d6e69cf0d589944da2d46747a854e80f0",
   "releaseNotes": "เพิ่มตัวอัปเดตเกมเต็มรูปแบบ: แจ้งเตือนเมื่อมีเวอร์ชันใหม่ ปิดหน้าต่างได้ และเก็บเซฟเดิม",
   "patches": [
     {
       "id": "full-game-updater-1",
       "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/full-game-updater.mjs",
-      "sha256": "c6deddca8fbf47b1e5aa71439b90e13bab9d29ff13225a40e18245259c2cfbc8"
+      "sha256": "7207c5bef65476fd3b72cc8c9624532ae4c21db46c93bcbf7c829f266d72b7ea"
     }
   ]
 }
