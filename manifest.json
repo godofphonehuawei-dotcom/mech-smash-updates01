@@ -1,9 +1,9 @@
 {
-  "version": "1.2.2",
+  "version": "1.2.3",
   "gameVersion": "1.2.0",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "cdec9460eedb8e7b5183265a7fb1a26d6e69cf0d589944da2d46747a854e80f0",
-  "releaseNotes": "แก้ตัวเลือกปุ่มกลับโรงซ่อมหุ่นให้ตรงกับคลาสจริง ทำให้ปุ่มกลับแสดงในหน้าโรงซ่อม",
+  "gameSha256": "5dcd5433dd689c96470cc6fb093ca9b0b34206161d701c099b2df2b085a34306",
+  "releaseNotes": "เพิ่มระบบห้อง CO-OP ตั้งชื่อห้องและตั้งรหัสผ่าน จำกัดผู้เล่นรวมเจ้าของห้องสูงสุด 4 คน",
   "patches": [
     {
       "id": "full-game-updater-1",
