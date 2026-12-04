@@ -1,0 +1,40 @@
+name: Validate MECH SMASH online update
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'manifest.json'
+      - 'patches/**'
+      - '.github/workflows/validate-game-update.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check patch JavaScript syntax
+        run: node --check patches/skibidi-event-v140.mjs
+      - name: Verify manifest and patch checksum
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          const patch = manifest.patches.find(p => p.id === 'skibidi-event-v140');
+          if (!patch) throw new Error('Skibidi patch missing from manifest');
+          const code = fs.readFileSync(patch.url, 'utf8').replace(/\\s+$/, '');
+          const actual = crypto.createHash('sha256').update(code, 'utf8').digest('hex');
+          if (actual !== patch.sha256) throw new Error('Patch checksum mismatch: ' + actual);
+          console.log('Manifest v' + manifest.version + ' · patch SHA-256 verified');
+          NODE
