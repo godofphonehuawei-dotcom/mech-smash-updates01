@@ -1396,7 +1396,7 @@ async function thumb(c){if(thumbs[c.id])return thumbs[c.id];try{const T=TH();if(
  const m=await model(c);m.rotation.y=-.5;SC.add(m);TR.render(SC,CM);SC.remove(m);m.rotation.y=0;return thumbs[c.id]=TR.domElement.toDataURL()}catch(e){return''}}
 function gold(m,on){const T=TH();m.traverse(q=>{if(!q.isMesh)return;if(!q.userData.o)q.userData.o=Array.isArray(q.material)?q.material:q.material.clone();const a=q.userData.o;const f=x=>{if(!on)return x;const y=x.clone();y.color&&y.color.set(0xffc233);y.metalness=.9;y.roughness=.25;y.map=null;y.vertexColors=false;y.needsUpdate=true;return y};q.material=Array.isArray(a)?a.map(f):f(a)})}
 async function viewer(c){const T=TH();VW.innerHTML='';VW.style.display='flex';const r=new T.WebGLRenderer({antialias:true,alpha:true});const W=Math.min(innerWidth-20,420),H=Math.min(innerHeight*.62,520);r.setSize(W,H);r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;const s=stage(r);
- VW.innerHTML=`<b style='color:${GR[c.g].c}'>${c.th} · ${GR[c.g].n}</b>`;VW.appendChild(r.domElement);
+ VW.innerHTML=`<b style='color:#ffffff;font-size:20px'>${c.th}</b>`;VW.appendChild(r.domElement);
  const info=document.createElement('div');info.style.cssText='text-align:center;font-size:13px;max-width:420px';VW.appendChild(info);
  const row=document.createElement('div');row.style.cssText='display:flex;gap:8px';VW.appendChild(row);
  const cl=document.createElement('button');cl.className='skbtn';cl.textContent='ปิด';row.appendChild(cl);
@@ -1412,19 +1412,19 @@ function pickFiles(){const i=document.createElement('input');i.type='file';i.acc
  if(n){for(const c of SK)if(c.glb&&c.fake){delete cache[c.id];delete thumbs[c.id]}toast('บันทึกโมเดล '+n+' ไฟล์แล้ว เปิดดูใหม่ได้เลย');paint()}else toast('ชื่อไฟล์ไม่ตรงกับตัวละครในอีเวนต์')};i.click()}
 
 /* ---------- screens ---------- */
-function card(c,o){const d=document.createElement('div'),own=st.own[c.id],col=GR[c.g].c;d.className='skc'+(o.lock&&!own?' lock':'')+(c.g==='SSS'?' glow':'');d.style.borderColor=col;d.style.setProperty('--g',col);
- d.innerHTML=`<img alt=''><div style='color:${col};font-weight:700'>${c.th}</div><small>${o.sub}</small>`;
+function card(c,o){const d=document.createElement('div'),own=st.own[c.id],col='#63738a';d.className='skc'+(o.lock&&!own?' lock':'');d.style.borderColor=col;
+ d.innerHTML=`<img alt=''><div style='color:#fff;font-weight:700'>${c.th}</div><small>${o.sub}</small>`;
  thumb(c).then(u=>{d.firstChild.src=u});d.onclick=()=>{if(o.lock&&!own){toast('ยังไม่มีตัวนี้');return}viewer(c)};return d}
 function paint(){$('skc').textContent='🚽 '+st.tc;$('t1').className=tab===1?'on':'';$('t2').className=tab===2?'on':'';$('skr').style.display=tab===1?'flex':'none';const b=$('skb');b.innerHTML='';
  if(tab===1){const h=document.createElement('div');h.style.cssText='font-size:12px;opacity:.85;margin-bottom:8px;line-height:1.6';
-  h.innerHTML=`อัตราสุ่ม: R ${(SK.filter(c=>c.g==='R').reduce((a,c)=>a+c.rt,0)).toFixed(1)}% · C 27% · S 7.5% · SSS 0.7%<br>ไม่มีการันตีหรือตัวบังคับออก<br>กดที่ตัวละครเพื่อดูโมเดล 3D หมุนได้`;b.appendChild(h);
-  for(const g of['SSS','S','C','R']){const t=document.createElement('div');t.style.cssText=`color:${GR[g].c};margin:8px 0 4px;font-weight:700`;t.textContent='เกรด '+g;b.appendChild(t);const gr=document.createElement('div');gr.className='skg';SK.filter(c=>c.g===g).forEach(c=>gr.appendChild(card(c,{sub:c.rt+'%'})));b.appendChild(gr)}
+  h.innerHTML=`อัตราสุ่มรายตัวละคร · ไม่มีเกรด · ไม่มีการันตีหรือตัวบังคับออก<br>กดที่ตัวละครเพื่อดูโมเดล 3D หมุนได้`;b.appendChild(h);
+  const gr=document.createElement('div');gr.className='skg';SK.forEach(c=>gr.appendChild(card(c,{sub:c.rt+'%'})));b.appendChild(gr);
   const dv=document.createElement('button');dv.className='skbtn';dv.style.cssText='margin-top:14px;width:100%;opacity:.6';dv.textContent='🛠 +1000 Toilet Coin (ทดสอบ · ชั่วคราวจนกว่าโหมดอีเวนต์เสร็จ)';dv.onclick=()=>{st.tc+=1000;sv();paint()};b.appendChild(dv)}
  else{const gr=document.createElement('div');gr.className='skg';SK.forEach(c=>gr.appendChild(card(c,{lock:1,sub:c.g==='SSS'&&st.own[c.id]?'★'.repeat(st.star[c.id]||0)+'☆'.repeat(5-(st.star[c.id]||0)):st.own[c.id]?'มีแล้ว':'🔒'})));b.appendChild(gr)}}
 function result(out){const b=$('skb');b.innerHTML='';const gr=document.createElement('div');gr.className='skg';
  out.forEach((o,k)=>{const d=card(o.ch,{sub:o.kind==='new'?'✨ NEW!':o.kind==='star'?'★ ดาว +1 ('+st.star[o.ch.id]+'/5)':'ซ้ำ +'+o.amt+' 🚽'});d.classList.add('skp');d.style.animationDelay=k*.1+'s';gr.appendChild(d)});b.appendChild(gr);
  const ok=document.createElement('button');ok.className='skbtn';ok.style.cssText='margin-top:12px;width:100%';ok.textContent='ตกลง';ok.onclick=paint;b.appendChild(ok);
- if(out.some(o=>o.ch.g==='SSS'))toast('🎉 ได้ SSS!')}
+ if(out.some(o=>['xspk','xcam','xtv'].includes(o.ch.id)))toast('🎉 ได้ตัวละครพิเศษ!')}
 })();
 
 </script>
