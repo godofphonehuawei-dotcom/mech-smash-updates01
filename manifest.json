@@ -2,8 +2,8 @@
   "version": "1.2.4",
   "gameVersion": "1.2.4",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "2c000895f16b5fa585ccaef578bcfdf907bec79e452d460a1011f1d9ae72153f",
-  "releaseNotes": "แก้บั๊ก Cannot access 'go' before initialization โดยผูก click handler ผ่าน $('go') หลังจากปุ่มถูกประกาศ",
+  "gameSha256": "7dd7e2b0c445ad039206d738738e1b6577af9136314bf54ac9a5d10db0336e8d",
+  "releaseNotes": "เพิ่ม Combat Juice: เอฟเฟกต์ HIT, แฟลช และแรงสั่นเมื่อโจมตีโดน",
   "patches": [
     {
       "id": "full-game-updater-1",
@@ -14,6 +14,11 @@
       "id": "workshop-exit-fix-1.2.2",
       "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/workshop-exit-fix.mjs",
       "sha256": "21a0966125556e1beb9ccdeb3fc48078fe9b837bb6a53b605b0ba5268d2bf517"
+    },
+    {
+      "id": "combat-juice",
+      "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/patches/combat-juice.mjs",
+      "sha256": "68c119aa8cf489a817ce6874916da763a0fb456c7c9975f7778bcd54fbdcb028"
     }
   ]
 }
