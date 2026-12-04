@@ -2,10 +2,10 @@ package com.godofphonehuaweidotcom.mechsmash;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.webkit.WebChromeClient;
-import android.webkit.WebResourceError;
-import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -14,26 +14,47 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.graphics.Color;
 import android.view.Gravity;
+import org.json.JSONObject;
+import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.MessageDigest;
 
 public class MainActivity extends Activity {
-    private static final String GAME_URL =
-        "https://godofphonehuawei-dotcom.github.io/mech-smash-updates01/";
+    private static final String BASE_URL = "https://godofphonehuawei-dotcom.github.io/mech-smash-updates01/";
+    private static final String MANIFEST_URL = "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json";
+    private static final String ASSET_VERSION = "1.4.5";
     private WebView webView;
-    private LinearLayout errorPanel;
+    private TextView status;
+    private Button updateButton;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private File gameFile;
+    private volatile boolean checking = false;
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().getDecorView().setSystemUiVisibility(
-            View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
-            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
-            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-        );
-
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.BLACK);
-
+        LinearLayout bar = new LinearLayout(this);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(12, 4, 12, 4);
+        bar.setBackgroundColor(Color.rgb(8, 19, 34));
+        status = new TextView(this);
+        status.setText("MECH SMASH 1.4.5 • พร้อมเล่น");
+        status.setTextColor(Color.WHITE);
+        status.setTextSize(12);
+        bar.addView(status, new LinearLayout.LayoutParams(0, 42, 1));
+        updateButton = new Button(this);
+        updateButton.setText("ตรวจอัปเดต");
+        updateButton.setTextSize(11);
+        updateButton.setOnClickListener(v -> checkForUpdate());
+        bar.addView(updateButton, new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, 42));
+        root.addView(bar);
         webView = new WebView(this);
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -44,69 +65,151 @@ public class MainActivity extends Activity {
         settings.setSupportMultipleWindows(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-
         webView.setWebChromeClient(new WebChromeClient());
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                errorPanel.setVisibility(View.GONE);
-                webView.setVisibility(View.VISIBLE);
-            }
-
-            @Override
-            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame()) showOffline();
-            }
-        });
-
-        errorPanel = new LinearLayout(this);
-        errorPanel.setOrientation(LinearLayout.VERTICAL);
-        errorPanel.setGravity(Gravity.CENTER);
-        errorPanel.setPadding(32, 32, 32, 32);
-        errorPanel.setBackgroundColor(Color.rgb(12, 16, 28));
-        TextView message = new TextView(this);
-        message.setText("ไม่สามารถเชื่อมต่อ MECH SMASH ได้\nตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง");
-        message.setTextColor(Color.WHITE);
-        message.setTextSize(18);
-        message.setGravity(Gravity.CENTER);
-        Button retry = new Button(this);
-        retry.setText("ลองอีกครั้ง");
-        retry.setOnClickListener(v -> loadGame());
-        errorPanel.addView(message);
-        errorPanel.addView(retry);
-        errorPanel.setVisibility(View.GONE);
-
+        webView.setWebViewClient(new WebViewClient());
         root.addView(webView, new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        root.addView(errorPanel, new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
-        loadGame();
+        gameFile = new File(getFilesDir(), "game/index.html");
+        try {
+            if (!gameFile.exists()) copyBundledGame();
+            loadInstalledGame();
+        } catch (Exception e) {
+            status.setText("เปิดเกมไม่สำเร็จ: " + e.getMessage());
+        }
+        checkForUpdate();
     }
 
-    private void loadGame() {
-        errorPanel.setVisibility(View.GONE);
-        webView.setVisibility(View.VISIBLE);
-        webView.loadUrl(GAME_URL);
+    private void copyBundledGame() throws Exception {
+        File dir = gameFile.getParentFile();
+        if (!dir.exists() && !dir.mkdirs()) throw new IOException("สร้างโฟลเดอร์เกมไม่ได้");
+        File temp = new File(dir, "index.html.tmp");
+        try (InputStream in = getAssets().open("game/index.html");
+             OutputStream out = new FileOutputStream(temp)) {
+            byte[] buffer = new byte[16384]; int n;
+            while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+        }
+        if (!temp.renameTo(gameFile)) throw new IOException("ติดตั้งไฟล์เกมเริ่มต้นไม่ได้");
     }
 
-    private void showOffline() {
-        webView.setVisibility(View.GONE);
-        errorPanel.setVisibility(View.VISIBLE);
+    private String readGame() throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        try (InputStream in = new FileInputStream(gameFile)) {
+            byte[] b = new byte[16384]; int n;
+            while ((n = in.read(b)) != -1) out.write(b, 0, n);
+        }
+        return out.toString("UTF-8");
     }
 
-    @Override
-    public void onBackPressed() {
+    private void loadInstalledGame() throws Exception {
+        webView.loadDataWithBaseURL(BASE_URL, readGame(), "text/html", "UTF-8", null);
+        status.setText("MECH SMASH • เกมในเครื่อง");
+    }
+
+    private String requestText(String address) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(address).openConnection();
+        c.setConnectTimeout(12000); c.setReadTimeout(20000);
+        c.setRequestProperty("Cache-Control", "no-cache");
+        try {
+            int code = c.getResponseCode();
+            if (code < 200 || code >= 300) throw new IOException("HTTP " + code);
+            try (InputStream in = c.getInputStream(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                byte[] b = new byte[16384]; int n;
+                while ((n = in.read(b)) != -1) out.write(b, 0, n);
+                return out.toString("UTF-8");
+            }
+        } finally { c.disconnect(); }
+    }
+
+    private String sha256(File f) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        try (InputStream in = new FileInputStream(f)) {
+            byte[] b = new byte[16384]; int n;
+            while ((n = in.read(b)) != -1) md.update(b, 0, n);
+        }
+        StringBuilder s = new StringBuilder();
+        for (byte v : md.digest()) s.append(String.format("%02x", v & 0xff));
+        return s.toString();
+    }
+
+    private void downloadAndInstall(String address, String expectedHash) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(address).openConnection();
+        c.setConnectTimeout(15000); c.setReadTimeout(45000);
+        c.setRequestProperty("Cache-Control", "no-cache");
+        File temp = new File(gameFile.getParentFile(), "index.html.download");
+        try {
+            int code = c.getResponseCode();
+            if (code < 200 || code >= 300) throw new IOException("ดาวน์โหลดไม่สำเร็จ HTTP " + code);
+            try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(temp)) {
+                byte[] b = new byte[16384]; int n;
+                while ((n = in.read(b)) != -1) out.write(b, 0, n);
+            }
+        } finally { c.disconnect(); }
+        if (!sha256(temp).equalsIgnoreCase(expectedHash)) {
+            temp.delete(); throw new IOException("ตรวจสอบ SHA-256 ไม่ผ่าน");
+        }
+        File backup = new File(gameFile.getParentFile(), "index.html.previous");
+        if (gameFile.exists() && !gameFile.renameTo(backup)) {
+            temp.delete(); throw new IOException("สำรองไฟล์เกมเดิมไม่ได้");
+        }
+        if (!temp.renameTo(gameFile)) {
+            if (backup.exists()) backup.renameTo(gameFile);
+            throw new IOException("บันทึกอัปเดตไม่สำเร็จ");
+        }
+        if (backup.exists()) backup.delete();
+    }
+
+    private int compareVersion(String a, String b) {
+        String[] x = a.split("\\."), y = b.split("\\.");
+        for (int i = 0; i < Math.max(x.length, y.length); i++) {
+            int p = i < x.length ? parsePart(x[i]) : 0;
+            int q = i < y.length ? parsePart(y[i]) : 0;
+            if (p != q) return Integer.compare(p, q);
+        }
+        return 0;
+    }
+    private int parsePart(String s) {
+        try { return Integer.parseInt(s.replaceAll("[^0-9].*$", "")); }
+        catch (Exception e) { return 0; }
+    }
+
+    private void checkForUpdate() {
+        if (checking) return;
+        checking = true;
+        updateButton.setEnabled(false);
+        status.setText("กำลังตรวจสอบอัปเดต…");
+        new Thread(() -> {
+            try {
+                JSONObject m = new JSONObject(requestText(MANIFEST_URL));
+                String remote = m.optString("gameVersion", "");
+                String url = m.optString("gameUrl", "");
+                String hash = m.optString("gameSha256", "");
+                if (remote.isEmpty() || url.isEmpty() || hash.isEmpty())
+                    throw new IOException("Manifest ยังไม่มีข้อมูลไฟล์เกมครบ");
+                if (compareVersion(remote, ASSET_VERSION) > 0) {
+                    downloadAndInstall(url, hash);
+                    main.post(() -> {
+                        try { loadInstalledGame(); status.setText("อัปเดตเกมเป็น " + remote + " สำเร็จ"); }
+                        catch (Exception e) { status.setText("เปิดเกมหลังอัปเดตไม่สำเร็จ"); }
+                    });
+                } else {
+                    main.post(() -> status.setText("MECH SMASH " + ASSET_VERSION + " • ล่าสุดแล้ว"));
+                }
+            } catch (Exception e) {
+                main.post(() -> status.setText("ออฟไลน์/ตรวจอัปเดตไม่ได้ • ใช้เกมในเครื่อง"));
+            } finally {
+                checking = false;
+                main.post(() -> updateButton.setEnabled(true));
+            }
+        }, "mech-smash-updater").start();
+    }
+
+    @Override public void onBackPressed() {
         if (webView != null && webView.canGoBack()) webView.goBack();
         else super.onBackPressed();
     }
-
-    @Override
-    protected void onDestroy() {
-        if (webView != null) {
-            webView.destroy();
-            webView = null;
-        }
+    @Override protected void onDestroy() {
+        if (webView != null) { webView.destroy(); webView = null; }
         super.onDestroy();
     }
 }
