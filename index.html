@@ -803,7 +803,7 @@ function animP(dt){if(!POSE||!mech)return;const Z=POSE,m=mech,k=Z.k;Z.t+=dt/(HS>
  else if(k==='saw'){st(m.armL,-1.5,-.35);st(m.armR,-1.5,.35);if(m.a3)st(m.a3,-1.5,.8);m.torso.rotation.y=Math.sin(u*Math.PI*(Z.d>2?7:3))*1.2;if(m.saws)m.saws.forEach(d=>{d.visible=true;d.rotation.x+=45*dt});if(Math.random()<.6)spark(P.x+Math.sin(P.face)*3,2.5,P.z+Math.cos(P.face)*3,0xffd0a0,3,12)}
  fxP(k,u,Z);if(u>=1)endPose()}
 const _hk=hk;hk=function(n,dt){_hk(n,dt);try{animP(dt)}catch(e){POSE=null}};
-const ANI={14:{skill:'cannon',skill2:'slash',ult:'charge',ult2:'cannon'},15:{skill:'slash',skill2:'spin',ult:'charge',ult2:'spin'},16:{skill:'slam',skill2:'cannon',ult:'charge',ult2:'slam'},17:{skill:'slam',skill2:'slam',ult:'charge',ult2:'spin'},18:{skill:'slash',skill2:'slash',ult:'charge',ult2:'whip'},19:{skill:'slash',skill2:'spin',ult:'charge',ult2:'slash'},20:{skill:'cannon',skill2:'slash',ult:'charge',ult2:'cannon'},21:{skill:'slam',skill2:'slam',ult:'charge',ult2:'slam'},22:{skill:'slash',skill2:'cannon',ult:'charge',ult2:'cannon'},23:{skill:'saw',skill2:'spin',ult:'saw',ult2:'spin'},24:{skill:'cannon',skill2:'whip',ult:'charge',ult2:'whip'}},DUR={skill:1,skill2:1.2,ult:3,ult2:2.6},DEF={skill:'slam',skill2:'slash',ult:'charge',ult2:'spin'};
+const ANI={33:{skill:'slash',skill2:'spin',ult:'charge',ult2:'cannon'},34:{skill:'cannon',skill2:'slam',ult:'charge',ult2:'slam'},35:{skill:'slash',skill2:'whip',ult:'charge',ult2:'spin'},14:{skill:'cannon',skill2:'slash',ult:'charge',ult2:'cannon'},15:{skill:'slash',skill2:'spin',ult:'charge',ult2:'spin'},16:{skill:'slam',skill2:'cannon',ult:'charge',ult2:'slam'},17:{skill:'slam',skill2:'slam',ult:'charge',ult2:'spin'},18:{skill:'slash',skill2:'slash',ult:'charge',ult2:'whip'},19:{skill:'slash',skill2:'spin',ult:'charge',ult2:'slash'},20:{skill:'cannon',skill2:'slash',ult:'charge',ult2:'cannon'},21:{skill:'slam',skill2:'slam',ult:'charge',ult2:'slam'},22:{skill:'slash',skill2:'cannon',ult:'charge',ult2:'cannon'},23:{skill:'saw',skill2:'spin',ult:'saw',ult2:'spin'},24:{skill:'cannon',skill2:'whip',ult:'charge',ult2:'whip'}},DUR={skill:1,skill2:1.2,ult:3,ult2:2.6},DEF={skill:'slam',skill2:'slash',ult:'charge',ult2:'spin'};
 for(const f of['skill','skill2']){const o=act[f],k=f==='skill'?'skcd':'sk2';act[f]=function(){const b=P[k];o.apply(this,arguments);if(P[k]>b){pose((ANI[TI]||DEF)[f],DUR[f]);epic(hx(TIERS[TI].c),SX[TI]?4:2,1);snd('skill');fxSend(f);if(UNI[TI])UNI[TI][f==='skill'?0:1](P.face,TIERS[TI].d,hx(TIERS[TI].c))}}}
 for(const f of['ult','ult2']){const o=act[f];act[f]=function(){const pu=P[f]||0;o.apply(this,arguments);if(pu>=100&&(P[f]||0)<100){if(f==='ult')KC1=0;else KC2=0;snd('ult');fxSend(f);pose((ANI[TI]||DEF)[f],f==='ult'?(TI===23?3.4:TI===22?2.4:DUR[f]):DUR[f]);if(!SX[TI]||!SX[TI][f==='ult'?'u1':'u2'])return;const c=hx(TIERS[TI].c);grand(c,GD[TI][f==='ult'?0:1],GT[TI][f==='ult'?0:1]);flash('#fff',.8);for(let k=0;k<14;k++)TM.push({t:.3+k*.25,f:()=>{flare(P.x+rnd(-6,6),rnd(1,8),P.z+rnd(-6,6),rnd(8,16),c,.35);spark(P.x+rnd(-5,5),rnd(1,5),P.z+rnd(-5,5),c,12,16);if(k%3===0)bolt(P.x+rnd(-8,8),P.z+rnd(-8,8),c)}})}}}
 SX[23].s1=function(f,fx,fz,d){for(let i=0;i<5;i++)TM.push({t:.1+i*.2,f:()=>{arc(f+(i%2?.6:-.6),8,0xff2a4a);strike(8,1.8*d,16,-2,0xff2a4a);spark(P.x+fx*4,2.5,P.z+fz*4,0xffd0a0,14,16);shake=.7}})};
@@ -1050,11 +1050,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
  $('hp').classList.toggle('low',P.hp<P.max*.3)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!over&&!paused)togglePause(true)});
 
-window.MECH_SMASH_APP_VERSION='1.4.8';
+window.MECH_SMASH_APP_VERSION='1.5.1';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='1.4.8';
+ const BASE_VERSION='1.5.1';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'',checkOnStart:false};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -1121,7 +1121,7 @@ function mkJaeger(ti0){const q=TIERS[ti0],id=q.id,g=new T.Group(),W=q.W,Rd=q.R,D
  (X[id]||(()=>{}))();
  bx(torso,.5,.4,.5,D,0,1.8,0);bx(g,1.4,.45,1,D,0,1.7,0);armL.rotation.x=-.3;armR.rotation.x=-.6;
  if(q.r>=3)glow(torso,0,1.2,-.8,3+q.r,GL);if(q.r>=7){for(const s of[-1,1])bx(torso,.35,1.1,.35,GL,s*1.6,2.4,0,GL);bx(torso,1.4,.12,1.4,GL,0,3.2,0,GL)}
- g.scale.setScalar(1.05+q.r*.03);g.traverse(m=>{if(m.isMesh&&m.material.metalness!==undefined){m.material.metalness=.6;m.material.roughness=.32}});return{g,legL,legR,armL,armR,torso}}
+ g.scale.setScalar((1.05+q.r*.03)*(q.skibidi?.9:1));if(q.skibidi)g.position.y=.14;g.traverse(m=>{if(m.isMesh&&m.material.metalness!==undefined){m.material.metalness=.6;m.material.roughness=.32}});return{g,legL,legR,armL,armR,torso}}
 for(const q of TIERS){if(q&&q.ev&&IDS[q.m])q.id=IDS[q.m]}
 const _m=mkMech;
 mkMech=function(a,b){const q=TIERS[a];if(q&&q.ev&&q.id){try{const j=mkJaeger(a);j.saws=[];
@@ -1678,6 +1678,9 @@ hk=function(n,dt){_hk(n,dt);try{
 }catch(e){}};
 
 /* helpers */
+// SSS phase-4 has its own IIFE, so define its visual helpers locally.
+function shock(x,z,c,R,dur){ring(x,z,R,c);flare(x,1.2,z,Math.max(3,R*.8),c,.25)}
+function dome(x,z,c,R,dur){ring(x,z,R*.65,c);ring(x,z,R,c);flare(x,1.5,z,Math.max(4,R*.55),c,.3)}
 const sd=(f,s,o)=>[P.x+Math.cos(f)*s*o,P.z-Math.sin(f)*s*o];
 const pct=(e,p,min)=>Math.max(min,(e.ty===4?.03:p)*(e.mh||e.hp));
 function grav(x,z,reach,to,t){for(const e of alive()){if(e.ty===4)continue;const p=e.g.position,dx=p.x-P.x,dz=p.z-P.z;if(Math.hypot(dx,dz)>reach)continue;const ex=p.x-x,ez=p.z-z,n=Math.hypot(ex,ez)||1;p.x=x+ex/n*Math.min(n,to);p.z=z+ez/n*Math.min(n,to);e.stun=Math.max(e.stun||0,t)}}
