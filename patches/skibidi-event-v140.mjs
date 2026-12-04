@@ -135,7 +135,8 @@ export default function(api){
    for(let k=0;k<6;k++)add(g,new T.BoxGeometry(.18,.6,.18),glow,(k-2.5)*.38,3.1,-1.1);
   }
   if(ty!==1&&ty!==3&&ty!==4){for(const side of [-1,1]){const leg=new T.Group();leg.position.set(side*.55,.5,0);g.add(leg);legs.push(leg);add(leg,new T.BoxGeometry(.35,.9,.4),dark,0,-.25,0)}}
-  while(arms.length<2){const a=new T.Group();a.position.set(arms.length?1.15:-1.15,1.9,0);g.add(a);add(a,new T.BoxGeometry(.38,1.2,.42),rim,0,-.5,0);arms.push(a)}\n  while(legs.length<2){const l=new T.Group();l.position.set(legs.length?.5:-.5,.45,0);g.add(l);add(l,new T.BoxGeometry(.38,.8,.48),dark,0,-.2,0);legs.push(l)}\n  if(ty===4)g.scale.setScalar(2.3);else if(ty===2)g.scale.setScalar(1.2);else g.scale.setScalar(ty===1?1.25:1);
+  while(arms.length<2){const a=new T.Group();a.position.set(arms.length?1.15:-1.15,1.9,0);g.add(a);add(a,new T.BoxGeometry(.38,1.2,.42),rim,0,-.5,0);arms.push(a)}
+  while(legs.length<2){const l=new T.Group();l.position.set(legs.length?.5:-.5,.45,0);g.add(l);add(l,new T.BoxGeometry(.38,.8,.48),dark,0,-.2,0);legs.push(l)}\n  if(ty===4)g.scale.setScalar(2.3);else if(ty===2)g.scale.setScalar(1.2);else g.scale.setScalar(ty===1?1.25:1);
   e.g=g;e.parts=parts;e.arms=arms;e.legs=legs;e.tail=null;e.cry=null;e.ph=0;
   e.bossName=ty===4?(api.gameState.mode&&api.gameState.mode.n==='Skibidi Very Hard'?'G-Toilet':'Chief Scientist Mech'):e.bossName;
   e.bossColor=ty===4?0xff3030:e.bossColor;
