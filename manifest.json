@@ -1,6 +1,6 @@
 {
-  "version": "1.4.8",
-  "releaseNotes": "MECH SMASH 1.4.8: แก้ระบบอัปเดตแพตช์สำหรับ APK และเพิ่มการรองรับโค้ดลับ",
+  "version": "1.4.9",
+  "releaseNotes": "MECH SMASH 1.4.9: แก้การดึงไฟล์แพตช์โค้ดลับด้วย URL ใหม่เพื่อหลีกเลี่ยงแคชเก่า",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -29,11 +29,11 @@
     },
     {
       "id": "secret-code-tt12038-v148",
-      "url": "patches/secret-code-tt12038-v148.mjs",
+      "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/patches/secret-code-tt12038-v148.mjs?rev=8f0eeeef660d0ca9b78f9aa440a434dffce11e77",
       "sha256": "c08cb44cc3a7861f05e8e9f51f353ac2e9c14f5b18be82f49498aa79e29245b5"
     }
   ],
-  "gameVersion": "1.4.8",
+  "gameVersion": "1.4.9",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
   "gameSha256": "0ae02e20a4691f84d3ac46eb7f4a80e3735946adae40c67da63b742e7cfeaa9c"
 }
