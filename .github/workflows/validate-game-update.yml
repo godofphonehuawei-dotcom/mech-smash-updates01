@@ -24,7 +24,10 @@ jobs:
         with:
           node-version: '20'
       - name: Check patch JavaScript syntax
-        run: node --check patches/skibidi-event-v140.mjs
+        run: |
+          node --check patches/skibidi-event-v140.mjs
+          node --check patches/skibidi-systems-v141-dev.mjs
+          ! grep -q 'setModelFactory' patches/skibidi-systems-v141-dev.mjs
       - name: Verify manifest and patch checksum
         run: |
           node <<'NODE'
