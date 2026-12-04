@@ -1,6 +1,6 @@
 {
-  "version": "1.4.7",
-  "releaseNotes": "MECH SMASH 1.4.7: เพิ่มเนื้อหา Sewer Event และปรับปรุงระบบแลกรางวัล พร้อมคงแพตช์เดิม",
+  "version": "1.4.8",
+  "releaseNotes": "MECH SMASH 1.4.8: แก้ระบบอัปเดตแพตช์สำหรับ APK และเพิ่มการรองรับโค้ดลับ",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -26,9 +26,14 @@
       "id": "gacha-no-pity-v138",
       "url": "patches/gacha-no-pity-v138.mjs",
       "sha256": "1c7113c46cf3d49f8cf9b96988d926ee15d5d1f7be09aeadff0ddddae1a2a667"
+    },
+    {
+      "id": "secret-code-tt12038-v148",
+      "url": "patches/secret-code-tt12038-v148.mjs",
+      "sha256": "c0c8db0e8e046f9efc1d0840973b7f30731532002641d49bcf4021704c4d29be"
     }
   ],
-  "gameVersion": "1.4.7",
+  "gameVersion": "1.4.8",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
   "gameSha256": "0ae02e20a4691f84d3ac46eb7f4a80e3735946adae40c67da63b742e7cfeaa9c"
 }
