@@ -689,7 +689,7 @@ setTimeout(()=>{if(!S2.name){pg('save');toast('ตั้งชื่อผู้
 // ===== EVENT BANNER / STARS / MATRIX REVEAL =====
 function applyStars(){for(const i of STAR)TIERS[i].d=TIERS[i].bd*(1+.2*(S2.lv[i]||0))}applyStars();
 function pickEv(){let r=Math.random()*100;const L=TIERS.slice(14);for(let k=0;k<L.length;k++){if(r<L[k].rt)return 14+k;r-=L[k].rt}return 14}
-function evRoll(n){if(window.DEV)S2.sand=999999;const c=n===1?50:500;if(S2.sand<c){toast('ทรายอีเวนต์ไม่พอ ('+c+')');return}S2.sand-=c;const out=[];
+function evRoll(n){if(window.MechSmashUpdateAPI?.eventRollOverride){return window.MechSmashUpdateAPI.eventRollOverride(n)}if(window.DEV)S2.sand=999999;const c=n===1?50:500;if(S2.sand<c){toast('ทรายอีเวนต์ไม่พอ ('+c+')');return}S2.sand-=c;const out=[];
  for(let k=0;k<n;k++){let i=0;for(const t in TH)S2.pity[t]=(S2.pity[t]||0)+1;const f=Object.keys(TH).find(t=>S2.pity[t]>=TH[t]);i=f?+f:pickEv();S2.pity[i]=0;
   const g=TIERS[i];let kind='new',amt=0;
   if(!S2.own[i]){S2.own[i]=1}
@@ -1048,7 +1048,12 @@ window.MECH_SMASH_APP_VERSION='1.2.4';
   modifyHit(enemy,damage){const out={damage,ultBonus:0,ult2Bonus:0};for(const fn of hitHooks.slice()){try{const v=fn({enemy,damage:out.damage,player:P});if(v&&Number.isFinite(v.damage))out.damage=v.damage;if(v&&Number.isFinite(v.ultBonus))out.ultBonus+=v.ultBonus;if(v&&Number.isFinite(v.ult2Bonus))out.ult2Bonus+=v.ult2Bonus}catch(e){console.error('[MECH SMASH hit hook]',e)}}return out},
   runFrameHooks(dt,now){for(const fn of frameHooks.slice()){try{fn({dt,now,save:S2,notify:api.notify,saveGame:sv})}catch(e){console.error(e)}}},
   get elements(){return {body:document.body,canvas:document.querySelector('canvas')}},
-  get gameState(){return {paused,over,wave:W,player:P,enemies:E,scene:S,camera:C,renderer:R}}
+  get gameState(){return {paused,over,wave:W,player:P,enemies:E,scene:S,camera:C,renderer:R,selectedIndex:TI,actions:act}},
+  get roster(){return {tiers:TIERS,skills:WP,stars:STAR,pity:TH,duplicate:SDUP,save:S2}},
+  get menu(){return {nav,overlay:ov}},
+  setModelFactory(fn){if(typeof fn!=='function')throw new TypeError('model factory must be a function');const original=mkMech;mkMech=function(i,b){return fn(i,b,original)}},
+  hitEnemy(e,damage,dx=0,dz=0,force=8){if(e&&!e.dead)hit(e,damage,dx,dz,force)},
+  get actions(){return act}
  };
  window.MechSmashUpdateAPI=api;
  const $id=id=>document.getElementById(id);
