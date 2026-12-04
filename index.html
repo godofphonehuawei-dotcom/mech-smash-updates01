@@ -1266,4 +1266,36 @@ if(btn){const old=btn.onclick;btn.onclick=function(ev){const c=(inp.value||'').t
 setInterval(fill,1500);setTimeout(fill,800);
 }catch(e){console.warn(e)}})();
 </script>
+
+<style>
+#msSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,24px);padding:24px;box-sizing:border-box;text-align:center;color:#fff;touch-action:manipulation;cursor:pointer;background:radial-gradient(ellipse at 50% 42%,rgba(13,45,76,.16),rgba(2,5,14,.72) 58%,rgba(0,0,0,.94)),linear-gradient(180deg,rgba(3,12,28,.22),rgba(0,0,0,.78))}
+#msSplash:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(67,190,255,.16) 48%,transparent 58%),repeating-linear-gradient(0deg,transparent 0 5px,rgba(120,190,255,.035) 6px 7px);pointer-events:none}
+#msSplash .msBrand{position:relative;font-size:clamp(42px,11vw,88px);font-weight:900;line-height:.92;letter-spacing:2px;color:#f4fbff;-webkit-text-stroke:2px #152e49;text-shadow:0 5px 0 #10223b,0 0 18px #38baff,0 0 44px #168bff}
+#msSplash .msTag{position:relative;font-size:clamp(13px,3vw,20px);letter-spacing:5px;color:#9bdcff;text-shadow:0 0 12px #008cff}
+#msSplash .msTap{position:relative;margin-top:clamp(35px,9vh,90px);padding:14px 34px;border:2px solid #8be4ff;border-radius:12px;background:linear-gradient(180deg,rgba(15,93,140,.85),rgba(4,27,56,.92));box-shadow:0 0 24px rgba(35,176,255,.55),inset 0 0 16px rgba(93,215,255,.2);font-size:clamp(20px,5vw,30px);font-weight:900;letter-spacing:3px;animation:msPulse 1.25s ease-in-out infinite}
+#msSplash .msFoot{position:relative;font-size:12px;letter-spacing:2px;color:rgba(220,240,255,.68)}
+@keyframes msPulse{50%{transform:scale(1.055);filter:brightness(1.35);box-shadow:0 0 36px rgba(35,176,255,.9)}}
+@media(prefers-reduced-motion:reduce){#msSplash .msTap{animation:none}}
+</style>
+<div id="msSplash" role="button" tabindex="0" aria-label="Tap to start MECH SMASH">
+ <div class="msTag">GIANT MECH BATTLE</div>
+ <div class="msBrand">MECH<br>SMASH</div>
+ <div class="msTap">▶ TAP TO START</div>
+ <div class="msFoot">ONLINE MODE · v1.3.1</div>
+</div>
+<script>
+(function(){
+ const splash=document.getElementById('msSplash');
+ if(!splash)return;
+ let started=false;
+ function enter(){
+  if(started)return;started=true;
+  splash.style.transition='opacity .35s ease';splash.style.opacity='0';
+  setTimeout(()=>{splash.remove();const startButton=document.getElementById('go');if(startButton)startButton.click();},350);
+ }
+ splash.addEventListener('pointerdown',e=>{e.preventDefault();enter();});
+ splash.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
+})();
+</script>
+
 </body></html>
