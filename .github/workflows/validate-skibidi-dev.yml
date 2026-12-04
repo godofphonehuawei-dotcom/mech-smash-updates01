@@ -6,6 +6,7 @@ on:
       - dev/skibidi-event-no-release
     paths:
       - 'patches/skibidi-event-v140.mjs'
+      - 'index.html'
       - '.github/workflows/validate-skibidi-dev.yml'
   workflow_dispatch:
 
