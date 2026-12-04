@@ -142,6 +142,30 @@ export default function(api){
  const nav=api.menu&&api.menu.nav;if(nav){const b=[...nav.querySelectorAll('button')].find(x=>x.textContent.includes('ตู้อีเวนต์'));if(b){b.innerHTML='🚽 SKIBIDI EVENT<small>กาชาตัวละคร · โมเดล 3D</small>';b.onclick=e=>{e.preventDefault();open()}}}
  // Enable the event-only Acid Striker telegraph; the main game's classic mode stays unchanged.
  api.skibidiAcidTelegraph=true;
+ // Build a light sewer-tunnel arena only while a Skibidi event mode is active.
+ let sewerStage=null;
+ function buildSewerStage(){
+  if(sewerStage)return sewerStage;
+  const scene=api.gameState.scene;sewerStage=new T.Group();sewerStage.visible=false;scene.add(sewerStage);
+  const steel=new T.MeshStandardMaterial({color:0x344653,metalness:.82,roughness:.32});
+  const rust=new T.MeshStandardMaterial({color:0x633d32,metalness:.55,roughness:.55});
+  const glow=new T.MeshStandardMaterial({color:0xff3434,emissive:0xff1616,emissiveIntensity:1.8});
+  const dim=new T.MeshStandardMaterial({color:0x172630,metalness:.65,roughness:.7});
+  const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;sewerStage.add(m);return m};
+  const floor=new T.Mesh(new T.RingGeometry(24,39,96),new T.MeshStandardMaterial({color:0x24323b,metalness:.72,roughness:.8,transparent:true,opacity:.48}));floor.rotation.x=-Math.PI/2;floor.position.y=.035;sewerStage.add(floor);
+  [7.5,10.5].forEach((y,k)=>add(new T.TorusGeometry(36,.28,10,96),k?rust:steel,0,y,0,Math.PI/2));
+  add(new T.TorusGeometry(34,.16,8,96),steel,0,3.2,0,Math.PI/2);
+  for(let k=0;k<24;k++){
+   const a=k*Math.PI/12,x=Math.cos(a)*36,z=Math.sin(a)*36;
+   add(new T.CylinderGeometry(.2,.25,10,8),k%3===0?rust:steel,x,5,z);
+   add(new T.BoxGeometry(1.4,.16,.55),dim,x,10.9,z,0,-a,0);
+   if(k%4===0){add(new T.SphereGeometry(.24,10,8),glow,x,9.6,z);const light=new T.PointLight(0xff3434,1.4,13);light.position.set(x,9.4,z);sewerStage.add(light)}
+   const grate=add(new T.BoxGeometry(.16,.08,7),dim,Math.cos(a)*31,.08,Math.sin(a)*31,0,-a,0);
+  }
+  for(let k=0;k<8;k++){const a=k*Math.PI/4,x=Math.cos(a)*29,z=Math.sin(a)*29;add(new T.CylinderGeometry(.32,.32,14,12),steel,x,3.5,z,0,0,Math.PI/2)}
+  return sewerStage;
+ }
+ api.onGameStart=(index,mode)=>{const g=buildSewerStage();g.visible=!!(mode&&/^Skibidi /.test(mode.n||''))};
  // Replace the arena enemies with recognizable fan-made Skibidi-style toilet silhouettes.
  api.setEnemyFactory((ty,original)=>{
   const e=original(ty),g=new T.Group(),parts=[],arms=[],legs=[];
