@@ -110,13 +110,7 @@ export default function(api){
   api.notify((R.skills[i].sk&&slot===1?R.skills[i].sk:slot===2?R.skills[i].s2:extra[i]?.s3n||'Skill')+'!');
   return true;
  }
- const prev=api.actions;
- prev.skill=()=>{if(gs().selectedIndex>=14)useSkill(1);else oldSkill()};
- const oldSkill=prev.skill;
- // Replace only Skibidi actions; legacy characters retain original handlers captured from current game.
- const legacy={skill:prev.skill,skill2:prev.skill2,skill3:prev.skill3,ult:prev.ult,ult2:prev.ult2};
- legacy.skill=window.__msLegacySkill||null;
- // Capture the original actions before our replacements through the core action object saved by the active 1.4.0 patch.
+ // Capture the active v1.4.0 handlers before replacing anything, preserving all non-Skibidi characters.
  const current=api.actions;
  const old={skill:current.skill,skill2:current.skill2,skill3:current.skill3,ult:current.ult,ult2:current.ult2};
  current.skill=function(){if(gs().selectedIndex>=14)useSkill(1);else old.skill()};
@@ -140,11 +134,11 @@ export default function(api){
   document.getElementById('msArchiveOpen').onclick=openArchive;document.getElementById('msArchiveClose').onclick=()=>archive.style.display='none';
   let busy=false;
   function waitTap(text,allowSkip=true){return new Promise(resolve=>{const sub=rev.querySelector('#msSub');sub.textContent=text;let done=false;const fn=()=>{if(done)return;done=true;rev.removeEventListener('click',fn);resolve()};rev.addEventListener('click',fn);if(allowSkip){const t=document.createElement('button');t.textContent='ข้าม';t.style.cssText='position:absolute;bottom:25px;right:22px;z-index:2';t.onclick=e=>{e.stopPropagation();fn()};rev.appendChild(t)}})}
-  async function cinematic(o,replay=false){const i=o.i,q=R.tiers[i],sss=i>=22,SClass=i>=19&&i<=21;rev.style.display='flex';rev.className='';rev.querySelector('#msCard').textContent='???';rev.querySelector('#msSub').textContent='';rev.querySelector('#msCard').style.borderColor='#fff';rev.querySelector('#msCard').style.color='#fff';
+  async function cinematic(o,replay=false){rev.onclick=null;const i=o.i,q=R.tiers[i],sss=i>=22,SClass=i>=19&&i<=21;rev.style.display='flex';rev.className='';rev.querySelector('#msCard').textContent='???';rev.querySelector('#msSub').textContent='';rev.querySelector('#msCard').style.borderColor='#fff';rev.querySelector('#msCard').style.color='#fff';
    const flash=document.createElement('div');flash.className='rarityFlash';flash.style.background=rarity[i-14]==='R'?'#fff':rarity[i-14]==='C'?'#45a9ff':rarity[i-14]==='S'?'#9b58ff':'#d78b3e';rev.appendChild(flash);await new Promise(r=>setTimeout(r,550));flash.remove();
    if(sss){rev.classList.add('sss');rev.querySelector('.toilet').style.display='none';const seen=!!S.sssSeen?.[i];if(!seen&&!replay){let cracks=0;while(cracks<5){rev.querySelector('#msSub').textContent='แตะเพื่อทำให้จอแตก '+(cracks+1)+'/5';await waitTap('แตะจอเพื่อทุบ!',false);cracks++}}else if(replay){await waitTap('แตะเพื่อเริ่ม Cinematic (แตะอีกครั้งเพื่อข้าม)',true)}
     const titles=['SPEAKER · RED CORE ANNIHILATION','CAMERA · MAXIMUM CORE FLAME','TV · THREE SCREENS CONVERGE'];const symbols=['🔊','🔨','📺'];rev.querySelector('#msCard').textContent=titles[i-22];rev.querySelector('#msCard').style.color=q.c;rev.querySelector('#msSub').textContent=symbols[i-22]+' SPECIAL REVEAL';await new Promise(r=>setTimeout(r,850));rev.querySelector('#msSub').textContent='แตะเพื่อไปต่อ';await waitTap('แตะเพื่อปิด',true);S.sssSeen=S.sssSeen||{};S.sssSeen[i]=1;save()
-   }else if(SClass){rev.querySelector('#msCard').textContent=q.m;rev.querySelector('#msCard').style.color=q.c;rev.querySelector('#msSub').textContent='TITAN ARRIVES';await new Promise(r=>setTimeout(r,4000));}
+   }else if(SClass){rev.querySelector('#msCard').textContent=q.m;rev.querySelector('#msCard').style.color=q.c;rev.querySelector('#msSub').textContent='TITAN ARRIVES · แตะเพื่อข้าม';await waitTap('แตะเพื่อข้าม',true)}
    rev.querySelector('#msCard').textContent=q.m;rev.querySelector('#msCard').style.color=q.c;rev.querySelector('#msSub').textContent=o.result==='NEW'?'✨ ตัวละครใหม่!':o.result==='STAR'?'★ ได้ชิ้นส่วนดาว +1':'ซ้ำ · ได้ทราย +'+(o.refund||0);if(!sss&&!SClass)await new Promise(r=>setTimeout(r,600));await waitTap('แตะเพื่อดูใบถัดไป',true);rev.style.display='none';
   }
   async function roll(n){if(busy)return;const cost=n===10?500:50;if((S.sand||0)<cost){api.notify('ทรายไม่พอ ต้องใช้ '+cost);return}busy=true;S.sand-=cost;const out=[];
