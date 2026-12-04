@@ -84,7 +84,7 @@ export default function(api){
  function pick(indices){let sum=indices.reduce((a,i)=>a+weights[i-14],0),r=Math.random()*sum;for(const i of indices){r-=weights[i-14];if(r<0)return i}return indices[indices.length-1]}
  function roll(n){const cost=n===10?500:50;if((S.sand||0)<cost){api.notify('ทรายไม่พอ ต้องใช้ '+cost);return}S.sand-=cost;const out=[];let last=14;
   for(let k=0;k<n;k++){[22,23,24].forEach(i=>S.pity[i]=(S.pity[i]||0)+1);let i;
-   if(S.pity[22]>=280)i=22;else if(S.pity[23]>=300)i=23;else if(S.pity[24]>=370)i=24;else if(k===9&&last<16)i=pick([16,17,18,19,20,21,22,23,24]);else i=pick([14,15,16,17,18,19,20,21,22,23,24]);
+   if(S.pity[22]>=280)i=22;else if(S.pity[23]>=300)i=23;else if(S.pity[24]>=370)i=24;else if(k===9)i=pick([16,17,18,19,20,21,22,23,24]);else i=pick([14,15,16,17,18,19,20,21,22,23,24]);
    if(i>=22)S.pity[i]=0;let result='NEW',refund=0;
    if(S.own[i]){if(i>=22){if((S.lv[i]||0)+(S.bk[i]||0)<5){S.bk[i]=(S.bk[i]||0)+1;result='STAR'}else{refund=200;S.sand+=refund;result='SAND'}}else{refund=i<16?5:i<19?10:25;S.sand+=refund;result='SAND'}}else S.own[i]=1;
    out.push({i,result,refund});last=i;
