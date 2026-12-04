@@ -1,6 +1,6 @@
 {
-  "version": "1.3.6",
-  "releaseNotes": "อัปเดตระบบตรวจจับเวอร์ชัน: แสดงหน้าต่างอัปเดตเมื่อเลขเวอร์ชันเปลี่ยน แม้ไม่มีไฟล์แพตช์ใหม่ พร้อมคงเซฟเดิม",
+  "version": "1.3.7",
+  "releaseNotes": "บังคับแจ้งอัปเดตสำหรับตัวเกมเดิมที่ยังใช้ตัวตรวจสอบรุ่นเก่า โดยไม่เปลี่ยนระบบเล่นหรือเซฟ",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -16,6 +16,11 @@
       "id": "coop-menu-v133",
       "url": "patches/coop-menu-v133.mjs",
       "sha256": "82886b7bc8ea3f6be5d8f71c6c3ac64fe650c69b90b5a88a473999118d05daec"
+    },
+    {
+      "id": "version-refresh-v137",
+      "url": "patches/version-refresh-v137.mjs",
+      "sha256": "cd76e530f597b4a15455d8397ac244f83162adcdddba3b3e7df6c95be9c9c068"
     }
   ]
 }
