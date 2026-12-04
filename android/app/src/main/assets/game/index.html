@@ -217,7 +217,7 @@ for(let i=0;i<5000;i++){const v=rnd(35,85)|0;g2.fillStyle=`rgba(${v},${v},${v+10
 const crk=(col,w,n)=>{g2.strokeStyle=col;g2.lineWidth=w;for(let i=0;i<n;i++){g2.beginPath();let px=rnd(0,512),py=rnd(0,512);g2.moveTo(px,py);for(let k=0;k<6;k++){px+=rnd(-50,50);py+=rnd(-50,50);g2.lineTo(px,py)}g2.stroke()}};
 crk('#14151a',3,8);crk('rgba(255,110,40,.75)',1.5,3);g2.fillStyle='rgba(230,200,90,.5)';g2.fillRect(0,0,512,5);g2.fillRect(0,0,5,512);
 const gtx=tx(gc);gtx.wrapS=gtx.wrapT=T.RepeatWrapping;gtx.repeat.set(33,33);gtx.anisotropy=4;
-const gm=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshStandardMaterial({map:gtx,roughness:.9,metalness:.05}));gm.rotation.x=-Math.PI/2;gm.receiveShadow=true;S.add(gm);
+const gm=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshStandardMaterial({map:gtx,roughness:.9,metalness:.05}));window.__MECH_GROUND=gm;gm.rotation.x=-Math.PI/2;gm.receiveShadow=true;S.add(gm);
 const ec=cv(512,512),e2=ec.getContext('2d');e2.translate(256,256);e2.strokeStyle=e2.fillStyle='#ff8a2a';e2.lineWidth=10;e2.beginPath();e2.arc(0,0,236,0,6.2832);e2.stroke();e2.lineWidth=4;e2.beginPath();e2.arc(0,0,196,0,6.2832);e2.stroke();
 for(let i=0;i<24;i++){e2.rotate(Math.PI/12);e2.fillRect(-5,-232,10,22)}e2.strokeStyle='rgba(255,210,140,.85)';e2.lineWidth=5;e2.beginPath();for(let i=0;i<=6;i++){const a=i*Math.PI/3;e2[i?'lineTo':'moveTo'](Math.cos(a)*130,Math.sin(a)*130)}e2.stroke();
 const em=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshBasicMaterial({map:tx(ec),transparent:true,opacity:.7,depthWrite:false}));em.rotation.x=-Math.PI/2;em.position.y=.04;S.add(em);
@@ -1050,11 +1050,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
  $('hp').classList.toggle('low',P.hp<P.max*.3)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!over&&!paused)togglePause(true)});
 
-window.MECH_SMASH_APP_VERSION='1.4.5';
+window.MECH_SMASH_APP_VERSION='1.4.6';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='1.4.5';
+ const BASE_VERSION='1.4.6';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'',checkOnStart:false};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -1774,11 +1774,11 @@ const tint=(e,c,a)=>{const s=new Set();for(const m of e.parts){const mt=m.materi
 const last=()=>E[E.length-1],bm=(w,h,d,c)=>new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:c}));
 /* ---- scene ---- */
 let env=null,deco=null,AC=[];
-function applyEnv(){if(!env)env={c:gm.material.color.getHex(),bg:S.background.clone(),fg:S.fog.color.clone(),n:S.fog.near,f:S.fog.far};
- gm.material.color.setHex(0x607a55);const g=new T.Color(0x1a2616);S.background=g;S.fog.color.copy(g);S.fog.near=28;S.fog.far=95;
+function applyEnv(){if(!env)env={c:window.__MECH_GROUND.material.color.getHex(),bg:S.background.clone(),fg:S.fog.color.clone(),n:S.fog.near,f:S.fog.far};
+ window.__MECH_GROUND.material.color.setHex(0x607a55);const g=new T.Color(0x1a2616);S.background=g;S.fog.color.copy(g);S.fog.near=28;S.fog.far=95;
  if(!deco){deco=new T.Group();for(let i=0;i<14;i++){const a=i/14*6.2832,m=new T.Mesh(new T.CylinderGeometry(1.4,1.4,16,10),new T.MeshStandardMaterial({color:i%2?0x4a5448:0x3c4a40,roughness:.8}));m.position.set(Math.cos(a)*60,8,Math.sin(a)*60);deco.add(m);
   const p=new T.Mesh(new T.CylinderGeometry(.9,.9,40,8),new T.MeshStandardMaterial({color:0x6a5a3a,roughness:.7}));p.rotation.z=Math.PI/2;p.rotation.y=a;p.position.set(Math.cos(a)*58,13,Math.sin(a)*58);deco.add(p)}S.add(deco)}}
-function restoreEnv(){for(const a of AC)S.remove(a.m);AC=[];if(!env)return;gm.material.color.setHex(env.c);S.background=env.bg;S.fog.color.copy(env.fg);S.fog.near=env.n;S.fog.far=env.f;if(deco){S.remove(deco);deco=null}env=null}
+function restoreEnv(){for(const a of AC)S.remove(a.m);AC=[];if(!env)return;window.__MECH_GROUND.material.color.setHex(env.c);S.background=env.bg;S.fog.color.copy(env.fg);S.fog.near=env.n;S.fog.far=env.f;if(deco){S.remove(deco);deco=null}env=null}
 /* ---- enemies ---- */
 function saws(e){const g=new T.Group();for(let i=0;i<4;i++){const a=i*1.5708,m=new T.Mesh(new T.CylinderGeometry(.9,.9,.12,10),new T.MeshBasicMaterial({color:0xc8ccd4}));m.rotation.x=Math.PI/2;m.position.set(Math.cos(a)*1.9,2.4,Math.sin(a)*1.9);g.add(m)}e.g.add(g);e.sawG=g}
 function rotor(e){const g=new T.Group();g.position.y=7.2;g.add(bm(8,.12,.4,0x30343c),bm(.4,.12,8,0x30343c),bm(.4,2.2,.4,0x30343c));e.g.add(g);e.rot=g}
