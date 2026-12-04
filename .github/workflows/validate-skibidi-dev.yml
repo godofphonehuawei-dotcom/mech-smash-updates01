@@ -28,7 +28,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const s = fs.readFileSync('patches/skibidi-event-v140.mjs', 'utf8');
-          for (const feature of ['showSSSCinematic', 'msArchive', 'sssSeen', 'แตะหน้าจอ 5 ครั้ง']) {
+          for (const feature of ['showSSSCinematic', 'msArchive', 'sssSeen', 'แตะหน้าจอ 5 ครั้ง', 'buildSewerStage', 'onGameStart', 'skibidiAcidTelegraph']) {
             if (!s.includes(feature)) throw new Error('Missing feature: ' + feature);
           }
           console.log('Draft cinematic features found.');
