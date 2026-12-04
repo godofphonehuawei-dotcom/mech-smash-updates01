@@ -187,7 +187,7 @@ canvas{display:block;position:fixed;inset:0}
  <button class="pauseAction" id="restartBtn" type="button">↻ เริ่มรอบใหม่</button>
  <button class="pauseAction" id="menuBtn" type="button">⌂ กลับหน้าเมนู</button>
 </div>
-<div id="over" style="display:flex"><h1>MECH SMASH</h1><p id="ov">เลือกหุ่นก่อนลุย</p><div id="wal"></div><div id="md"></div><div id="gm" aria-label="เลือกโหมดเกม"></div><div id="pk"></div><button class="tb" id="gc" style="border-color:#ffd24d;color:#ffd24d"></button><button class="tb" id="g10" style="border-color:#ffd24d;color:#ffd24d">สุ่ม 10 ครั้ง (900 Scrap · ไม่มีการันตี)</button><p id="gr"></p><button class="tb" id="go" style="border-color:#7bd45a;color:#7bd45a;font-size:20px">เริ่มเกม</button></div>
+<div id="over" style="display:flex"><h1>MECH SMASH</h1><p id="ov">เลือกหุ่นก่อนลุย</p><div id="wal"></div><div id="md"></div><div id="gm" aria-label="เลือกโหมดเกม"></div><div id="pk"></div><button class="tb" id="gc" style="border-color:#ffd24d;color:#ffd24d"></button><button class="tb" id="g10" style="border-color:#ffd24d;color:#ffd24d">สุ่ม 10 ครั้ง (900 Scrap · การันตี Rare+)</button><p id="gr"></p><button class="tb" id="go" style="border-color:#7bd45a;color:#7bd45a;font-size:20px">เริ่มเกม</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 window.onerror=(m,s,l)=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;background:#900;color:#fff;font:12px monospace;padding:6px;white-space:pre-wrap';d.textContent='ERR: '+m+' @'+l;document.body.appendChild(d)};
@@ -302,7 +302,7 @@ const WP=[
 {w:'Drone Bay',sk:'Drone Dive',cd:8,s2:'Swarm',cd2:9,u:'Skyfall',sw:.4,h:.4,a:'t',dmg:1.2,kb:10,k:'dro'},
 {w:'Kunai',sk:'Shadow Step',cd:7,s2:'Shuriken',cd2:6,u:'Moonlight',sw:.22,h:.4,a:'s',r:4.2,dmg:.9,kb:8,cone:-.3,k:'nin'},
 {w:'Dragon Claw',sk:'Flame Breath',cd:6,s2:'Wing Gust',cd2:8,u:'Ascension',sw:.4,h:.45,a:'s',r:6,dmg:2.6,kb:20,cone:-.1,col:0xff7a1a,k:'drg'}];
-const STAR=[21,22,23,24],SDUP={21:25,22:100,23:100,24:100};
+const STAR=[21,22,23,24],TH={22:240,23:250,24:350},SDUP={21:25,22:100,23:100,24:100};
 [['Horizon Brave','A',26,4,3,0xc8e0c0,0x3a8a5a,0x1a2a20,0x6aff8a,1000,1.6,9.6,'#b36bff'],
 ['Romeo Blue','A',24.5,10,3,0xd0e0ff,0x2f6ad0,0x1a2440,0x6ab0ff,1000,1.6,9.8,'#b36bff'],
 ['Guardian Bravo','A',23.75,8,3,0xe8e0d0,0xb08a30,0x2a2418,0xffd24d,1100,1.5,9,'#b36bff'],
@@ -337,7 +337,7 @@ const DECO={
 const MODES=[{n:'ง่าย',hp:.7,sp:.8,dmg:.6,k:.7,r:1,rec:0,win:10,pay:500},{n:'ปกติ',hp:1,sp:1,dmg:1,k:1,r:1.5,rec:2,win:15,pay:1000},{n:'ยาก',hp:1.4,sp:1.15,dmg:1.5,k:1.3,r:2.5,rec:4,win:20,pay:2000},{n:'ฝันร้าย',hp:2,sp:1.35,dmg:2.2,k:1.7,r:4,rec:6,win:25,pay:3000},{n:'อีเวนต์',hp:1.2,sp:1.05,dmg:1.2,k:1.2,r:1.5,rec:3,win:10,pay:0,sand:600},{n:'อีเวนต์ยากมาก',hp:2,sp:1.35,dmg:2.2,k:1.8,r:4,rec:5,win:20,pay:0,sand:2500,first:2000}];
 let MD=MODES[1],selM=1,selT=0,MET=[],GW=null,GAME_MODE='classic';
 let S2={scrap:100,own:[1,0,0,0,0,0,0],name:'',win:[0,0,0,0],v:2};try{for(const k of['ms2','ms1','mechsmash']){const j=JSON.parse(localStorage.getItem(k));if(j&&j.own){S2=Object.assign(S2,j);break}}}catch(e){}
-S2.own=Array.from({length:25},(_,i)=>S2.own[i]?1:0);S2.sand=+S2.sand||0;S2.lv=S2.lv||{};S2.bk=S2.bk||{};S2.pity={};S2.codes=Array.isArray(S2.codes)?S2.codes:[];S2.upgrades=S2.upgrades&&typeof S2.upgrades==='object'?S2.upgrades:{};S2.own[0]=1;S2.win=[0,1,2,3,4,5].map(i=>+S2.win[i]||0);S2.scrap=+S2.scrap||0;S2.name=String(S2.name||'');S2.v=2;
+S2.own=Array.from({length:25},(_,i)=>S2.own[i]?1:0);S2.sand=+S2.sand||0;S2.lv=S2.lv||{};S2.bk=S2.bk||{};S2.pity=S2.pity||{};S2.codes=Array.isArray(S2.codes)?S2.codes:[];S2.upgrades=S2.upgrades&&typeof S2.upgrades==='object'?S2.upgrades:{};S2.own[0]=1;S2.win=[0,1,2,3,4,5].map(i=>+S2.win[i]||0);S2.scrap=+S2.scrap||0;S2.name=String(S2.name||'');S2.v=2;
 const sv=()=>{try{localStorage.setItem('ms2',JSON.stringify(S2))}catch(e){}};
 const shield=new T.Mesh(new T.SphereGeometry(3.2,16,12),new T.MeshBasicMaterial({color:0x4aa8ff,transparent:true,opacity:.28}));shield.visible=false;S.add(shield);
 const gw=new T.Mesh(new T.SphereGeometry(2.2,12,10),new T.MeshBasicMaterial({color:0x7a30c0,transparent:true,opacity:.7}));gw.visible=false;S.add(gw);
@@ -550,7 +550,7 @@ function update(dt){
  // hud
  $('hpf').style.width=Math.max(0,P.hp/P.max*100)+'%';$('hpt').textContent=Math.max(0,Math.ceil(P.hp))+' / '+P.max;
  $('wave').textContent='WAVE '+Math.max(1,P.wave)+'/'+MD.win;$('left').textContent='Kaiju left: '+E.length+(()=>{const b=E.find(e=>e.ty===4);return b?' | BOSS '+Math.max(0,Math.round(b.hp/b.mh*100))+'%':''})();$('scrap').textContent='Scrap: '+S2.scrap;
- $('lv').textContent='Lives: '+'♥ '.repeat(P.lives);$('bK').innerHTML=P.kcd>0?P.kcd.toFixed(1):'KICK';$('bX').innerHTML=P.skcd>0?P.skcd.toFixed(1):WP[TI].sk.toUpperCase();$('bY').innerHTML=P.sk2>0?P.sk2.toFixed(1):WP[TI].s2.toUpperCase();$('bU').innerHTML=P.ult>=100?'ULT<br>'+WP[TI].u:'ULT '+Math.floor(P.ult)+'%';bZ.style.display=(KI===13||SX[TI]?.s3n)?'flex':'none';bZ.innerHTML=SX[TI]?.s3n?(P.sk3>0?P.sk3.toFixed(1):SX[TI].s3n):(P.sk3>0?P.sk3.toFixed(1):'ROAR');bV.style.display=(KI===13||SX[TI]?.u2n)?'flex':'none';bV.innerHTML=(P.ult2||0)>=100?'ULT 2<br>'+(SX[TI]?SX[TI].u2n:'DRAGON FORM'):'ULT 2 '+Math.floor(P.ult2||0)+'%';bV.classList.toggle('rdy',(P.ult2||0)>=100);$('bU').classList.toggle('rdy',P.ult>=100);
+ $('lv').textContent='Lives: '+'♥ '.repeat(P.lives);$('bK').innerHTML=P.kcd>0?P.kcd.toFixed(1):'KICK';$('bX').innerHTML=P.skcd>0?P.skcd.toFixed(1):WP[TI].sk.toUpperCase();$('bY').innerHTML=P.sk2>0?P.sk2.toFixed(1):WP[TI].s2.toUpperCase();$('bU').innerHTML=P.ult>=100?'ULT<br>'+WP[TI].u:'ULT '+Math.floor(P.ult)+'%';bZ.style.display=KI===13?'flex':'none';bZ.innerHTML=P.sk3>0?P.sk3.toFixed(1):'ROAR';bV.style.display=(KI===13||SX[TI])?'flex':'none';bV.innerHTML=(P.ult2||0)>=100?'ULT 2<br>'+(SX[TI]?SX[TI].u2n:'DRAGON FORM'):'ULT 2 '+Math.floor(P.ult2||0)+'%';bV.classList.toggle('rdy',(P.ult2||0)>=100);$('bU').classList.toggle('rdy',P.ult>=100);
 }
 let last=performance.now();
 function loop(now){let dt=Math.min((now-last)/1000,.05);last=now;if(HS>0){HS-=dt;dt*=.2}if(!over&&!paused){try{update(dt)}catch(er){console.error(er)}}else if(over){fxStep(dt);if(GA){try{GA(dt)}catch(er){console.error(er);GA=null;if(GAend)GAend()}}else mech.g.rotation.y+=dt*.6}pStep(dt);hk(now,dt);try{window.MechSmashUpdateAPI?.runFrameHooks(dt,now)}catch(er){console.error("MECH SMASH update hook:",er)}R.render(S,C);requestAnimationFrame(loop)}
@@ -576,9 +576,9 @@ const ov=$('over'),go=$('go'),nav=document.createElement('div'),sp=document.crea
 nav.id='nav';nav.dataset.p='home';sp.id='sp';sp.dataset.p='home';ov.firstElementChild.dataset.p='home mode inv';$('ov').dataset.p='home';$('wal').dataset.p='home mode inv shop';$('md').dataset.p='mode';$('pk').dataset.p='inv';
 go.removeAttribute('style');go.className='nb';go.style.borderColor='#7bd45a';go.style.color='#7bd45a';
 const bM=mkb('โหมด','','#7dd3ff',()=>pg('mode')),bI=mkb('คลัง','','#b36bff',()=>pg('inv')),bS=mkb('ร้านค้า (ตู้สุ่ม)','แบนเนอร์ Kaiju Hunter','#ffd24d',()=>pg('shop')),bT=mkb('ร้านค้าเติม','','#ff8ad0',()=>toast('เร็วๆ นี้'));
-const bW=mkb('โรงซ่อมหุ่น','อัปเกรดพลัง · เกราะ · ระบบขับเคลื่อน','#65e6ff',()=>pg('workshop'));const bCoop=mkb('🤝 CO-OP','เล่นกับเพื่อนสูงสุด 4 คน','#4ad8ff',()=>{const panel=document.getElementById('coopPanel');if(panel){panel.style.display='flex';const status=document.getElementById('cS');if(status)status.textContent='สร้างห้องใหม่หรือกรอกเลขห้องเพื่อเข้าร่วม'}});nav.append(go,bM,bI,bS,bT,bW,bCoop);
+const bW=mkb('โรงซ่อมหุ่น','อัปเกรดพลัง · เกราะ · ระบบขับเคลื่อน','#65e6ff',()=>pg('workshop'));nav.append(go,bM,bI,bS,bT,bW);
 const bn=document.createElement('div');bn.id='bn';bn.dataset.p='shop';bn.innerHTML=`<h2>✨ แบนเนอร์ KAIJU HUNTER</h2><div id='rs'></div><div id='bg'></div>`;
-const rb=document.createElement('div');rb.id='rb';rb.dataset.p='shop';rb.append(mkb('สุ่ม 1 ครั้ง','100 Scrap','#ffd24d',()=>roll(1)),mkb('สุ่ม 10 ครั้ง','900 Scrap','#ff9a2e',()=>roll(10)));
+const rb=document.createElement('div');rb.id='rb';rb.dataset.p='shop';rb.append(mkb('สุ่ม 1 ครั้ง','100 Scrap','#ffd24d',()=>roll(1)),mkb('สุ่ม 10 ครั้ง','900 Scrap · การันตี Rare+','#ff9a2e',()=>roll(10)));
 const bk=mkb('← กลับ','','#aaa',()=>pg('home'));bk.dataset.p='mode inv shop';
 const workshop=document.createElement('div');workshop.id='workshop';workshop.dataset.p='workshop';workshop.style.cssText='width:min(94vw,520px);display:flex;flex-direction:column;gap:9px;align-items:stretch;text-align:center';workshop.innerHTML=`<h2 style='margin:4px;color:#65e6ff'>⚙️ MECH FORGE · โรงซ่อมหุ่น</h2><p id='winfo' style='margin:0'>เลือกหุ่นจากคลัง แล้วติดตั้งอัปเกรดถาวร</p><div id='wstats' style='display:grid;grid-template-columns:repeat(3,1fr);gap:6px'></div><div id='wup' style='display:flex;flex-direction:column;gap:7px'></div>`;ov.append(sp,nav,bn,rb,workshop,bk);
 let pv=0;$('pk').addEventListener('pointerdown',()=>pv=selT,true);$('pk').addEventListener('pointerdown',()=>setTimeout(()=>{if(selT!==pv)pg('home')},120));
@@ -592,7 +592,7 @@ function bnr(){const g=$('bg');g.innerHTML='';TIERS.forEach((q,i)=>{if(q.ev)retu
 function showRes(res,fl,rf){const r=$('rs');r.innerHTML='';const w=document.createElement('div');w.id='rg';res.forEach((i,k)=>{const q=TIERS[i],d=document.createElement('div');d.className='cd pop'+(res.length===1?' big':'');d.style.borderColor=q.c;d.style.animationDelay=k*.12+'s';d.innerHTML=`<img src='${PO[i]||''}'><div style='color:${q.c}'>${q.m}</div><small>${fl[k]?'✨ NEW!':'ซ้ำ +40'}</small>`;w.appendChild(d)});r.appendChild(w);if(rf){const p=document.createElement('p');p.textContent='คืน Scrap จากตัวซ้ำ +'+rf;r.appendChild(p)}}
 function roll(n){const c=n===1?COST:COST*9;if(S2.scrap<c){toast('Scrap ไม่พอ (ต้องใช้ '+c+')');return}S2.scrap-=c;const res=[],fl=[];let rf=0;
  for(let k=0;k<n;k++){res.push(pick(rar1()))}
- 
+ if(n===10&&Math.max(...res.map(i=>TIERS[i].r))<2)res[9]=pick(2);
  res.forEach(i=>{if(S2.own[i]){S2.scrap+=40;fl.push(0);rf+=40}else{S2.own[i]=1;fl.push(1)}});
  selT=res.reduce((a,b)=>TIERS[b].r>=TIERS[a].r?b:a);sv();ui();$('rs').innerHTML='';cine(res,fl,rf)}
 function cine(res,fl,rf){
@@ -674,8 +674,8 @@ function boomFx(q,x,z){aoe(x,z,q.o.boom,q.dmg,q.kb,q.col,0);if(q.o.zone)zone(x,z
 const b64=s=>btoa(unescape(encodeURIComponent(s))).split('+').join('-').split('/').join('_').split('=').join('');
 const unb64=s=>{let t=s.split('-').join('+').split('_').join('/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))};
 const hs=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0').slice(0,6)};
-function mkCode(){const p=['2',S2.name||'',Math.floor(S2.scrap),S2.own.join(''),S2.win.join(','),Math.floor(S2.sand||0),STAR.map(i=>(S2.lv[i]||0)+':'+(S2.bk[i]||0)).join(','),'',(S2.codes||[]).join(','),JSON.stringify(S2.upgrades||{})].join('|');return 'MS2-'+b64(p)+'-'+hs(p)}
-function loadCode(c){try{c=c.trim();if(!c.startsWith('MS2-'))return'รหัสไม่ถูกต้อง';const i=c.lastIndexOf('-'),p=unb64(c.slice(4,i));if(hs(p)!==c.slice(i+1).toLowerCase())return'รหัสผิดหรือไม่ครบ';const a=p.split('|');S2.name=a[1];S2.scrap=+a[2]||0;S2.own=[...a[3]].map(x=>x==='1'?1:0);while(S2.own.length<25)S2.own.push(0);S2.own[0]=1;S2.win=(a[4]||'').split(',').map(x=>+x||0);while(S2.win.length<6)S2.win.push(0);S2.sand=+a[5]||0;S2.lv={};S2.bk={};(a[6]||'').split(',').forEach((x,k)=>{const[l,b]=x.split(':');if(STAR[k]){S2.lv[STAR[k]]=+l||0;S2.bk[STAR[k]]=+b||0}});S2.pity={};S2.codes=(a[8]||'').split(',').filter(Boolean);try{S2.upgrades=JSON.parse(a[9]||'{}')||{}}catch(e){S2.upgrades={}}applyStars();sv();return''}catch(e){return'อ่านรหัสไม่ได้'}}
+function mkCode(){const p=['2',S2.name||'',Math.floor(S2.scrap),S2.own.join(''),S2.win.join(','),Math.floor(S2.sand||0),STAR.map(i=>(S2.lv[i]||0)+':'+(S2.bk[i]||0)).join(','),Object.keys(S2.pity).map(k=>k+':'+S2.pity[k]).join(','),(S2.codes||[]).join(','),JSON.stringify(S2.upgrades||{})].join('|');return 'MS2-'+b64(p)+'-'+hs(p)}
+function loadCode(c){try{c=c.trim();if(!c.startsWith('MS2-'))return'รหัสไม่ถูกต้อง';const i=c.lastIndexOf('-'),p=unb64(c.slice(4,i));if(hs(p)!==c.slice(i+1).toLowerCase())return'รหัสผิดหรือไม่ครบ';const a=p.split('|');S2.name=a[1];S2.scrap=+a[2]||0;S2.own=[...a[3]].map(x=>x==='1'?1:0);while(S2.own.length<25)S2.own.push(0);S2.own[0]=1;S2.win=(a[4]||'').split(',').map(x=>+x||0);while(S2.win.length<6)S2.win.push(0);S2.sand=+a[5]||0;S2.lv={};S2.bk={};(a[6]||'').split(',').forEach((x,k)=>{const[l,b]=x.split(':');if(STAR[k]){S2.lv[STAR[k]]=+l||0;S2.bk[STAR[k]]=+b||0}});S2.pity={};(a[7]||'').split(',').forEach(x=>{const[k,v]=x.split(':');if(k)S2.pity[k]=+v||0});S2.codes=(a[8]||'').split(',').filter(Boolean);try{S2.upgrades=JSON.parse(a[9]||'{}')||{}}catch(e){S2.upgrades={}}applyStars();sv();return''}catch(e){return'อ่านรหัสไม่ได้'}}
 const svp=document.createElement('div');svp.id='sv';svp.dataset.p='save';
 svp.innerHTML=`<h2>👤 โปรไฟล์ผู้เล่น</h2><input id='nmI' maxlength='16' placeholder='ใส่ชื่อผู้เล่น'><button class='nb' id='nmB'>บันทึกชื่อ</button><p>รหัสเซฟของคุณ (เก็บไว้ ใช้ย้ายข้อมูลข้ามเวอร์ชัน/เครื่อง)</p><textarea id='cdO' readonly rows='3'></textarea><button class='nb' id='cdC'>คัดลอกรหัส</button><p>มีรหัสเก่า? วางตรงนี้</p><textarea id='cdI' rows='3' placeholder='MS2-...'></textarea><button class='nb' id='cdL'>โหลดรหัส</button><p id='st'></p>`;
 ov.insertBefore(svp,bk);bk.dataset.p='mode inv shop save workshop';$('wal').dataset.p='home mode inv shop save workshop';
@@ -689,8 +689,8 @@ setTimeout(()=>{if(!S2.name){pg('save');toast('ตั้งชื่อผู้
 // ===== EVENT BANNER / STARS / MATRIX REVEAL =====
 function applyStars(){for(const i of STAR)TIERS[i].d=TIERS[i].bd*(1+.2*(S2.lv[i]||0))}applyStars();
 function pickEv(){let r=Math.random()*100;const L=TIERS.slice(14);for(let k=0;k<L.length;k++){if(r<L[k].rt)return 14+k;r-=L[k].rt}return 14}
-function evRoll(n){if(window.MechSmashUpdateAPI?.eventRollOverride){return window.MechSmashUpdateAPI.eventRollOverride(n)}if(window.DEV)S2.sand=999999;const c=n===1?50:500;if(S2.sand<c){toast('ทรายอีเวนต์ไม่พอ ('+c+')');return}S2.sand-=c;const out=[];
- for(let k=0;k<n;k++){let i=pickEv();
+function evRoll(n){if(window.DEV)S2.sand=999999;const c=n===1?50:500;if(S2.sand<c){toast('ทรายอีเวนต์ไม่พอ ('+c+')');return}S2.sand-=c;const out=[];
+ for(let k=0;k<n;k++){let i=0;for(const t in TH)S2.pity[t]=(S2.pity[t]||0)+1;const f=Object.keys(TH).find(t=>S2.pity[t]>=TH[t]);i=f?+f:pickEv();S2.pity[i]=0;
   const g=TIERS[i];let kind='new',amt=0;
   if(!S2.own[i]){S2.own[i]=1}
   else if(STAR.includes(i)){if((S2.lv[i]||0)+(S2.bk[i]||0)<5){S2.bk[i]=(S2.bk[i]||0)+1;kind='star'}else{amt=SDUP[i];S2.sand+=amt;kind='sand'}}
@@ -709,7 +709,7 @@ function sReveal(i,cb){const q=TIERS[i],o=document.createElement('div');o.id='mx
   const N=gi===2?9:7,M=gi===3?14:10,w=100/N,h=100/M;for(let a=0;a<N;a++)for(let b=0;b<M;b++){const s=document.createElement('div');s.className='mxs';s.style.cssText+=`left:${a*w}%;top:${b*h}%;width:${w+.5}%;height:${h+.5}%;clip-path:polygon(${Math.random()*30}% ${Math.random()*30}%,100% ${Math.random()*40}%,${70+Math.random()*30}% 100%,0 ${70+Math.random()*30}%)`;o.appendChild(s);const dx=(a-N/2)*(60+Math.random()*80),dy=(b-M/2)*(60+Math.random()*80)+(gi===1?300:0);setTimeout(()=>{s.style.transform=`translate(${dx}px,${dy}px) rotate(${Math.random()*360-180}deg) scale(${.4+Math.random()})`;s.style.opacity=0},20)}
   $('mxr').classList.add('on');$('mxr').style.zIndex=-1;setTimeout(()=>{for(const s of[...o.querySelectorAll('.mxs')])s.remove();$('mxr').style.zIndex=0;stage=1},950);stage=2;setTimeout(()=>{stage=1},950)}}
 function evUI(){const p=$('evi');if(!p)return;const L=TIERS.slice(14);
- p.innerHTML=`<div class='evr'>`+L.map(t=>`<span style='border-color:${t.c};color:${t.c}'>${t.m} ${t.rt}%</span>`).join('')+`</div><small>อัตราสุ่มแยกตามตัวละคร · ไม่มีระบบการันตี</small>`}
+ p.innerHTML=`<div class='evr'>`+L.map(t=>`<span style='border-color:${t.c};color:${t.c}'>${t.m} ${t.rt}%</span>`).join('')+`</div><small>การันตี: Striker ${S2.pity[22]||0}/240 · Crimson ${S2.pity[23]||0}/250 · Gipsy ${S2.pity[24]||0}/350</small>`}
 function mdlUI(){const i=selMd,q=TIERS[i],lv=S2.lv[i]||0,bk=S2.bk[i]||0;$('mdi').innerHTML=`<h2 style='color:${q.c}'>${q.m}</h2><div style='font-size:26px;color:#ffd24d'>${'★'.repeat(lv)}${'☆'.repeat(5-lv)}</div><small>ดาเมจ +${lv*20}% · ดาวสำรอง ${bk}</small>`;$('mdu').style.opacity=bk>0&&lv<5?1:.4}
 function mdlOpen(i){selMd=i;setMech(i);pg('mdl');mdlUI()}
 let selMd=21;
@@ -723,7 +723,7 @@ const mdbk=mkb('← กลับตู้อีเวนต์','','#aaa',()=>pg
 ov.insertBefore(evp,bk);ov.insertBefore(evb,bk);ov.insertBefore(mdp,bk);bk.dataset.p='mode inv shop save ev';$('wal').dataset.p='home mode inv shop save ev';
 setInterval(()=>{if(PG==='mdl'&&mech)mech.g.rotation.y+=.02},16);
 function evStars(){const s=$('evs');s.innerHTML='';for(const i of STAR){const q=TIERS[i],b=document.createElement('button');b.className='tb';b.style.borderColor=q.c;b.style.color=q.c;b.innerHTML=q.m+'<small>'+(S2.own[i]?'★'+(S2.lv[i]||0)+' · ดู 3D / อัพดาว':'🔒 ยังไม่มี')+'</small>';b.onclick=()=>{if(S2.own[i])mdlOpen(i);else toast('ยังไม่มีตัวนี้')};s.appendChild(b)}
- if(window.DEV){const d=document.createElement('div');d.style.cssText='width:100%;text-align:center';d.innerHTML='<small>🛠 DEV</small>';for(const [t,f] of [['ปลดล็อกทุกตัว',()=>{S2.own=S2.own.map(()=>1)}],['รีเซ็ตตู้อีเวนต์',()=>{for(let i=14;i<25;i++)S2.own[i]=0;S2.lv={};S2.bk={};S2.pity={};S2.codes=[];applyStars()}],['ดูคัตซีน Gipsy',()=>sReveal(24,()=>{})],['ดูคัตซีน Striker',()=>sReveal(22,()=>{})],['ดูคัตซีน Crimson',()=>sReveal(23,()=>{})]]){const b=document.createElement('button');b.className='tb';b.textContent=t;b.onclick=()=>{f();sv();ui();evUI();evStars()};d.appendChild(b)}s.appendChild(d)}}
+ if(window.DEV){const d=document.createElement('div');d.style.cssText='width:100%;text-align:center';d.innerHTML='<small>🛠 DEV</small>';for(const [t,f] of [['พิตตี้ใกล้เต็ม',()=>{for(const k in TH)S2.pity[k]=TH[k]-1}],['ปลดล็อกทุกตัว',()=>{S2.own=S2.own.map(()=>1)}],['รีเซ็ตตู้อีเวนต์',()=>{for(let i=14;i<25;i++)S2.own[i]=0;S2.lv={};S2.bk={};S2.pity={};S2.codes=[];applyStars()}],['ดูคัตซีน Gipsy',()=>sReveal(24,()=>{})],['ดูคัตซีน Striker',()=>sReveal(22,()=>{})],['ดูคัตซีน Crimson',()=>sReveal(23,()=>{})]]){const b=document.createElement('button');b.className='tb';b.textContent=t;b.onclick=()=>{f();sv();ui();evUI();evStars()};d.appendChild(b)}s.appendChild(d)}}
 $('evcb').onclick=()=>{const c=$('evc').value.trim().toLowerCase();if(c==='event'||c==='party'){if(S2.codes.includes(c)&&!window.DEV)toast('โค้ดนี้ใช้ไปแล้ว');else{S2.codes.push(c);S2.sand+=500;sv();ui();toast('ได้ทราย +500!')}}else toast('โค้ดไม่ถูกต้อง');$('evc').value=''};
 nav.append(mkb('🔥 ตู้อีเวนต์','50 ทราย/ครั้ง · ตัว S + ดาว','#ff7ad9',()=>pg('ev')));
 
@@ -817,7 +817,7 @@ function netTick(dt){if(!over&&!paused){P.ult=Math.min(100,KC1/1.5);P.ult2=Math.
  if(NET.gt!==pp[3]){if(NET.ghost)S.remove(NET.ghost.g);NET.ghost=mkMech(pp[3]);S.add(NET.ghost.g);NET.gt=pp[3]}
  const g=NET.ghost.g,k=Math.min(1,dt*12);g.visible=true;g.position.x+=(pp[0]-g.position.x)*k;g.position.z+=(pp[1]-g.position.z)*k;g.rotation.y=turn(g.rotation.y,pp[2],Math.min(1,dt*10));NET.ghost.legL.rotation.x=Math.sin(performance.now()/110)*.4}
 setInterval(()=>{if(!NET.on||over)return;const pp=[P.x,P.z,P.face,TI,P.hp];if(NET.host){for(const e of E)if(e.nid===undefined)e.nid=++NET.ids;nsend({t:'s',w:P.wave,e:E.filter(e=>!e.dead).map(e=>[e.nid,e.ty,e.g.position.x,e.g.position.z,e.g.rotation.y,e.hp,e.mh]),p:pp})}else if(NET.guest)nsend({t:'p',p:pp})},100);
-const cob=document.createElement('button'),cop=document.createElement('div'),stt=t=>{document.getElementById('cS').textContent=t};cop.id='coopPanel';
+const cob=document.createElement('button'),cop=document.createElement('div'),stt=t=>{document.getElementById('cS').textContent=t};
 cob.textContent='🤝 CO-OP';cob.style.cssText="position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:40;background:#1a1a26;color:#fff;border:2px solid #4ad8ff;border-radius:12px;padding:8px 12px;font:700 14px Fredoka,sans-serif;display:none";
 cop.style.cssText="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font:700 17px Fredoka,sans-serif;text-align:center;padding:16px;box-sizing:border-box";
 cop.innerHTML="<div>🤝 สร้างห้อง CO-OP (สูงสุด 4 คน)</div><input id='cN' maxlength='20' placeholder='ชื่อห้อง' value='ห้องของฉัน' style='text-align:center;font-size:17px;width:220px;border-radius:10px;padding:8px'><input id='cP' maxlength='16' type='password' placeholder='ตั้งรหัสผ่าน' style='text-align:center;font-size:17px;width:220px;border-radius:10px;padding:8px'><button id='cH'>สร้างห้อง</button><div id='cRoom' style='min-height:24px'></div><input id='cC' maxlength='4' placeholder='เลขห้อง 4 ตัว' style='text-align:center;font-size:22px;width:150px;text-transform:uppercase;border-radius:10px;padding:6px'><input id='cJP' maxlength='16' type='password' placeholder='รหัสผ่านห้อง' style='text-align:center;font-size:17px;width:220px;border-radius:10px;padding:8px'><button id='cJ'>เข้าร่วมห้อง</button><div id='cS' style='min-height:24px'></div><button id='cX'>ปิด</button>";
@@ -1048,16 +1048,7 @@ window.MECH_SMASH_APP_VERSION='1.2.4';
   modifyHit(enemy,damage){const out={damage,ultBonus:0,ult2Bonus:0};for(const fn of hitHooks.slice()){try{const v=fn({enemy,damage:out.damage,player:P});if(v&&Number.isFinite(v.damage))out.damage=v.damage;if(v&&Number.isFinite(v.ultBonus))out.ultBonus+=v.ultBonus;if(v&&Number.isFinite(v.ult2Bonus))out.ult2Bonus+=v.ult2Bonus}catch(e){console.error('[MECH SMASH hit hook]',e)}}return out},
   runFrameHooks(dt,now){for(const fn of frameHooks.slice()){try{fn({dt,now,save:S2,notify:api.notify,saveGame:sv})}catch(e){console.error(e)}}},
   get elements(){return {body:document.body,canvas:document.querySelector('canvas')}},
-  get gameState(){return {paused,over,wave:W,player:P,enemies:E,scene:S,camera:C,renderer:R,selectedIndex:TI,actions:act,mode:MD}},
-  get roster(){return {tiers:TIERS,skills:WP,stars:STAR,duplicate:SDUP,save:S2}},
-  get menu(){return {nav,overlay:ov}},
-  setModelFactory(fn){if(typeof fn!=='function')throw new TypeError('model factory must be a function');const original=mkMech;mkMech=function(i,b){return fn(i,b,original)}},
-  setEnemyFactory(fn){if(typeof fn!=='function')throw new TypeError('enemy factory must be a function');const original=mkKaiju;mkKaiju=function(i){return fn(i,original)}},
-  get enemyStats(){return KZ},
-  get modes(){return MODES},
-  hitEnemy(e,damage,dx=0,dz=0,force=8){if(e&&!e.dead)hit(e,damage,dx,dz,force)},
-  get actions(){return act},
-  get extraSkills(){return SX}
+  get gameState(){return {paused,over,wave:W,player:P,enemies:E,scene:S,camera:C,renderer:R}}
  };
  window.MechSmashUpdateAPI=api;
  const $id=id=>document.getElementById(id);
@@ -1066,13 +1057,12 @@ window.MECH_SMASH_APP_VERSION='1.2.4';
  async function dbPut(item){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(item);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
  async function sha256(text){text=String(text).replace(/\s+$/,'');if(!crypto?.subtle)throw Error('เบราว์เซอร์ไม่รองรับการตรวจสอบ SHA-256');const bytes=new TextEncoder().encode(text);const hash=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')}
  function ui(){if($id('ms-update-style'))return;const st=document.createElement('style');st.id='ms-update-style';st.textContent=`#ms-update-shade{position:fixed;inset:0;z-index:100000;background:#050914d9;display:none;align-items:center;justify-content:center;padding:18px;font-family:inherit}#ms-update-card{width:min(440px,100%);background:#111b2b;border:2px solid #53cfff;border-radius:20px;padding:22px;color:#fff;box-shadow:0 20px 70px #000b}#ms-update-card{position:relative}#ms-update-close{position:absolute;right:10px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:#34445d;color:#fff;font-size:23px;cursor:pointer}#ms-update-card h2{margin:0 36px 8px;color:#70ddff;font-size:25px}#ms-update-card p{line-height:1.5;white-space:pre-wrap}#ms-update-progress{height:10px;background:#28374c;border-radius:9px;overflow:hidden;margin:14px 0}#ms-update-bar{height:100%;width:0;background:linear-gradient(90deg,#20c8ff,#62f3a7);transition:width .2s}#ms-update-actions{display:flex;gap:10px;flex-wrap:wrap}#ms-update-actions button{flex:1;min-width:120px;border:0;border-radius:12px;padding:12px;font:700 15px inherit;cursor:pointer;background:#42d4ff;color:#071321}#ms-update-actions button.secondary{background:#34445d;color:#fff}#ms-update-status{font-size:13px;color:#b9d4e8;min-height:20px}`;document.head.appendChild(st);const shade=document.createElement('div');shade.id='ms-update-shade';shade.innerHTML=`<section id="ms-update-card"><button id="ms-update-close" aria-label="ปิด">×</button><h2>🚀 มีอัปเดต MECH SMASH!</h2><div id="ms-update-version" style="font-weight:700;color:#ffd45e"></div><p id="ms-update-notes"></p><div id="ms-update-progress"><div id="ms-update-bar"></div></div><div id="ms-update-status">พร้อมดาวน์โหลดเฉพาะส่วนที่เปลี่ยน</div><div id="ms-update-actions"><button id="ms-update-now">อัปเดตเลย</button><button id="ms-update-later" class="secondary">ไว้ภายหลัง</button></div></section>`;document.body.appendChild(shade);$id('ms-update-later').onclick=()=>shade.style.display='none';$id('ms-update-close').onclick=()=>shade.style.display='none';$id('ms-update-now').onclick=installUpdates}
- function showUpdate(manifest,needed){ui();$id('ms-update-version').textContent=`${currentVersion} → ${manifest.version}`;$id('ms-update-notes').textContent=(manifest.releaseNotes||'มีการปรับปรุงเกมเวอร์ชันใหม่')+`\n\nไฟล์ส่วนที่ต้องดาวน์โหลด: ${needed.length} รายการ`; $id('ms-update-shade').style.display='flex';$id('ms-update-status').textContent='พร้อมดาวน์โหลด';$id('ms-update-bar').style.width='0%';$id('ms-update-now').disabled=false}
+ function showUpdate(manifest,needed){ui();$id('ms-update-version').textContent=`${BASE_VERSION} → ${manifest.version}`;$id('ms-update-notes').textContent=(manifest.releaseNotes||'มีการปรับปรุงเกมเวอร์ชันใหม่')+`\n\nไฟล์ส่วนที่ต้องดาวน์โหลด: ${needed.length} รายการ`; $id('ms-update-shade').style.display='flex';$id('ms-update-status').textContent='พร้อมดาวน์โหลด';$id('ms-update-bar').style.width='0%';$id('ms-update-now').disabled=false}
  let pending=null;
- function showUpdateError(message){ui();$id('ms-update-card').querySelector('h2').textContent='⚠️ ตรวจสอบระบบอัปเดตไม่สำเร็จ';$id('ms-update-version').textContent='ยังเล่นเกมเดิมได้ตามปกติ';$id('ms-update-notes').textContent='ระบบไม่สามารถอ่าน manifest.json ได้';$id('ms-update-progress').style.display='none';$id('ms-update-actions').style.display='none';$id('ms-update-status').textContent=String(message)+' — เกมและเซฟเดิมยังคงอยู่';$id('ms-update-status').style.color='#ffb4a8';$id('ms-update-shade').style.display='flex';}
- async function getManifest(){if(location.protocol!=='https:')throw Error('ระบบอัปเดตต้องเปิดผ่าน HTTPS');const manifestUrl=CONFIG.manifestUrl||new URL('manifest.json',location.href).href;const res=await fetch(manifestUrl,{cache:'no-store'});if(!res.ok)throw Error('ไม่พบ manifest.json หรือโหลดไม่สำเร็จ ('+res.status+') · ตรวจว่าไฟล์อยู่ข้าง index.html');let m;try{m=await res.json()}catch(e){throw Error('manifest.json ไม่ใช่ JSON ที่ถูกต้อง')}if(!m||typeof m.version!=='string'||!Array.isArray(m.patches))throw Error('รูปแบบ manifest.json ไม่ถูกต้อง');return {manifest:m,url:manifestUrl}}
+ async function getManifest(){if(!CONFIG.manifestUrl||!/^https:\/\//i.test(CONFIG.manifestUrl)){console.info('[MECH SMASH] ยังไม่ได้ตั้งค่า manifestUrl สำหรับระบบอัปเดตออนไลน์');return null}const res=await fetch(CONFIG.manifestUrl,{cache:'no-store'});if(!res.ok)throw Error('โหลดข้อมูลเวอร์ชันไม่สำเร็จ ('+res.status+')');const m=await res.json();if(!m||typeof m.version!=='string'||!Array.isArray(m.patches))throw Error('รูปแบบ manifest ไม่ถูกต้อง');return m}
  async function activatePatches(manifest){for(const patch of manifest.patches){const cached=await dbGet(patch.id);if(!cached||cached.sha256!==patch.sha256)continue;const blob=new Blob([cached.code+'\n//# sourceURL=mech-smash-patch-'+encodeURIComponent(patch.id)+'.mjs'],{type:'text/javascript'});const mod=await import(URL.createObjectURL(blob));if(typeof mod.default!=='function')throw Error('แพตช์ '+patch.id+' ต้อง export default function(api)');await mod.default(api)}}
- async function check(){try{const result=await getManifest(),m=result.manifest;CONFIG.manifestUrl=result.url;currentVersion=localStorage.getItem('ms_update_version')||BASE_VERSION;const needed=[];for(const p of m.patches){if(!p||typeof p.id!=='string'||typeof p.url!=='string'||typeof p.sha256!=='string')throw Error('ข้อมูลแพตช์ไม่ครบ');const cached=await dbGet(p.id);if(!cached||cached.sha256!==p.sha256)needed.push(p)}if(needed.length||currentVersion!==m.version){pending={manifest:m,needed};showUpdate(m,needed)}else{await activatePatches(m);console.info('[MECH SMASH] เกมเป็นเวอร์ชันล่าสุดแล้ว')}}catch(e){console.warn('[MECH SMASH] ตรวจสอบ/เปิดใช้แพตช์ไม่สำเร็จ:',e);showUpdateError(e&&e.message?e.message:'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ');}}
- async function installUpdates(){if(!pending)return;const btn=$id('ms-update-now');btn.disabled=true;$id('ms-update-later').disabled=true;const {manifest,needed}=pending;try{let done=0;for(const patch of needed){$id('ms-update-status').textContent='กำลังดาวน์โหลด: '+patch.id;const patchUrl=new URL(patch.url,CONFIG.manifestUrl).href;const response=await fetch(patchUrl,{cache:'no-store'});if(!response.ok)throw Error('ดาวน์โหลด '+patch.id+' ไม่สำเร็จ');const code=await response.text();const actual=await sha256(code);if(actual.toLowerCase()!==patch.sha256.toLowerCase())throw Error('ตรวจสอบความถูกต้องของแพตช์ '+patch.id+' ไม่ผ่าน');await dbPut({id:patch.id,sha256:patch.sha256,code,version:manifest.version});done++;$id('ms-update-bar').style.width=Math.round(done/Math.max(1,needed.length)*100)+'%'}
+ async function check(){try{const m=await getManifest();if(!m)return;currentVersion=localStorage.getItem('ms_update_version')||BASE_VERSION;const needed=[];for(const p of m.patches){if(!p||typeof p.id!=='string'||typeof p.url!=='string'||typeof p.sha256!=='string')throw Error('ข้อมูลแพตช์ไม่ครบ');const cached=await dbGet(p.id);if(!cached||cached.sha256!==p.sha256)needed.push(p)}if(needed.length){pending={manifest:m,needed};showUpdate(m,needed)}else{await activatePatches(m);console.info('[MECH SMASH] เกมเป็นเวอร์ชันล่าสุดแล้ว')}}catch(e){console.warn('[MECH SMASH] ตรวจสอบ/เปิดใช้แพตช์ไม่สำเร็จ:',e);}}
+ async function installUpdates(){if(!pending)return;const btn=$id('ms-update-now');btn.disabled=true;$id('ms-update-later').disabled=true;const {manifest,needed}=pending;try{let done=0;for(const patch of needed){$id('ms-update-status').textContent='กำลังดาวน์โหลด: '+patch.id;const response=await fetch(patch.url,{cache:'no-store'});if(!response.ok)throw Error('ดาวน์โหลด '+patch.id+' ไม่สำเร็จ');const code=await response.text();const actual=await sha256(code);if(actual.toLowerCase()!==patch.sha256.toLowerCase())throw Error('ตรวจสอบความถูกต้องของแพตช์ '+patch.id+' ไม่ผ่าน');await dbPut({id:patch.id,sha256:patch.sha256,code,version:manifest.version});done++;$id('ms-update-bar').style.width=Math.round(done/Math.max(1,needed.length)*100)+'%'}
    // Patch code is activated on the next clean launch, after all files are cached.
    localStorage.setItem('ms_update_version',manifest.version);currentVersion=manifest.version;$id('ms-update-status').textContent='อัปเดตสำเร็จ! กำลังรีโหลดเกม…';$id('ms-update-bar').style.width='100%';setTimeout(()=>location.reload(),650)
   }catch(e){console.error(e);$id('ms-update-status').textContent='อัปเดตไม่สำเร็จ: '+e.message+' — เกมเดิมและเซฟยังคงอยู่';btn.disabled=false;$id('ms-update-later').disabled=false}}
@@ -1308,4 +1298,139 @@ setInterval(fill,1500);setTimeout(fill,800);
 })();
 </script>
 
+<script>
+/* ===== SKIBIDI EVENT v1 (phase 1-2) ===== */
+(function(){
+'use strict';
+const GR={R:{c:'#e8e8e8',n:'R'},C:{c:'#4aa8ff',n:'C'},S:{c:'#b36bff',n:'S'},SSS:{c:'#e0884a',n:'SSS'}};
+const SK=[
+{id:'cam',g:'R',th:'กล้องแมน',rt:33.4,k:'cam',s:1},
+{id:'spk',g:'R',th:'สปีกเกอร์แมน',rt:31.4,k:'spk',s:1},
+{id:'tvm',g:'C',th:'ทีวีแมน',rt:10,k:'tv',s:1.2},
+{id:'lsp',g:'C',th:'ลำโพงใหญ่',rt:9,k:'spk',s:1.5},
+{id:'lcg',g:'C',th:'กล้องใหญ่ถือปืน',rt:8,k:'cam',s:1.5,gun:1},
+{id:'tcam',g:'S',th:'ไททันกล้อง',rt:3,k:'cam',s:2.4,glb:'titan_camera_man_1.0.glb'},
+{id:'tspk',g:'S',th:'ไททันลำโพง',rt:2.5,k:'spk',s:2.4},
+{id:'ttv',g:'S',th:'ไททันทีวี',rt:2,k:'tv',s:2.4},
+{id:'xspk',g:'SSS',th:'Titan Speaker Man Upgrade',rt:.3,pity:280,glb:'upgraded-titan-speakerman.glb',k:'spk',s:2.8,
+ bf:['ดาเมจ +10%','คูลดาวน์สกิล -8%','คลื่นเสียงกว้างขึ้น +20%','ชาร์จอัลติเร็ว +20%','ดาเมจรวม +15% · สกินทอง']},
+{id:'xcam',g:'SSS',th:'Titan Cameraman Upgrade',rt:.25,pity:300,glb:'upgraded_titan_cameraman.glb',k:'cam',s:2.8,
+ bf:['HP +10%','ดาเมจ Core Flame +12%','Gravity Pull ดึงไกลขึ้น +25%','เกราะ +15%','ดาเมจรวม +15% · สกินทอง']},
+{id:'xtv',g:'SSS',th:'Titan Cinema Man',rt:.15,pity:370,glb:'cinemaman.glb',k:'tv',s:2.8,
+ bf:['ดาเมจ +10%','สตั้นนานขึ้น +0.5 วิ','คูลดาวน์ -10%','ชาร์จอัลติเร็ว +20%','ดาเมจรวม +15% · สกินทอง']}];
+const BY=Object.fromEntries(SK.map(c=>[c.id,c]));
+const REF={R:5,C:10,S:25,SSS:200},KEY='ms_skibidi';
+let st={tc:0,own:{},star:{},pity:{xspk:0,xcam:0,xtv:0},n:0};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.own){st=Object.assign(st,j);st.pity=Object.assign({xspk:0,xcam:0,xtv:0},j.pity)}}catch(e){}
+const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.SKIBIDI={get:()=>st,add:n=>{st.tc+=n;sv();paint()},chars:SK};
+
+/* ---------- pull logic ---------- */
+const roll=(min)=>{let L=SK;if(min)L=SK.filter(c=>c.g!=='R');const T=L.reduce((a,c)=>a+c.rt,0);let r=Math.random()*T;for(const c of L){if(r<c.rt)return c;r-=c.rt}return L[0]};
+function one(tenth){
+ for(const c of SK)if(c.pity)st.pity[c.id]++;
+ const hit=SK.find(c=>c.pity&&st.pity[c.id]>=c.pity);
+ let ch=hit||roll(false);
+ if(tenth&&!hit&&ch.g==='R')ch=roll(true);
+ if(ch.pity)st.pity[ch.id]=0;
+ let kind,amt=0;
+ if(!st.own[ch.id]){st.own[ch.id]=1;kind='new';if(ch.g==='SSS')st.star[ch.id]=0}
+ else if(ch.g==='SSS'&&(st.star[ch.id]||0)<5){st.star[ch.id]=(st.star[ch.id]||0)+1;kind='star'}
+ else{amt=REF[ch.g];st.tc+=amt;kind='coin'}
+ st.n++;return{ch,kind,amt}}
+function pull(n){const c=n===1?50:500;if(st.tc<c){toast('Toilet Coin ไม่พอ (ต้องใช้ '+c+')');return}
+ st.tc-=c;const out=[];for(let i=0;i<n;i++)out.push(one(n===10&&i===9));sv();paint();result(out)}
+
+/* ---------- UI shell ---------- */
+const css=document.createElement('style');css.textContent=`
+#skv{position:fixed;inset:0;z-index:99998;background:#0b0d12;color:#fff;font-family:inherit;display:none;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#skv *{box-sizing:border-box}#skh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#12161f;gap:8px}
+#skh b{color:#ffd24d}#skb{flex:1;overflow:auto;padding:10px;-webkit-overflow-scrolling:touch}
+.skt{display:flex;gap:6px;padding:6px 10px;background:#12161f}.skt button,.skbtn{flex:1;background:#1c2230;color:#fff;border:2px solid #3a4560;border-radius:10px;padding:10px 6px;font-size:14px}
+.skt button.on{border-color:#7bd45a;color:#7bd45a}.skbtn small{display:block;opacity:.7;font-size:11px}
+.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.skc{border:2px solid;border-radius:10px;background:#141926;padding:4px;text-align:center;font-size:12px;position:relative}
+.skc img{width:100%;aspect-ratio:220/280;object-fit:cover;border-radius:6px;background:#0a0c12}
+.skc small{display:block;opacity:.75}.skc.lock img{filter:brightness(0)}
+.skrow{display:flex;gap:8px;padding:8px 10px;background:#12161f}
+#skview{position:fixed;inset:0;z-index:99999;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px}
+#skview canvas{max-width:100%;touch-action:none;border-radius:12px;background:radial-gradient(#2a3248,#0a0c12)}
+#skt{position:fixed;left:50%;top:14%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:20px;z-index:100001;display:none;font-size:14px}
+.skp{animation:skp .5s both}@keyframes skp{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes sks{50%{box-shadow:0 0 22px 6px var(--g)}}.skc.glow{animation:sks 1.2s infinite}`;
+document.head.appendChild(css);
+const V=document.createElement('div');V.id='skv';V.innerHTML=`<div id='skh'><button class='skbtn' style='flex:0 0 auto;padding:6px 12px' id='skx'>← กลับ</button><span>🚽 อีเวนต์สกิบิดี้</span><b id='skc'></b></div><div class='skt'><button id='t1' class='on'>แบนเนอร์</button><button id='t2'>คลัง</button></div><div id='skb'></div><div class='skrow' id='skr'><button class='skbtn' id='p1'>สุ่ม 1 ครั้ง<small>50 Toilet Coin</small></button><button class='skbtn' id='p10'>สุ่ม 10 ครั้ง<small>500 · ครั้งที่ 10 การันตี C+</small></button></div>`;
+document.body.appendChild(V);
+const VW=document.createElement('div');VW.id='skview';document.body.appendChild(VW);
+const TS=document.createElement('div');TS.id='skt';document.body.appendChild(TS);
+const $=i=>document.getElementById(i);let tab=1,tt;
+function toast(t){TS.textContent=t;TS.style.display='block';clearTimeout(tt);tt=setTimeout(()=>TS.style.display='none',1800)}
+V.addEventListener('pointerdown',e=>e.stopPropagation());VW.addEventListener('pointerdown',e=>e.stopPropagation());
+$('skx').onclick=()=>{V.style.display='none'};
+$('t1').onclick=()=>{tab=1;paint()};$('t2').onclick=()=>{tab=2;paint()};
+$('p1').onclick=()=>pull(1);$('p10').onclick=()=>pull(10);
+function open(){V.style.display='flex';paint()}
+(function addBtn(){const nav=$('nav');if(!nav){return setTimeout(addBtn,300)}
+ const b=document.createElement('button');b.className='nb';b.style.borderColor='#7bd45a';b.style.color='#7bd45a';b.innerHTML='🚽 อีเวนต์สกิบิดี้<small>ตู้สุ่ม · คลัง · Toilet Coin</small>';b.onclick=open;nav.appendChild(b)})();
+
+/* ---------- 3D ---------- */
+const TH=()=>window.THREE;let glt=null,TR=null,SC=null,CM=null;const cache={},thumbs={};
+const loadLib=()=>glt||(glt=new Promise((ok,no)=>{if(TH().GLTFLoader)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}));
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('sk_models',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no});
+const dbG=async k=>{const d=await idb();return new Promise(ok=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})};
+const dbS=async(k,v)=>{const d=await idb();d.transaction('f','readwrite').objectStore('f').put(v,k)};
+const ALI={tcam:['titan_camera_man_1_0.glb','titan_camera_man_1_0_1.glb'],xcam:['upgraded_titan_cameraman_1.glb'],xspk:['upgraded-titan-speakerman_1.glb'],xtv:['titan_cinema_man_1_1.glb']};const names=c=>[c.glb,...(ALI[c.id]||[])];
+async function glbBuf(c){for(const n of names(c)){const b=await dbG(n);if(b)return await b.arrayBuffer()}for(const n of names(c)){try{const r=await fetch(encodeURI(n));if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))return await r.arrayBuffer()}catch(e){}}return null}
+const bx=(p,w,h,d,c,x,y,z,em)=>{const T=TH(),m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:c,roughness:.6,metalness:.3,emissive:em||0,emissiveIntensity:em?1:0}));m.position.set(x,y,z);p.add(m);return m};
+function proc(c){const T=TH(),g=new T.Group(),col={cam:0x2b2f3a,spk:0x20232b,tv:0x1b1d25}[c.k];
+ bx(g,.5,1,.4,0x14161c,-.28,.5,0);bx(g,.5,1,.4,0x14161c,.28,.5,0);bx(g,1.3,1.3,.7,col,0,1.65,0);bx(g,.35,1.1,.35,col,-.85,1.6,0);bx(g,.35,1.1,.35,col,.85,1.6,0);
+ const h=new T.Group();h.position.set(0,2.75,0);g.add(h);
+ if(c.k==='cam'){bx(h,1,.7,.8,0x3a3f4d,0,0,0);const l=new T.Mesh(new T.CylinderGeometry(.28,.34,.5,16),new T.MeshStandardMaterial({color:0x111,metalness:.8,roughness:.2}));l.rotation.x=Math.PI/2;l.position.z=.6;h.add(l);bx(h,.2,.2,.2,0xff3030,.35,.45,0,0xff2020)}
+ else if(c.k==='spk'){bx(h,.9,1,.7,0x15171c,0,0,0);for(const y of[.22,-.22]){const s=new T.Mesh(new T.CylinderGeometry(.26,.26,.1,18),new T.MeshStandardMaterial({color:0x777c88,metalness:.7,roughness:.3}));s.rotation.x=Math.PI/2;s.position.set(0,y,.38);h.add(s)}}
+ else{bx(h,1.15,.9,.5,0x23262f,0,0,0);bx(h,.95,.7,.05,0x4ae6ff,0,0,.28,0x2ac8e8)}
+ if(c.gun)bx(g,.25,.25,1.6,0x555a66,.9,1.4,.8);
+ if(c.s>2){const o=new T.Mesh(new T.SphereGeometry(.28,12,10),new T.MeshBasicMaterial({color:c.g==='SSS'?0xff8a3a:0x8ac8ff}));o.position.set(0,1.8,.4);g.add(o);bx(g,.6,.4,.6,0x333845,-.95,2.2,0);bx(g,.6,.4,.6,0x333845,.95,2.2,0)}
+ return g}
+async function model(c){if(cache[c.id])return cache[c.id];const T=TH();let o=null;
+ if(c.glb){try{const b=await glbBuf(c);if(b){await loadLib();o=await new Promise((ok,no)=>new T.GLTFLoader().parse(b,'',g=>ok(g.scene),no))}}catch(e){console.warn('GLB',c.glb,e)}}
+ c.fake=!o;if(!o)o=proc(c);
+ const bb=new T.Box3().setFromObject(o),sz=bb.getSize(new T.Vector3()),ct=bb.getCenter(new T.Vector3()),k=3.4/Math.max(sz.y,.01);
+ const w=new T.Group();o.scale.multiplyScalar(k);o.position.set(-ct.x*k,-bb.min.y*k,-ct.z*k);w.add(o);cache[c.id]=w;return w}
+function stage(r){const T=TH();const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x445,.9));const d=new T.DirectionalLight(0xffffff,1);d.position.set(4,8,6);sc.add(d);const cm=new T.PerspectiveCamera(34,r.domElement.width/r.domElement.height,.1,100);cm.position.set(0,2.1,8.2);cm.lookAt(0,1.7,0);return{sc,cm}}
+async function thumb(c){if(thumbs[c.id])return thumbs[c.id];try{const T=TH();if(!TR){TR=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});TR.setSize(220,280);TR.outputEncoding=T.sRGBEncoding;const s=stage(TR);SC=s.sc;CM=s.cm}
+ const m=await model(c);m.rotation.y=-.5;SC.add(m);TR.render(SC,CM);SC.remove(m);m.rotation.y=0;return thumbs[c.id]=TR.domElement.toDataURL()}catch(e){return''}}
+function gold(m,on){const T=TH();m.traverse(q=>{if(!q.isMesh)return;if(!q.userData.o)q.userData.o=Array.isArray(q.material)?q.material:q.material.clone();const a=q.userData.o;const f=x=>{if(!on)return x;const y=x.clone();y.color&&y.color.set(0xffc233);y.metalness=.9;y.roughness=.25;y.map=null;y.vertexColors=false;y.needsUpdate=true;return y};q.material=Array.isArray(a)?a.map(f):f(a)})}
+async function viewer(c){const T=TH();VW.innerHTML='';VW.style.display='flex';const r=new T.WebGLRenderer({antialias:true,alpha:true});const W=Math.min(innerWidth-20,420),H=Math.min(innerHeight*.62,520);r.setSize(W,H);r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;const s=stage(r);
+ VW.innerHTML=`<b style='color:${GR[c.g].c}'>${c.th} · ${GR[c.g].n}</b>`;VW.appendChild(r.domElement);
+ const info=document.createElement('div');info.style.cssText='text-align:center;font-size:13px;max-width:420px';VW.appendChild(info);
+ const row=document.createElement('div');row.style.cssText='display:flex;gap:8px';VW.appendChild(row);
+ const cl=document.createElement('button');cl.className='skbtn';cl.textContent='ปิด';row.appendChild(cl);
+ const m=await model(c);s.sc.add(m);let on=true,ry=0,drag=0,lx=0,gd=false,live=true;
+ const stars=st.star[c.id]||0;
+ if(c.g==='SSS'){info.innerHTML=`<div style='color:#ffd24d;font-size:22px'>${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div>`+c.bf.map((t,i)=>`<div style='opacity:${i<stars?1:.4}'>${i<stars?'✔':'🔒'} ดาว ${i+1}: ${t}</div>`).join('');
+  if(stars>=5){const gb=document.createElement('button');gb.className='skbtn';gb.textContent='สกินทอง: ปิด';gb.onclick=()=>{gd=!gd;gold(m,gd);gb.textContent='สกินทอง: '+(gd?'เปิด':'ปิด')};row.insertBefore(gb,cl)}}
+ if(c.fake&&c.glb){const fb=document.createElement('button');fb.className='skbtn';fb.textContent='เลือกไฟล์โมเดล .glb';fb.onclick=()=>pickFiles();row.insertBefore(fb,cl);info.innerHTML+=`<div style='opacity:.7'>ยังโหลดไฟล์ ${c.glb} ไม่ได้ (ตอนนี้แสดงโมเดลแทนชั่วคราว)</div>`}
+ const cv=r.domElement;cv.onpointerdown=e=>{drag=1;lx=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){ry+=(e.clientX-lx)*.01;lx=e.clientX}};cv.onpointerup=()=>{drag=0};
+ (function loop(){if(!live)return;if(!drag)ry+=.008;m.rotation.y=ry;r.render(s.sc,s.cm);requestAnimationFrame(loop)})();
+ cl.onclick=()=>{live=false;if(gd)gold(m,false);s.sc.remove(m);r.dispose();VW.style.display='none';VW.innerHTML=''}}
+function pickFiles(){const i=document.createElement('input');i.type='file';i.accept='.glb';i.multiple=true;i.onchange=async()=>{let n=0;for(const f of i.files){if(SK.some(c=>names(c).includes(f.name))){await dbS(f.name,f);n++}}
+ if(n){for(const c of SK)if(c.glb&&c.fake){delete cache[c.id];delete thumbs[c.id]}toast('บันทึกโมเดล '+n+' ไฟล์แล้ว เปิดดูใหม่ได้เลย');paint()}else toast('ชื่อไฟล์ไม่ตรงกับตัวละครในอีเวนต์')};i.click()}
+
+/* ---------- screens ---------- */
+function card(c,o){const d=document.createElement('div'),own=st.own[c.id],col=GR[c.g].c;d.className='skc'+(o.lock&&!own?' lock':'')+(c.g==='SSS'?' glow':'');d.style.borderColor=col;d.style.setProperty('--g',col);
+ d.innerHTML=`<img alt=''><div style='color:${col};font-weight:700'>${c.th}</div><small>${o.sub}</small>`;
+ thumb(c).then(u=>{d.firstChild.src=u});d.onclick=()=>{if(o.lock&&!own){toast('ยังไม่มีตัวนี้');return}viewer(c)};return d}
+function paint(){$('skc').textContent='🚽 '+st.tc;$('t1').className=tab===1?'on':'';$('t2').className=tab===2?'on':'';$('skr').style.display=tab===1?'flex':'none';const b=$('skb');b.innerHTML='';
+ if(tab===1){const h=document.createElement('div');h.style.cssText='font-size:12px;opacity:.85;margin-bottom:8px;line-height:1.6';
+  h.innerHTML=`อัตราสุ่ม: R ${(SK.filter(c=>c.g==='R').reduce((a,c)=>a+c.rt,0)).toFixed(1)}% · C 27% · S 7.5% · SSS 0.7%<br>การันตีแยกตัว: ${SK.filter(c=>c.pity).map(c=>c.th.replace('Titan ','').replace(' Upgrade','')+' '+st.pity[c.id]+'/'+c.pity).join(' · ')}<br>กดที่ตัวละครเพื่อดูโมเดล 3D หมุนได้`;b.appendChild(h);
+  for(const g of['SSS','S','C','R']){const t=document.createElement('div');t.style.cssText=`color:${GR[g].c};margin:8px 0 4px;font-weight:700`;t.textContent='เกรด '+g;b.appendChild(t);const gr=document.createElement('div');gr.className='skg';SK.filter(c=>c.g===g).forEach(c=>gr.appendChild(card(c,{sub:c.rt+'%'})));b.appendChild(gr)}
+  const dv=document.createElement('button');dv.className='skbtn';dv.style.cssText='margin-top:14px;width:100%;opacity:.6';dv.textContent='🛠 +1000 Toilet Coin (ทดสอบ · ชั่วคราวจนกว่าโหมดอีเวนต์เสร็จ)';dv.onclick=()=>{st.tc+=1000;sv();paint()};b.appendChild(dv)}
+ else{const gr=document.createElement('div');gr.className='skg';SK.forEach(c=>gr.appendChild(card(c,{lock:1,sub:c.g==='SSS'&&st.own[c.id]?'★'.repeat(st.star[c.id]||0)+'☆'.repeat(5-(st.star[c.id]||0)):st.own[c.id]?'มีแล้ว':'🔒'})));b.appendChild(gr)}}
+function result(out){const b=$('skb');b.innerHTML='';const gr=document.createElement('div');gr.className='skg';
+ out.forEach((o,k)=>{const d=card(o.ch,{sub:o.kind==='new'?'✨ NEW!':o.kind==='star'?'★ ดาว +1 ('+st.star[o.ch.id]+'/5)':'ซ้ำ +'+o.amt+' 🚽'});d.classList.add('skp');d.style.animationDelay=k*.1+'s';gr.appendChild(d)});b.appendChild(gr);
+ const ok=document.createElement('button');ok.className='skbtn';ok.style.cssText='margin-top:12px;width:100%';ok.textContent='ตกลง';ok.onclick=paint;b.appendChild(ok);
+ if(out.some(o=>o.ch.g==='SSS'))toast('🎉 ได้ SSS!')}
+})();
+
+</script>
 </body></html>
