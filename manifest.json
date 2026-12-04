@@ -1,11 +1,16 @@
 {
-  "version": "1.3.1",
-  "releaseNotes": "คอมโบเพิ่มดาเมจ + อัลติชาร์จเร็วขึ้น (แพตช์แรกผ่านระบบอัปเดตออนไลน์)",
+  "version": "1.3.2",
+  "releaseNotes": "อัปเดต 1.32: เพิ่มระบบบัญชีผู้เล่นด้วยชื่อและรหัสผ่าน บันทึกไว้ในโทรศัพท์เครื่องนี้ พร้อมระบบคอมโบและอัลติเดิม",
   "patches": [
     {
       "id": "combat-juice-v2",
       "url": "patches/combat-juice-v2.mjs",
       "sha256": "d5639cef3fae4777c997195279bc44b37f3c155d44a13c1d840efbab87c2916c"
+    },
+    {
+      "id": "local-account-v132",
+      "url": "patches/local-account-v132.mjs",
+      "sha256": "63d11d400c73eb5576072eaa87761f63d699657d9190bdc3fca45c622b05f01c"
     }
   ]
 }
