@@ -35,6 +35,7 @@ export default function(api){
  Object.keys(R.pity).forEach(k=>delete R.pity[k]);R.pity[22]=280;R.pity[23]=300;R.pity[24]=370;
  Object.keys(R.duplicate).forEach(k=>delete R.duplicate[k]);R.duplicate[22]=200;R.duplicate[23]=200;R.duplicate[24]=200;
  S.own=Array.from({length:25},(_,i)=>S.own&&S.own[i]?1:0);S.lv=S.lv||{};S.bk=S.bk||{};S.pity=S.pity||{};
+ [22,23,24].forEach(i=>{tiers[i].d=tiers[i].bd*(1+.2*(S.lv[i]||0))});
  function makeModel(i){
   const q=N[i-14],ix=i-14,g=new T.Group(),parts=[],legL=new T.Group(),legR=new T.Group(),armL=new T.Group(),armR=new T.Group(),torso=new T.Group();
   const gold=(S.lv[i]||0)>=5,base=gold?0xd5a53a:q[3],trim=gold?0xffe58a:q[4],dark=gold?0x76501a:q[5],glow=gold?0xffd84a:q[6];
