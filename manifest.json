@@ -1,6 +1,6 @@
 {
-  "version": "1.5.2",
-  "releaseNotes": "MECH SMASH 1.5.2: แก้เอฟเฟกต์ shock/dome ที่สกิลเรียกไม่พบ โดยติดตั้งตัวช่วยแบบ global",
+  "version": "1.5.3",
+  "releaseNotes": "MECH SMASH 1.5.3: รวมระบบตัวละครและโมเดล GLB, ระบบจัดขนาด/วางเท้า, แอนิเมชันและสกิล พร้อมระบบอีเวนต์และระบบเดิม รวมแพตช์ช่วย shock/dome โดยคงระบบเซฟและโค้ดเกมเดิม",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -33,6 +33,6 @@
       "sha256": "c59f524006f5ce818759afe24a049cd9c40c7aa48c268c6964e2c6357fd9117f"
     }
   ],
-  "gameVersion": "1.5.2",
+  "gameVersion": "1.5.3",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html"
 }
