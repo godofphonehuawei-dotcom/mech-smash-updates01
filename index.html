@@ -1419,7 +1419,7 @@ function paint(){$('skc').textContent='🚽 '+st.tc;$('t1').className=tab===1?'o
  if(tab===1){const h=document.createElement('div');h.style.cssText='font-size:12px;opacity:.85;margin-bottom:8px;line-height:1.6';
   h.innerHTML=`อัตราสุ่มรายตัวละคร · ไม่มีเกรด · ไม่มีการันตีหรือตัวบังคับออก<br>กดที่ตัวละครเพื่อดูโมเดล 3D หมุนได้`;b.appendChild(h);
   const gr=document.createElement('div');gr.className='skg';SK.forEach(c=>gr.appendChild(card(c,{sub:c.rt+'%'})));b.appendChild(gr);
-  const dv=document.createElement('button');dv.className='skbtn';dv.style.cssText='margin-top:14px;width:100%';dv.textContent='🔄 แลก 100 Scrap → 50 Toilet Coin';dv.onclick=()=>{if(typeof S2==='undefined'||S2.scrap<100){toast('Scrap ไม่พอ ต้องมีอย่างน้อย 100');return}S2.scrap-=100;st.tc+=50;saveSk();sv();paint();if(typeof ui==='function')ui();toast('แลกสำเร็จ! ได้ 50 Toilet Coin')};b.appendChild(dv)}
+  const dv=document.createElement('button');dv.className='skbtn';dv.style.cssText='margin-top:14px;width:100%;opacity:.6';dv.textContent='🛠 +1000 Toilet Coin (ทดสอบ · ชั่วคราวจนกว่าโหมดอีเวนต์เสร็จ)';dv.onclick=()=>{st.tc+=1000;saveSk();paint()};b.appendChild(dv)}
  else{const gr=document.createElement('div');gr.className='skg';SK.forEach(c=>gr.appendChild(card(c,{lock:1,sub:c.g==='SSS'&&st.own[c.id]?'★'.repeat(st.star[c.id]||0)+'☆'.repeat(5-(st.star[c.id]||0)):st.own[c.id]?'มีแล้ว':'🔒'})));b.appendChild(gr)}}
 function result(out){const b=$('skb');b.innerHTML='';const gr=document.createElement('div');gr.className='skg';
  out.forEach((o,k)=>{const d=card(o.ch,{sub:o.kind==='new'?'✨ NEW!':o.kind==='star'?'★ ดาว +1 ('+st.star[o.ch.id]+'/5)':'ซ้ำ +'+o.amt+' 🚽'});d.classList.add('skp');d.style.animationDelay=k*.1+'s';gr.appendChild(d)});b.appendChild(gr);
