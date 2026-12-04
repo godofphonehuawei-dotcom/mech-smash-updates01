@@ -1,6 +1,6 @@
 {
-  "version": "1.4.5",
-  "releaseNotes": "MECH SMASH 1.4.5: เพิ่ม Skibidi เข้าคลังหุ่นหลัก พร้อมสกิลและอัลติเมตเฉพาะตัว, Workshop และ Sewer Event; ปรับเลขเวอร์ชันและตัวอัปเดตให้ตรงกัน",
+  "version": "1.4.6",
+  "releaseNotes": "MECH SMASH 1.4.6: แก้บั๊กเริ่มเกมโหมดท่อระบายน้ำ Cannot read properties of undefined (reading 'color')",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -28,7 +28,7 @@
       "sha256": "1c7113c46cf3d49f8cf9b96988d926ee15d5d1f7be09aeadff0ddddae1a2a667"
     }
   ],
-  "gameVersion": "1.4.5",
+  "gameVersion": "1.4.6",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "043b3611be8f4eca396f690872c768cfae3c93cc2f3e1a0ff7566eaf306dc13b"
+  "gameSha256": "8c1fa797926ef0ff845dcbd280e0cebb6280dee785e617df34a3073b87b9ea33"
 }
