@@ -315,7 +315,30 @@ const STAR=[21,22,23,24],TH={22:240,23:250,24:350},SDUP={21:25,22:100,23:100,24:
 ['Crimson Typhoon','S',.5,5,7,0xe8d0d0,0xd01830,0x201014,0xff2a4a,2400,3.3,12.5,'#ff2a4a'],
 ['Gipsy Danger','S',.25,9,7,0xc8d8e8,0x4a6a8a,0x1c2430,0x4ad8ff,2800,3.4,11.5,'#4ad8ff']].forEach(a=>TIERS.push({r:a[4],m:a[0],n:'Event '+a[1],tg:a[1],c:a[12],W:a[5],R:a[6],D:a[7],G:a[8],hp:a[9],d:a[10],bd:a[10],s:a[11],kit:a[3],ev:1,rt:a[2]}));
 var SX={};
-TIERS.slice(14).forEach(t=>WP.push(Object.assign({},WP[t.kit])));
+TIERS.slice(14,25).forEach(t=>WP.push(Object.assign({},WP[t.kit])));
+
+// Skibidi characters are appended to the EXISTING main Mech roster.
+// Indices 14-24 remain the original Jaegers; Skibidi uses 25-35.
+const SKIBIDI_MAIN_START=25;
+const SKIBIDI_ROSTER=[
+ ['กล้องแมน','R','#d7dce5',0,620,1.05,8.2],
+ ['สปีกเกอร์แมน','R','#9aa6b8',1,640,1.08,8.3],
+ ['ทีวีแมน','C','#4aa8ff',9,760,1.2,8.8],
+ ['ลำโพงใหญ่','C','#4aa8ff',1,820,1.25,8.5],
+ ['กล้องใหญ่ถือปืน','C','#4aa8ff',0,850,1.3,8.4],
+ ['ไททันกล้อง','S','#b36bff',0,1450,2.0,9.4],
+ ['ไททันลำโพง','S','#b36bff',1,1480,2.05,9.6],
+ ['ไททันทีวี','S','#b36bff',9,1500,2.1,9.2],
+ ['Titan Speaker Man Upgrade','SSS','#e0884a',1,2200,2.8,10],
+ ['Titan Cameraman Upgrade','SSS','#e0884a',0,2300,2.9,9.8],
+ ['Titan Cinema Man','SSS','#e0884a',9,2250,2.85,9.7]
+];
+SKIBIDI_ROSTER.forEach((a,k)=>{
+ const kit=a[3],tier={r:({R:1,C:2,S:5,SSS:7})[a[1]],m:a[0],n:'Skibidi '+a[1],c:a[2],
+ W:TIERS[kit].W,R:TIERS[kit].R,D:TIERS[kit].D,G:TIERS[kit].G,
+ hp:a[4],d:a[5],bd:a[5],s:a[6],kit,ev:1,skibidi:1};
+ TIERS.push(tier);WP.push(Object.assign({},WP[kit]));
+});
 
 const tor=(p,r,t,c,x,y,z)=>{const m=new T.Mesh(new T.TorusGeometry(r,t,8,20),M(c,c));m.position.set(x,y,z);p.add(m);return m};
 const rz=(m,a)=>{m.rotation.z=a;return m},rx=(m,a)=>{m.rotation.x=a;return m};
@@ -337,7 +360,7 @@ const DECO={
 const MODES=[{n:'ง่าย',hp:.7,sp:.8,dmg:.6,k:.7,r:1,rec:0,win:10,pay:500},{n:'ปกติ',hp:1,sp:1,dmg:1,k:1,r:1.5,rec:2,win:15,pay:1000},{n:'ยาก',hp:1.4,sp:1.15,dmg:1.5,k:1.3,r:2.5,rec:4,win:20,pay:2000},{n:'ฝันร้าย',hp:2,sp:1.35,dmg:2.2,k:1.7,r:4,rec:6,win:25,pay:3000},{n:'อีเวนต์',hp:1.2,sp:1.05,dmg:1.2,k:1.2,r:1.5,rec:3,win:10,pay:0,sand:600},{n:'อีเวนต์ยากมาก',hp:2,sp:1.35,dmg:2.2,k:1.8,r:4,rec:5,win:20,pay:0,sand:2500,first:2000}];
 let MD=MODES[1],selM=1,selT=0,MET=[],GW=null,GAME_MODE='classic';
 let S2={scrap:100,own:[1,0,0,0,0,0,0],name:'',win:[0,0,0,0],v:2};try{for(const k of['ms2','ms1','mechsmash']){const j=JSON.parse(localStorage.getItem(k));if(j&&j.own){S2=Object.assign(S2,j);break}}}catch(e){}
-S2.own=Array.from({length:25},(_,i)=>S2.own[i]?1:0);S2.sand=+S2.sand||0;S2.lv=S2.lv||{};S2.bk=S2.bk||{};S2.pity=S2.pity||{};S2.codes=Array.isArray(S2.codes)?S2.codes:[];S2.upgrades=S2.upgrades&&typeof S2.upgrades==='object'?S2.upgrades:{};S2.own[0]=1;S2.win=[0,1,2,3,4,5].map(i=>+S2.win[i]||0);S2.scrap=+S2.scrap||0;S2.name=String(S2.name||'');S2.v=2;
+S2.own=Array.from({length:36},(_,i)=>S2.own[i]?1:0);S2.sand=+S2.sand||0;S2.lv=S2.lv||{};S2.bk=S2.bk||{};S2.pity=S2.pity||{};S2.codes=Array.isArray(S2.codes)?S2.codes:[];S2.upgrades=S2.upgrades&&typeof S2.upgrades==='object'?S2.upgrades:{};S2.own[0]=1;S2.win=[0,1,2,3,4,5].map(i=>+S2.win[i]||0);S2.scrap=+S2.scrap||0;S2.name=String(S2.name||'');S2.v=2;
 const sv=()=>{try{localStorage.setItem('ms2',JSON.stringify(S2))}catch(e){}};
 const shield=new T.Mesh(new T.SphereGeometry(3.2,16,12),new T.MeshBasicMaterial({color:0x4aa8ff,transparent:true,opacity:.28}));shield.visible=false;S.add(shield);
 const gw=new T.Mesh(new T.SphereGeometry(2.2,12,10),new T.MeshBasicMaterial({color:0x7a30c0,transparent:true,opacity:.7}));gw.visible=false;S.add(gw);
@@ -674,7 +697,7 @@ const b64=s=>btoa(unescape(encodeURIComponent(s))).split('+').join('-').split('/
 const unb64=s=>{let t=s.split('-').join('+').split('_').join('/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))};
 const hs=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0').slice(0,6)};
 function mkCode(){const p=['2',S2.name||'',Math.floor(S2.scrap),S2.own.join(''),S2.win.join(','),Math.floor(S2.sand||0),STAR.map(i=>(S2.lv[i]||0)+':'+(S2.bk[i]||0)).join(','),Object.keys(S2.pity).map(k=>k+':'+S2.pity[k]).join(','),(S2.codes||[]).join(','),JSON.stringify(S2.upgrades||{})].join('|');return 'MS2-'+b64(p)+'-'+hs(p)}
-function loadCode(c){try{c=c.trim();if(!c.startsWith('MS2-'))return'รหัสไม่ถูกต้อง';const i=c.lastIndexOf('-'),p=unb64(c.slice(4,i));if(hs(p)!==c.slice(i+1).toLowerCase())return'รหัสผิดหรือไม่ครบ';const a=p.split('|');S2.name=a[1];S2.scrap=+a[2]||0;S2.own=[...a[3]].map(x=>x==='1'?1:0);while(S2.own.length<25)S2.own.push(0);S2.own[0]=1;S2.win=(a[4]||'').split(',').map(x=>+x||0);while(S2.win.length<6)S2.win.push(0);S2.sand=+a[5]||0;S2.lv={};S2.bk={};(a[6]||'').split(',').forEach((x,k)=>{const[l,b]=x.split(':');if(STAR[k]){S2.lv[STAR[k]]=+l||0;S2.bk[STAR[k]]=+b||0}});S2.pity={};(a[7]||'').split(',').forEach(x=>{const[k,v]=x.split(':');if(k)S2.pity[k]=+v||0});S2.codes=(a[8]||'').split(',').filter(Boolean);try{S2.upgrades=JSON.parse(a[9]||'{}')||{}}catch(e){S2.upgrades={}}applyStars();sv();return''}catch(e){return'อ่านรหัสไม่ได้'}}
+function loadCode(c){try{c=c.trim();if(!c.startsWith('MS2-'))return'รหัสไม่ถูกต้อง';const i=c.lastIndexOf('-'),p=unb64(c.slice(4,i));if(hs(p)!==c.slice(i+1).toLowerCase())return'รหัสผิดหรือไม่ครบ';const a=p.split('|');S2.name=a[1];S2.scrap=+a[2]||0;S2.own=[...a[3]].map(x=>x==='1'?1:0);while(S2.own.length<36)S2.own.push(0);S2.own[0]=1;S2.win=(a[4]||'').split(',').map(x=>+x||0);while(S2.win.length<6)S2.win.push(0);S2.sand=+a[5]||0;S2.lv={};S2.bk={};(a[6]||'').split(',').forEach((x,k)=>{const[l,b]=x.split(':');if(STAR[k]){S2.lv[STAR[k]]=+l||0;S2.bk[STAR[k]]=+b||0}});S2.pity={};(a[7]||'').split(',').forEach(x=>{const[k,v]=x.split(':');if(k)S2.pity[k]=+v||0});S2.codes=(a[8]||'').split(',').filter(Boolean);try{S2.upgrades=JSON.parse(a[9]||'{}')||{}}catch(e){S2.upgrades={}}applyStars();sv();return''}catch(e){return'อ่านรหัสไม่ได้'}}
 const svp=document.createElement('div');svp.id='sv';svp.dataset.p='save';
 svp.innerHTML=`<h2>👤 โปรไฟล์ผู้เล่น</h2><input id='nmI' maxlength='16' placeholder='ใส่ชื่อผู้เล่น'><button class='nb' id='nmB'>บันทึกชื่อ</button><p>รหัสเซฟของคุณ (เก็บไว้ ใช้ย้ายข้อมูลข้ามเวอร์ชัน/เครื่อง)</p><textarea id='cdO' readonly rows='3'></textarea><button class='nb' id='cdC'>คัดลอกรหัส</button><p>มีรหัสเก่า? วางตรงนี้</p><textarea id='cdI' rows='3' placeholder='MS2-...'></textarea><button class='nb' id='cdL'>โหลดรหัส</button><p id='st'></p>`;
 ov.insertBefore(svp,bk);bk.dataset.p='mode inv shop save workshop';$('wal').dataset.p='home mode inv shop save workshop';
@@ -687,7 +710,7 @@ setTimeout(()=>{if(!S2.name){pg('save');toast('ตั้งชื่อผู้
 
 // ===== EVENT BANNER / STARS / MATRIX REVEAL =====
 function applyStars(){for(const i of STAR)TIERS[i].d=TIERS[i].bd*(1+.2*(S2.lv[i]||0))}applyStars();
-function pickEv(){let r=Math.random()*100;const L=TIERS.slice(14);for(let k=0;k<L.length;k++){if(r<L[k].rt)return 14+k;r-=L[k].rt}return 14}
+function pickEv(){let r=Math.random()*100;const L=TIERS.slice(14,25);for(let k=0;k<L.length;k++){if(r<L[k].rt)return 14+k;r-=L[k].rt}return 14}
 function evRoll(n){if(window.DEV)S2.sand=999999;const c=n===1?50:500;if(S2.sand<c){toast('ทรายอีเวนต์ไม่พอ ('+c+')');return}S2.sand-=c;const out=[];
  for(let k=0;k<n;k++){let i=pickEv();
   const g=TIERS[i];let kind='new',amt=0;
@@ -707,7 +730,7 @@ function sReveal(i,cb){const q=TIERS[i],o=document.createElement('div');o.id='mx
  o.onpointerdown=e=>{e.preventDefault();if(stage===2)return;if(stage===1){fin();return}if(!ready)return;stage=1;clearInterval(iv);T.style.display='none';cv.style.display='none';flash&&flash('#fff',.6);
   const N=gi===2?9:7,M=gi===3?14:10,w=100/N,h=100/M;for(let a=0;a<N;a++)for(let b=0;b<M;b++){const s=document.createElement('div');s.className='mxs';s.style.cssText+=`left:${a*w}%;top:${b*h}%;width:${w+.5}%;height:${h+.5}%;clip-path:polygon(${Math.random()*30}% ${Math.random()*30}%,100% ${Math.random()*40}%,${70+Math.random()*30}% 100%,0 ${70+Math.random()*30}%)`;o.appendChild(s);const dx=(a-N/2)*(60+Math.random()*80),dy=(b-M/2)*(60+Math.random()*80)+(gi===1?300:0);setTimeout(()=>{s.style.transform=`translate(${dx}px,${dy}px) rotate(${Math.random()*360-180}deg) scale(${.4+Math.random()})`;s.style.opacity=0},20)}
   $('mxr').classList.add('on');$('mxr').style.zIndex=-1;setTimeout(()=>{for(const s of[...o.querySelectorAll('.mxs')])s.remove();$('mxr').style.zIndex=0;stage=1},950);stage=2;setTimeout(()=>{stage=1},950)}}
-function evUI(){const p=$('evi');if(!p)return;const L=TIERS.slice(14);
+function evUI(){const p=$('evi');if(!p)return;const L=TIERS.slice(14,25);
  p.innerHTML=`<div class='evr'>`+L.map(t=>`<span style='border-color:${t.c};color:${t.c}'>${t.m} ${t.rt}%</span>`).join('')+`</div><small>สุ่มตามอัตราที่แสดง ไม่มีการันตี</small>`}
 function mdlUI(){const i=selMd,q=TIERS[i],lv=S2.lv[i]||0,bk=S2.bk[i]||0;$('mdi').innerHTML=`<h2 style='color:${q.c}'>${q.m}</h2><div style='font-size:26px;color:#ffd24d'>${'★'.repeat(lv)}${'☆'.repeat(5-lv)}</div><small>ดาเมจ +${lv*20}% · ดาวสำรอง ${bk}</small>`;$('mdu').style.opacity=bk>0&&lv<5?1:.4}
 function mdlOpen(i){selMd=i;setMech(i);pg('mdl');mdlUI()}
@@ -1322,6 +1345,18 @@ const REF={R:5,C:10,S:25,SSS:200},KEY='ms_skibidi';
 let st={tc:0,own:{},star:{},pity:{xspk:0,xcam:0,xtv:0},n:0};
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.own){st=Object.assign(st,j);st.pity=Object.assign({xspk:0,xcam:0,xtv:0},j.pity)}}catch(e){}
 const saveSk=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const syncMainCollection=()=>{
+ let changed=false;
+ SK.forEach((c,i)=>{
+  const mainIndex=25+i;
+  if(st.own[c.id]||S2.own[mainIndex]){st.own[c.id]=1;S2.own[mainIndex]=1}
+  else{S2.own[mainIndex]=0}
+  if(st.own[c.id])changed=true;
+ });
+ if(changed)saveSk();
+ sv();
+};
+syncMainCollection();
 window.SKIBIDI={get:()=>st,add:n=>{st.tc+=n;saveSk();paint()},chars:SK};
 
 /* ---------- pull logic ---------- */
@@ -1334,7 +1369,7 @@ function one(tenth){
  else{amt=REF[ch.g];st.tc+=amt;kind='coin'}
  st.n++;return{ch,kind,amt}}
 function pull(n){const c=n===1?50:500;if(st.tc<c){toast('Toilet Coin ไม่พอ (ต้องใช้ '+c+')');return}
- st.tc-=c;const out=[];for(let i=0;i<n;i++)out.push(one(n===10&&i===9));saveSk();paint();result(out)}
+ st.tc-=c;const out=[];for(let i=0;i<n;i++)out.push(one(n===10&&i===9));syncMainCollection();const newest=out.find(o=>o.kind==='new');if(newest){const ix=SK.indexOf(newest.ch);if(ix>=0)selT=25+ix}saveSk();sv();ui();paint();result(out)}
 
 /* ---------- UI shell ---------- */
 const css=document.createElement('style');css.textContent=`
