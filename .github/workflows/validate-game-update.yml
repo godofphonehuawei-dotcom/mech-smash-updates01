@@ -36,7 +36,7 @@ jobs:
           const crypto = require('node:crypto');
           const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
           for (const patch of manifest.patches || []) {
-            const code = fs.readFileSync(patch.url, 'utf8').replace(/\\s+$/, '');
+            const code = fs.readFileSync(patch.url, 'utf8').replace(/\s+$/, '');
             const actual = crypto.createHash('sha256').update(code, 'utf8').digest('hex');
             if (actual !== patch.sha256) throw new Error('Patch checksum mismatch for ' + patch.id + ': ' + actual);
           }
