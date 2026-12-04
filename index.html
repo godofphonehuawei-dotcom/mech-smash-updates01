@@ -1050,11 +1050,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
  $('hp').classList.toggle('low',P.hp<P.max*.3)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!over&&!paused)togglePause(true)});
 
-window.MECH_SMASH_APP_VERSION='1.4.6';
+window.MECH_SMASH_APP_VERSION='1.4.7';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='1.4.6';
+ const BASE_VERSION='1.4.7';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'',checkOnStart:false};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -1769,36 +1769,51 @@ act.skill3=function(){const X=SX[TI];if(!X||!X.s3)return _s3.call(act);if(P.sk3>
 <script>
 /* ===== SEWER EVENT MODE (phase 5) ===== */
 (function(){'use strict';
-const MODE={sewerC:{win:15,tc:500,pay:2500},sewerG:{win:30,tc:1000,pay:5000}},isS=()=>!!MODE[GAME_MODE],SEW=0x55702a;
+const MODE={4:{win:15,tc:500,pay:2500},5:{win:30,tc:1000,pay:5000}},isS=()=>selM>=4&&GAME_MODE==='classic',cfg=()=>isS()?MODE[selM]:null;
+MODES[4].n='🚽 ท่อระบายน้ำ ยาก · 15 เวฟ';MODES[5].n='🚽 ท่อระบายน้ำ ยากมาก · 30 เวฟ';MODES[4].sand=MODES[5].sand=0;MODES[4].first=MODES[5].first=0;
+const MS=c=>{const m=new T.MeshStandardMaterial({color:c,roughness:.6,metalness:.1});m.emissiveIntensity=0;return m},CYG=new T.CylinderGeometry(1,1,1,16),SPG=new T.SphereGeometry(1,14,10),BXG=new T.BoxGeometry(1,1,1);
+function part(e,g,geo,c,x,y,z,sx,sy,sz,em){const m=new T.Mesh(geo,MS(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.userData.e=em||0;if(em){m.material.emissive.setHex(em);m.material.emissiveIntensity=1}g.add(m);e.parts.push(m);return m}
+function hideOld(e){for(const c of e.g.children)c.visible=false;for(const m of e.parts)m.visible=false;const g=new T.Group();e.g.add(g);e.skg=g;return g}
+function toilet(e,o){o=o||{};const g=hideOld(e),bc=o.bowl||0xeef2f4,sk=o.skin||0xe6b896;
+ part(e,g,CYG,bc,0,.45,0,.85,.9,.85);part(e,g,CYG,bc,0,1.05,.1,1.05,.3,1.1);part(e,g,BXG,bc,0,1.5,-.85,1.3,1.5,.5);part(e,g,CYG,0x9aa0a8,.7,1.8,-.85,.12,.25,.12);part(e,g,CYG,sk,0,1.6,.15,.3,.9,.3);
+ const h=new T.Group();h.position.set(0,2.5,.15);g.add(h);part(e,h,SPG,sk,0,0,0,.75,.8,.7);
+ for(const s of[-1,1]){part(e,h,SPG,0xffffff,s*.28,.12,.55,.17,.17,.12);part(e,h,SPG,o.eye||0x111111,s*.28,.12,.68,.08,.08,.05,o.eye);part(e,h,BXG,o.angry?0xc02020:sk,s*.28,.36,.6,.32,.08,.08)}
+ part(e,h,BXG,0x4a1a1a,0,-.32,.62,.4,.1,.1);return g}
+function mechSkin(e){const g=hideOld(e);part(e,g,BXG,0x3a4a6a,0,3.2,0,2.6,2.6,1.8);part(e,g,BXG,0x2a3550,0,3.2,.95,1.4,1.4,.2);part(e,g,SPG,0x4ae6ff,0,3.2,1.05,.45,.45,.2,0x4ae6ff);
+ for(const s of[-1,1]){part(e,g,BXG,0x4a5a7a,s*1.9,3.3,0,.8,2.4,.8);part(e,g,BXG,0x2a3550,s*.75,1,0,.9,2,.9)}
+ part(e,g,SPG,0x9be8ff,0,5.2,0,.95,.95,.95);part(e,g,SPG,0xe6b896,0,5.1,0,.5,.5,.5);part(e,g,BXG,0x111111,0,5.2,.45,.9,.15,.1);part(e,g,BXG,0xeeeeee,0,4.3,.2,.5,.3,.3);return g}
+function gToilet(e){const g=toilet(e,{bowl:0xdfe8dc,skin:0xc8d8a0,eye:0x7bd45a,angry:1});for(const s of[-1,1])part(e,g,CYG,0xa08050,s*1.4,1.2,-.3,.22,1.6,.22);part(e,g,SPG,0x7bd45a,0,1.1,.2,.5,.3,.5,0x2a6a10);return g}
+let hid=[];
+const findGnd=()=>S.children.find(c=>c.isMesh&&c.geometry&&c.geometry.type==='PlaneGeometry'&&c.geometry.parameters.width===400&&c.material&&c.material.color),findSky=()=>S.children.find(c=>c.isMesh&&c.geometry&&c.geometry.type==='SphereGeometry'&&c.geometry.parameters.radius===150);
+
 const tint=(e,c,a)=>{const s=new Set();for(const m of e.parts){const mt=m.material;if(s.has(mt)||mt.emissiveIntensity>0)continue;s.add(mt);mt.color.lerp(new T.Color(c),a||.55)}};
 const last=()=>E[E.length-1],bm=(w,h,d,c)=>new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:c}));
 /* ---- scene ---- */
 let env=null,deco=null,AC=[];
-function applyEnv(){if(!env)env={c:window.__MECH_GROUND.material.color.getHex(),bg:S.background.clone(),fg:S.fog.color.clone(),n:S.fog.near,f:S.fog.far};
- window.__MECH_GROUND.material.color.setHex(0x607a55);const g=new T.Color(0x1a2616);S.background=g;S.fog.color.copy(g);S.fog.near=28;S.fog.far=95;
+function applyEnv(){hid=S.children.filter(c=>c.isInstancedMesh||c.isSprite||(c.isMesh&&c.geometry&&c.geometry.type==='BoxGeometry'));for(const c of hid)c.visible=false;{const k=findSky();if(k)k.visible=false}const gm=findGnd();if(!env)env={c:gm?gm.material.color.getHex():0xffffff,bg:S.background.clone(),fg:S.fog.color.clone(),n:S.fog.near,f:S.fog.far};
+ if(gm)gm.material.color.setHex(0x607a55);const g=new T.Color(0x1a2616);S.background=g;S.fog.color.copy(g);S.fog.near=28;S.fog.far=95;
  if(!deco){deco=new T.Group();for(let i=0;i<14;i++){const a=i/14*6.2832,m=new T.Mesh(new T.CylinderGeometry(1.4,1.4,16,10),new T.MeshStandardMaterial({color:i%2?0x4a5448:0x3c4a40,roughness:.8}));m.position.set(Math.cos(a)*60,8,Math.sin(a)*60);deco.add(m);
   const p=new T.Mesh(new T.CylinderGeometry(.9,.9,40,8),new T.MeshStandardMaterial({color:0x6a5a3a,roughness:.7}));p.rotation.z=Math.PI/2;p.rotation.y=a;p.position.set(Math.cos(a)*58,13,Math.sin(a)*58);deco.add(p)}S.add(deco)}}
-function restoreEnv(){for(const a of AC)S.remove(a.m);AC=[];if(!env)return;window.__MECH_GROUND.material.color.setHex(env.c);S.background=env.bg;S.fog.color.copy(env.fg);S.fog.near=env.n;S.fog.far=env.f;if(deco){S.remove(deco);deco=null}env=null}
+function restoreEnv(){for(const c of hid)c.visible=true;hid=[];{const k=findSky();if(k)k.visible=true}for(const a of AC)S.remove(a.m);AC=[];if(!env)return;{const g2=findGnd();if(g2)g2.material.color.setHex(env.c)};S.background=env.bg;S.fog.color.copy(env.fg);S.fog.near=env.n;S.fog.far=env.f;if(deco){S.remove(deco);deco=null}env=null}
 /* ---- enemies ---- */
 function saws(e){const g=new T.Group();for(let i=0;i<4;i++){const a=i*1.5708,m=new T.Mesh(new T.CylinderGeometry(.9,.9,.12,10),new T.MeshBasicMaterial({color:0xc8ccd4}));m.rotation.x=Math.PI/2;m.position.set(Math.cos(a)*1.9,2.4,Math.sin(a)*1.9);g.add(m)}e.g.add(g);e.sawG=g}
 function rotor(e){const g=new T.Group();g.position.y=7.2;g.add(bm(8,.12,.4,0x30343c),bm(.4,.12,8,0x30343c),bm(.4,2.2,.4,0x30343c));e.g.add(g);e.rot=g}
-function grunt(ty,sw){spawn(ty);const e=last();tint(e,SEW);if(sw){e.sw=sw;if(sw==='saw'){saws(e);e.sp*=1.15}if(sw==='heli'){rotor(e);tint(e,0x4a6a9a,.5)}if(sw==='acid')tint(e,0xb0e030,.55)}return e}
-function mini(name,col,hpm,sw,msg){spawn(2);const e=last();e.hp*=hpm;e.mh=e.hp;e.sw=sw;e.bossName=name;e.g.scale.multiplyScalar(1.3);e.sz*=1.3;tint(e,col,.7);ring(e.g.position.x,e.g.position.z,8,col);pillar(e.g.position.x,e.g.position.z,col,2,1);say('MINI-BOSS: '+name,msg)}
-function boss(name,col,hpm,rew,type,sw,scale,msg){spawn(4);const b=last();b.bossType=type;b.bossName=name;b.bossReward=rew;b.hp*=hpm;b.mh=b.hp;b.bossPhase=0;b.bossColor=col;b.sw=sw;if(scale){b.g.scale.multiplyScalar(scale);b.sz*=scale}tint(b,col,.7);for(const m of b.parts){m.material.emissive.setHex(col);m.material.emissiveIntensity=.22}ring(b.g.position.x,b.g.position.z,10,col);pillar(b.g.position.x,b.g.position.z,col,2.6,1.2);say(name,msg)}
+function grunt(ty,sw){spawn(ty);const e=last();if(sw==='acid')toilet(e,{bowl:0x9be030,skin:0xb8d870});else if(sw==='saw')toilet(e,{bowl:0x9a9ea8,angry:1});else toilet(e);if(sw){e.sw=sw;if(sw==='saw'){saws(e);e.sp*=1.15}if(sw==='heli'){e.hy=3.2;rotor(e)}}return e}
+function mini(name,col,hpm,sw,msg){spawn(2);const e=last();const g=toilet(e,{bowl:0x502020,skin:0xc05040,angry:1,eye:0xff3030});if(sw==='laser')for(let i=0;i<11;i++){const a=i/11*6.2832;part(e,g,BXG,0xff3050,Math.cos(a)*1.25,1.1,Math.sin(a)*1.25,.2,.2,.5,0xff3050)}e.hp*=hpm;e.mh=e.hp;e.sw=sw;e.bossName=name;e.g.scale.multiplyScalar(1.3);e.sz*=1.3;tint(e,col,.7);ring(e.g.position.x,e.g.position.z,8,col);pillar(e.g.position.x,e.g.position.z,col,2,1);say('MINI-BOSS: '+name,msg)}
+function boss(name,col,hpm,rew,type,sw,scale,msg){spawn(4);const b=last();if(sw==='chief')mechSkin(b);else gToilet(b);b.bossType=type;b.bossName=name;b.bossReward=rew;b.hp*=hpm;b.mh=b.hp;b.bossPhase=0;b.bossColor=col;b.sw=sw;if(scale){b.g.scale.multiplyScalar(scale);b.sz*=scale}tint(b,col,.7);for(const m of b.parts){m.material.emissive.setHex(col);m.material.emissiveIntensity=.22}ring(b.g.position.x,b.g.position.z,10,col);pillar(b.g.position.x,b.g.position.z,col,2.6,1.2);say(name,msg)}
 function summon(k){for(let i=0;i<k;i++)grunt(0)}
 const _nw=nextWave;
 nextWave=function(){if(!isS())return _nw.apply(this,arguments);
- const w=++P.wave,W=MD.win,G=GAME_MODE==='sewerG';P.wt=2.5;const n=Math.min(Math.round((2+w*.8)*MD.k),16),fin=w===W,mb=w%5===0&&!fin,cnt=fin?(G?0:4):mb?Math.round(n*.6):n;
+ const w=++P.wave,W=MD.win,G=selM===5;P.wt=2.5;const n=Math.min(Math.round((2+w*.8)*MD.k),16),fin=w===W,mb=w%5===0&&!fin,cnt=fin?(G?0:4):mb?Math.round(n*.6):n;
  for(let i=0;i<cnt;i++){const r=Math.random();if(w<3||r<.35)grunt(0);else if(r<.6)grunt(1,'saw');else if(r<.8)grunt(3,'heli');else grunt(0,'acid')}
  if(mb){const q=w/5;if(G&&q>=3){mini('BERSERKER',0xff3030,2.6,'berserk','คลั่งแล้วทุบพื้น! ระวังวงแดง');mini('HENDECA-LASER',0xff3050,2.8,'laser','เลเซอร์ 11 ทิศ!')}else if(q%2)mini('BERSERKER',0xff3030,2.6,'berserk','คลั่งแล้วทุบพื้น! ระวังวงแดง');else mini('HENDECA-LASER',0xff3050,2.8,'laser','เลเซอร์ 11 ทิศ! หลบระหว่างเส้น')}
  else if(fin&&!G)boss('CHIEF SCIENTIST MECH',0x4ae6ff,1.7,300,1,'chief',1.1,'เรียกโดรนและยิงเลเซอร์กวาด');
  else if(fin)boss('G-TOILET',0x7bd45a,3.2,600,2,'gt',1.5,'3 เฟส: เรียกกองทัพ → น้ำวน → ไกเซอร์');
  else say('SEWER '+w+'/'+W,'ศัตรูท่อระบายน้ำ '+cnt+' ตัว!')};
 /* ---- hooks: start / menu / end ---- */
-const _start=start;start=function(){restoreEnv();const m=MODE[GAME_MODE];if(m){MD.win=m.win;MD.pay=m.pay;applyEnv()}return _start.apply(this,arguments)};
+const _start=start;start=function(){restoreEnv();const m=cfg();if(m){MD.win=m.win;MD.pay=m.pay;MD.sand=0;applyEnv()}return _start.apply(this,arguments)};
 const _pg=pg;pg=function(){restoreEnv();return _pg.apply(this,arguments)};
-const _eg=endGame;endGame=function(w){const m=MODE[GAME_MODE];_eg.apply(this,arguments);if(m&&w&&window.SKIBIDI){window.SKIBIDI.add(m.tc);$('ov').textContent+=' · ได้ '+m.tc+' 🚽 Toilet Coin!'}else if(m)$('ov').textContent+=' · (ชนะโหมดนี้เพื่อรับ Toilet Coin '+m.tc+')'};
-const _ui=ui;ui=function(){_ui.apply(this,arguments);const g=$('gm');if(!g)return;for(const[id,t,s]of[['sewerC','🚽 ท่อระบายน้ำ: ยาก','15 เวฟ · Chief Scientist · +500 🚽'],['sewerG','🚽 ท่อระบายน้ำ: ยากมาก','30 เวฟ · G-Toilet · +1000 🚽']]){const b=document.createElement('button');b.className='tb'+(GAME_MODE===id?' on':'');b.style.borderColor='#7bd45a';b.style.color='#9be86a';b.innerHTML=t+'<small>'+s+'</small>';b.onpointerdown=e=>{e.preventDefault();GAME_MODE=id;ui()};g.appendChild(b)}};
+const _eg=endGame;endGame=function(w){const m=cfg();_eg.apply(this,arguments);if(m&&w&&window.SKIBIDI){window.SKIBIDI.add(m.tc);$('ov').textContent+=' · ได้ '+m.tc+' 🚽 Toilet Coin!'}else if(m)$('ov').textContent+=' · (ชนะโหมดนี้เพื่อรับ Toilet Coin '+m.tc+')'};
 /* ---- AI ---- */
 function acid(e){const tx=P.x,tz=P.z,r=4.5,m=new T.Mesh(new T.CircleGeometry(1,28),new T.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.45,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(tx,.12,tz);m.scale.setScalar(r);S.add(m);AC.push({m,x:tx,z:tz,r,t:1.4,l:0,e,k:0,dm:(e.dm||1)*MD.dmg})}
 function acStep(dt){for(const a of AC){if(a.t>0){a.t-=dt;a.m.material.opacity=.3+.3*Math.abs(Math.sin(a.t*10));if(a.t<=0){a.m.material.color.setHex(0x9be030);a.m.material.opacity=.55;a.l=2.5;ring(a.x,a.z,a.r,0x9be030);if(Math.hypot(P.x-a.x,P.z-a.z)<a.r&&P.y<2)hurt(26*a.dm)}}else{a.l-=dt;a.k-=dt;if(a.k<=0){a.k=.5;if(Math.hypot(P.x-a.x,P.z-a.z)<a.r&&P.y<2)hurt(7*a.dm)}}}
@@ -1819,7 +1834,7 @@ function tick(e,dt){const p=e.g.position,k=e.sw,dx=P.x-p.x,dz=P.z-p.z,d=Math.hyp
   if(e.t2<=0){if(ph===0){e.t2=6;ring(p.x,p.z,9,0x7bd45a);summon(3);say('G-TOILET','FLUSH! เรียกกองทัพ')}
    else if(ph===1){e.t2=5.5;e.pullT=2.2;ring(p.x,p.z,18,0x6a8f2a);TM.push({t:2.3,f:()=>{if(e.dead)return;ring(p.x,p.z,9,0xffffff);shake=1.5;if(Math.hypot(P.x-p.x,P.z-p.z)<9&&P.y<2)hurt(dm(40))}})}
    else{e.t2=3;for(let i=0;i<3;i++){const a=Math.random()*6.2832,rr=i?Math.random()*10:0,tx=P.x+Math.sin(a)*rr,tz=P.z+Math.cos(a)*rr;ring(tx,tz,4.5,0xff6a30);TM.push({t:.9,f:()=>{if(e.dead)return;pillar(tx,tz,0xff6a30,2,.5);shake=1;if(Math.hypot(P.x-tx,P.z-tz)<4.5&&P.y<2)hurt(dm(36))}})}}}}}
-const _hk=hk;hk=function(n,dt){_hk(n,dt);try{if(!isS()||paused||over)return;acStep(dt);for(const e of E)if(e.sw&&!e.dead&&!e.thrown)tick(e,dt)}catch(er){console.error('[sewer]',er)}};
+const _hk=hk;hk=function(n,dt){_hk(n,dt);try{if(!isS()||paused||over)return;acStep(dt);for(const e of E){if(e.skg&&!e.dead){e.bob=(e.bob||0)+dt*9;e.skg.position.y=(e.hy||0)+Math.abs(Math.sin(e.bob))*.18;e.skg.rotation.z=Math.sin(e.bob)*.05}if(e.sw&&!e.dead&&!e.thrown)tick(e,dt)}}catch(er){console.error('[sewer]',er)}};
 })();
 </script>
 </body></html>
