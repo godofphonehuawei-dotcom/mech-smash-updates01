@@ -1,24 +1,11 @@
 {
-  "version": "1.2.4",
-  "gameVersion": "1.2.4",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "7dd7e2b0c445ad039206d738738e1b6577af9136314bf54ac9a5d10db0336e8d",
-  "releaseNotes": "เพิ่ม Combat Juice: เอฟเฟกต์ HIT, แฟลช และแรงสั่นเมื่อโจมตีโดน",
+  "version": "1.3.1",
+  "releaseNotes": "คอมโบเพิ่มดาเมจ + อัลติชาร์จเร็วขึ้น (แพตช์แรกผ่านระบบอัปเดตออนไลน์)",
   "patches": [
     {
-      "id": "full-game-updater-1",
-      "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/full-game-updater.mjs",
-      "sha256": "8c8673eba70a03668d8cf8c5da4f09256d7fb960e409940b048eb811a04e8dbc"
-    },
-    {
-      "id": "workshop-exit-fix-1.2.2",
-      "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/workshop-exit-fix.mjs",
-      "sha256": "21a0966125556e1beb9ccdeb3fc48078fe9b837bb6a53b605b0ba5268d2bf517"
-    },
-    {
       "id": "combat-juice",
-      "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/patches/combat-juice.mjs",
-      "sha256": "68c119aa8cf489a817ce6874916da763a0fb456c7c9975f7778bcd54fbdcb028"
+      "url": "patches/combat-juice.mjs",
+      "sha256": "97b4c70e020b14045114b03deddcbc7da7af6274fdf39ff55fee15774961350e"
     }
   ]
 }
