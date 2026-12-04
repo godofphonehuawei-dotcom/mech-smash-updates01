@@ -3,9 +3,9 @@
   "releaseNotes": "คอมโบเพิ่มดาเมจ + อัลติชาร์จเร็วขึ้น (แพตช์แรกผ่านระบบอัปเดตออนไลน์)",
   "patches": [
     {
-      "id": "combat-juice",
-      "url": "patches/combat-juice.mjs",
-      "sha256": "e105b7f146c53a5373957dd221b0d2bb4998d510ec8139bf124742641c975b9a"
+      "id": "combat-juice-v2",
+      "url": "patches/combat-juice-v2.mjs",
+      "sha256": "d5639cef3fae4777c997195279bc44b37f3c155d44a13c1d840efbab87c2916c"
     }
   ]
 }
