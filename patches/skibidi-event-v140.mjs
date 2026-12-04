@@ -111,6 +111,37 @@ export default function(api){
  function revealResults(out){let n=0;function next(){if(n>=out.length){rev.style.display='none';panel.style.display='block';refresh();panel.querySelector('#msStatus').textContent='สุ่มสำเร็จ '+out.length+' ครั้ง';return}const o=out[n++],q=tiers[o.i],sss=o.i>=22;panel.style.display='none';rev.className=sss?'sss':'';rev.style.display='flex';const card=rev.querySelector('#msCard');card.textContent=q.m;card.style.borderColor=q.c;card.style.color=q.c;rev.querySelector('#msSub').textContent=o.result==='NEW'?'✨ ตัวละครใหม่!':o.result==='STAR'?'★ ได้ดาวสำรอง +1':'ซ้ำ · ได้ทราย +'+o.refund;rev.onclick=()=>{rev.style.display='none';setTimeout(next,180)}}next()}
  function reveal(out){revealResults(out)}
  const nav=api.menu&&api.menu.nav;if(nav){const b=[...nav.querySelectorAll('button')].find(x=>x.textContent.includes('ตู้อีเวนต์'));if(b){b.innerHTML='🚽 SKIBIDI EVENT<small>กาชาตัวละคร · โมเดล 3D</small>';b.onclick=e=>{e.preventDefault();open()}}}
+ // Replace the arena enemies with recognizable fan-made Skibidi-style toilet silhouettes.
+ api.setEnemyFactory((ty,original)=>{
+  const e=original(ty),g=new T.Group(),parts=[],arms=[],legs=[];
+  const bodyMat=c=>new T.MeshStandardMaterial({color:c,metalness:.22,roughness:.58});
+  const add=(p,geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;p.add(m);parts.push(m);return m};
+  const bowl=bodyMat(ty===3?0x8b1f27:ty===4?0x3b414a:0xd7dce0),rim=bodyMat(ty===3?0xff303d:0x8b9aa8),skin=bodyMat(ty===4?0xc3b3a0:0xb7a18e),dark=bodyMat(0x20232a),glow=bodyMat(ty===3?0xff2638:ty===4?0xff3030:0x65e6ff);
+  add(g,new T.CylinderGeometry(1.15,1.35,1.15,24),bowl,0,0.7,0,1,1,.95);
+  add(g,new T.TorusGeometry(1.1,.13,10,28),rim,0,1.3,0,1,1,.9);
+  add(g,new T.CylinderGeometry(.68,.82,.28,24),dark,0,1.32,0,1,1,.95);
+  const head=new T.Group();head.position.set(0,2.05,.12);g.add(head);
+  add(head,new T.SphereGeometry(ty===4?1.05:.72,18,14),skin,0,.25,.1,1,1.08,.9);
+  add(head,new T.BoxGeometry(ty===4?1.4:1,.18,.16),dark,0,.42,.72);
+  add(head,new T.SphereGeometry(.1,10,8),glow,-.23,.43,.78);
+  add(head,new T.SphereGeometry(.1,10,8),glow,.23,.43,.78);
+  add(head,new T.BoxGeometry(.45,.12,.12),dark,0,.05,.83);
+  if(ty===1){for(const side of [-1,1]){const a=new T.Group();a.position.set(side*1.1,1.55,0);g.add(a);arms.push(a);add(a,new T.TorusGeometry(.72,.12,8,24),rim,0,0,0,1,1,1);add(a,new T.CylinderGeometry(.12,.12,.35,12),glow,0,0,0)}}
+  else if(ty===2){const rotor=new T.Group();rotor.position.set(0,4.2,0);g.add(rotor);for(let k=0;k<4;k++){const blade=add(rotor,new T.BoxGeometry(.18,.12,2.2),dark,0,0,0,1,1,1);blade.rotation.y=k*Math.PI/2}e.rotor=rotor}
+  else if(ty===3){for(const side of [-1,1]){const arm=new T.Group();arm.position.set(side*1.1,1.8,0);g.add(arm);arms.push(arm);add(arm,new T.BoxGeometry(.35,1.4,.35),dark,0,-.55,0);add(arm,new T.ConeGeometry(.22,.8,8),glow,0,-1.4,.2)}}
+  else if(ty===4){ // G-Toilet / Chief Scientist Mech boss silhouette
+   add(g,new T.BoxGeometry(2.5,1.4,1.5),dark,0,2.2,-.65);
+   for(const side of [-1,1]){const arm=new T.Group();arm.position.set(side*1.5,2.7,-.4);g.add(arm);arms.push(arm);add(arm,new T.BoxGeometry(.6,1.6,.7),rim,0,-.5,0);add(arm,new T.CylinderGeometry(.28,.28,1.4,12),glow,0,-1.5,.35)}
+   for(let k=0;k<6;k++)add(g,new T.BoxGeometry(.18,.6,.18),glow,(k-2.5)*.38,3.1,-1.1);
+  }
+  if(ty!==1&&ty!==3&&ty!==4){for(const side of [-1,1]){const leg=new T.Group();leg.position.set(side*.55,.5,0);g.add(leg);legs.push(leg);add(leg,new T.BoxGeometry(.35,.9,.4),dark,0,-.25,0)}}
+  if(ty===4)g.scale.setScalar(2.3);else if(ty===2)g.scale.setScalar(1.2);else g.scale.setScalar(ty===1?1.25:1);
+  e.g=g;e.parts=parts;e.arms=arms;e.legs=legs;e.tail=null;e.cry=null;e.ph=0;
+  e.bossName=ty===4?(api.gameState.mode&&api.gameState.mode.n==='Skibidi Very Hard'?'G-Toilet':'Chief Scientist Mech'):e.bossName;
+  e.bossColor=ty===4?0xff3030:e.bossColor;
+  e.bossReward=ty===4?100:0;
+  return e;
+ });
  // Event rewards: hard 15 waves = 500 sand; very hard 30 waves = 1000 sand.
  if(api.modes[4])Object.assign(api.modes[4],{n:'Skibidi Hard',win:15,sand:500,first:0});
  if(api.modes[5])Object.assign(api.modes[5],{n:'Skibidi Very Hard',win:30,sand:1000,first:0});
