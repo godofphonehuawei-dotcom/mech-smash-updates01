@@ -30,6 +30,7 @@ public class MainActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private File gameFile;
     private volatile boolean checking = false;
+    private String installedVersion = ASSET_VERSION;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -73,6 +74,7 @@ public class MainActivity extends Activity {
         gameFile = new File(getFilesDir(), "game/index.html");
         try {
             if (!gameFile.exists()) copyBundledGame();
+            installedVersion = getPreferences(MODE_PRIVATE).getString("game_version", ASSET_VERSION);
             loadInstalledGame();
         } catch (Exception e) {
             status.setText("เปิดเกมไม่สำเร็จ: " + e.getMessage());
@@ -186,14 +188,16 @@ public class MainActivity extends Activity {
                 String hash = m.optString("gameSha256", "");
                 if (remote.isEmpty() || url.isEmpty() || hash.isEmpty())
                     throw new IOException("Manifest ยังไม่มีข้อมูลไฟล์เกมครบ");
-                if (compareVersion(remote, ASSET_VERSION) > 0) {
+                if (compareVersion(remote, installedVersion) > 0) {
                     downloadAndInstall(url, hash);
+                    installedVersion = remote;
+                    getPreferences(MODE_PRIVATE).edit().putString("game_version", remote).apply();
                     main.post(() -> {
                         try { loadInstalledGame(); status.setText("อัปเดตเกมเป็น " + remote + " สำเร็จ"); }
                         catch (Exception e) { status.setText("เปิดเกมหลังอัปเดตไม่สำเร็จ"); }
                     });
                 } else {
-                    main.post(() -> status.setText("MECH SMASH " + ASSET_VERSION + " • ล่าสุดแล้ว"));
+                    main.post(() -> status.setText("MECH SMASH " + installedVersion + " • ล่าสุดแล้ว"));
                 }
             } catch (Exception e) {
                 main.post(() -> status.setText("ออฟไลน์/ตรวจอัปเดตไม่ได้ • ใช้เกมในเครื่อง"));
