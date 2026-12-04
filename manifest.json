@@ -27,5 +27,8 @@
       "url": "patches/gacha-no-pity-v138.mjs",
       "sha256": "1c7113c46cf3d49f8cf9b96988d926ee15d5d1f7be09aeadff0ddddae1a2a667"
     }
-  ]
+  ],
+  "gameVersion": "1.4.5",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
+  "gameSha256": "043b3611be8f4eca396f690872c768cfae3c93cc2f3e1a0ff7566eaf306dc13b"
 }
