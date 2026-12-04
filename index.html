@@ -1452,7 +1452,8 @@ setMech=function(i){
   visual.traverse(q=>{if(q.userData)delete q.userData.o;if(q.isMesh){q.castShadow=true;q.receiveShadow=true;q.frustumCulled=false}});
   if(c.g==='SSS'&&(st.star[c.id]||0)>=5)gold(visual,true);
   const pivot=new T.Group();pivot.add(visual);
-  const k=SK_H(c)/3.4,gs=mech.g.scale;
+  // Clamp imported Titan size to a playable height.
+  const targetH=Math.max(3.35,Math.min(4.35,SK_H(c))),k=targetH/3.4,gs=mech.g.scale;
   pivot.scale.set(k/gs.x,k/gs.y,k/gs.z);
   mech.g.children.forEach(child=>{child.visible=false});
   mech.g.add(pivot);
@@ -1463,18 +1464,39 @@ setMech=function(i){
    idle=mixer.clipAction(base);idle.play();
    if(cw&&cw!==base){walk=mixer.clipAction(cw);walk.play();walk.setEffectiveWeight(0)}
   }
-  mech.skv={pivot,mixer,idle,walk,mv:0};
+  const bones=[];
+  visual.traverse(o=>{if(!o.isBone)return;const n=(o.name||'').toLowerCase();let role='other';
+   if(/left.*(leg|thigh|calf|foot)|(^|[^a-z])l[_ .-]?(leg|thigh|foot)/.test(n))role='legL';
+   else if(/right.*(leg|thigh|calf|foot)|(^|[^a-z])r[_ .-]?(leg|thigh|foot)/.test(n))role='legR';
+   else if(/left.*(arm|shoulder|hand)|(^|[^a-z])l[_ .-]?(arm|shoulder|hand)/.test(n))role='armL';
+   else if(/right.*(arm|shoulder|hand)|(^|[^a-z])r[_ .-]?(arm|shoulder|hand)/.test(n))role='armR';
+   else if(/spine|chest|torso/.test(n))role='spine';
+   else if(/head|neck/.test(n))role='head';
+   bones.push({o,role,base:o.quaternion.clone()});
+  });
+  mech.skv={pivot,mixer,idle,walk,mv:0,time:0,bones};
  }).catch(err=>console.error('[Skibidi main model]',c.id,err));
 };
-// Drive the GLB from the hidden original rig: walking bob/sway, attack lean, plus embedded clips if any.
+// Drive embedded clips and the actual GLB skeleton from gameplay movement and attacks.
 function skAnim(dt){
  const m=mech,v=m&&m.skv;if(!v)return;
- const lr=m.legL.rotation.x,mv=v.mv+(Math.min(1,Math.abs(lr)*2.2)-v.mv)*Math.min(1,dt*8);v.mv=mv;
- v.pivot.position.y=Math.abs(lr)*.3;
- v.pivot.rotation.z=lr*.1;
- v.pivot.rotation.x=Math.max(-.3,Math.min(.3,(m.armR.rotation.x+.6)*.12));
+ const lr=m.legL.rotation.x,mv=v.mv+(Math.min(1,Math.abs(lr)*2.2)-v.mv)*Math.min(1,dt*8);v.mv=mv;v.time+=dt;
+ const gait=Math.sin(v.time*9);
+ v.pivot.position.y=Math.abs(lr)*.12+Math.abs(gait)*mv*.045;
+ v.pivot.rotation.z=lr*.045;
+ v.pivot.rotation.x=Math.max(-.16,Math.min(.16,(m.armR.rotation.x+.6)*.08+m.torso.rotation.x*.12));
+ v.pivot.rotation.y=m.torso.rotation.y*.18;
+ for(const b of v.bones){
+  const o=b.o;o.quaternion.copy(b.base);
+  if(b.role==='legL')o.rotation.x+=gait*.48*mv;
+  else if(b.role==='legR')o.rotation.x-=gait*.48*mv;
+  else if(b.role==='armL')o.rotation.x+=-gait*.22*mv+(m.armL.rotation.x+.3)*.7;
+  else if(b.role==='armR')o.rotation.x+=gait*.22*mv+(m.armR.rotation.x+.6)*.7;
+  else if(b.role==='spine'){o.rotation.x+=m.torso.rotation.x*.55;o.rotation.y+=m.torso.rotation.y*.45+gait*.025*mv}
+  else if(b.role==='head'){o.rotation.y+=m.torso.rotation.y*.2;o.rotation.x-=Math.abs(gait)*.025*mv}
+ }
  if(v.mixer&&!paused){
-  if(v.walk){v.walk.setEffectiveWeight(mv);v.idle.setEffectiveWeight(1-mv)}else v.idle.timeScale=.4+mv*1.6;
+  if(v.walk){v.walk.setEffectiveWeight(mv);v.idle.setEffectiveWeight(1-mv)}else if(v.idle)v.idle.timeScale=.75+mv*1.1;
   v.mixer.update(dt);
  }
 }
