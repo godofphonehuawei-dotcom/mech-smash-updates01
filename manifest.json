@@ -1,6 +1,6 @@
 {
-  "version": "1.4.1",
-  "releaseNotes": "แก้โมเดล Skibidi ในสนามต่อสู้: ตัวละครที่เลือกจากคลัง Mech หลักจะแสดงโมเดล 3D GLB ของตัวนั้นแทนหุ่นพื้นฐาน",
+  "version": "1.4.5",
+  "releaseNotes": "MECH SMASH 1.4.5: เพิ่ม Skibidi เข้าคลังหุ่นหลัก พร้อมสกิลและอัลติเมตเฉพาะตัว, Workshop และ Sewer Event; ปรับเลขเวอร์ชันและตัวอัปเดตให้ตรงกัน",
   "patches": [
     {
       "id": "combat-juice-v2",
