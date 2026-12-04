@@ -1,6 +1,6 @@
 {
-  "version": "1.4.6",
-  "releaseNotes": "MECH SMASH 1.4.6: แก้บั๊กเริ่มเกมโหมดท่อระบายน้ำ Cannot read properties of undefined (reading 'color')",
+  "version": "1.4.7",
+  "releaseNotes": "MECH SMASH 1.4.7: เพิ่ม Sewer Event ใหม่ รวมโมเดล Toilet, G-Toilet, Mech Boss, ศัตรูและมินิบอส พร้อมโหมด 15/30 เวฟ; คงระบบอัปเดตและแพตช์เดิม",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -28,7 +28,7 @@
       "sha256": "1c7113c46cf3d49f8cf9b96988d926ee15d5d1f7be09aeadff0ddddae1a2a667"
     }
   ],
-  "gameVersion": "1.4.6",
+  "gameVersion": "1.4.7",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "8c1fa797926ef0ff845dcbd280e0cebb6280dee785e617df34a3073b87b9ea33"
+  "gameSha256": "9d40c96db14a3d6eaa7e5480b7798d790f8e5a58c674f179071903f4b5218e9c"
 }
