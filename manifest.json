@@ -1,6 +1,6 @@
 {
-  "version": "1.5.1",
-  "releaseNotes": "MECH SMASH 1.5.1: แก้เอฟเฟกต์สกิล SSS ที่เรียก shock/dome ไม่พบ ปรับขนาดหุ่น SSS ให้เล็กลงเล็กน้อยและยกพ้นพื้น พร้อมแก้การกำหนดท่าแอนิเมชันให้ตรงกับสกิล",
+  "version": "1.5.2",
+  "releaseNotes": "MECH SMASH 1.5.2: แก้เอฟเฟกต์ shock/dome ที่สกิลเรียกไม่พบ โดยติดตั้งตัวช่วยแบบ global",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -26,8 +26,13 @@
       "id": "gacha-no-pity-v138",
       "url": "patches/gacha-no-pity-v138.mjs",
       "sha256": "1c7113c46cf3d49f8cf9b96988d926ee15d5d1f7be09aeadff0ddddae1a2a667"
+    },
+    {
+      "id": "skill-effects-global-v154",
+      "url": "patches/skill-effects-global-v154.mjs",
+      "sha256": "c59f524006f5ce818759afe24a049cd9c40c7aa48c268c6964e2c6357fd9117f"
     }
   ],
-  "gameVersion": "1.5.1",
+  "gameVersion": "1.5.2",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html"
 }
