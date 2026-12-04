@@ -1429,6 +1429,23 @@ async function model(c){if(cache[c.id])return cache[c.id];if(pendingModels[c.id]
 function stage(r){const T=TH();const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x445,.9));const d=new T.DirectionalLight(0xffffff,1);d.position.set(4,8,6);sc.add(d);const cm=new T.PerspectiveCamera(34,r.domElement.width/r.domElement.height,.1,100);cm.position.set(0,2.1,8.2);cm.lookAt(0,1.7,0);return{sc,cm}}
 async function thumb(c){if(thumbs[c.id])return thumbs[c.id];try{const T=TH();if(!TR){TR=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});TR.setSize(220,280);TR.outputEncoding=T.sRGBEncoding;const s=stage(TR);SC=s.sc;CM=s.cm}
  const m=await model(c);m.rotation.y=-.5;SC.add(m);TR.render(SC,CM);SC.remove(m);m.rotation.y=0;return thumbs[c.id]=TR.domElement.toDataURL()}catch(e){return''}}
+// Render the actual Skibidi GLB in the playable scene, not only in the event preview.
+const SK_MAIN_IDS=['cam','spk','tvm','lsp','lcg','tcam','tspk','ttv','xspk','xcam','xtv'];
+let mainVisualToken=0;
+const _setMechWithSkibidi=setMech;
+setMech=function(i){
+ _setMechWithSkibidi(i);
+ const token=++mainVisualToken;
+ if(i<25)return;
+ const c=BY[SK_MAIN_IDS[i-25]];
+ if(!c)return;
+ model(c).then(src=>{
+  if(token!==mainVisualToken||!mech||TI!==i)return;
+  const visual=src.clone(true);
+  mech.g.children.forEach(child=>{child.visible=false});
+  mech.g.add(visual);
+ }).catch(err=>console.error('[Skibidi main model]',c.id,err));
+};
 function gold(m,on){const T=TH();m.traverse(q=>{if(!q.isMesh)return;if(!q.userData.o)q.userData.o=Array.isArray(q.material)?q.material:q.material.clone();const a=q.userData.o;const f=x=>{if(!on)return x;const y=x.clone();y.color&&y.color.set(0xffc233);y.metalness=.9;y.roughness=.25;y.map=null;y.vertexColors=false;y.needsUpdate=true;return y};q.material=Array.isArray(a)?a.map(f):f(a)})}
 async function viewer(c){const T=TH();VW.innerHTML='';VW.style.display='flex';const r=new T.WebGLRenderer({antialias:true,alpha:true});const W=Math.min(innerWidth-20,420),H=Math.min(innerHeight*.62,520);r.setSize(W,H);r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;const s=stage(r);
  VW.innerHTML=`<b style='color:#ffffff;font-size:20px'>${c.th}</b>`;VW.appendChild(r.domElement);
