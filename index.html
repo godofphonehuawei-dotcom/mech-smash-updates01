@@ -1048,10 +1048,13 @@ window.MECH_SMASH_APP_VERSION='1.2.4';
   modifyHit(enemy,damage){const out={damage,ultBonus:0,ult2Bonus:0};for(const fn of hitHooks.slice()){try{const v=fn({enemy,damage:out.damage,player:P});if(v&&Number.isFinite(v.damage))out.damage=v.damage;if(v&&Number.isFinite(v.ultBonus))out.ultBonus+=v.ultBonus;if(v&&Number.isFinite(v.ult2Bonus))out.ult2Bonus+=v.ult2Bonus}catch(e){console.error('[MECH SMASH hit hook]',e)}}return out},
   runFrameHooks(dt,now){for(const fn of frameHooks.slice()){try{fn({dt,now,save:S2,notify:api.notify,saveGame:sv})}catch(e){console.error(e)}}},
   get elements(){return {body:document.body,canvas:document.querySelector('canvas')}},
-  get gameState(){return {paused,over,wave:W,player:P,enemies:E,scene:S,camera:C,renderer:R,selectedIndex:TI,actions:act}},
+  get gameState(){return {paused,over,wave:W,player:P,enemies:E,scene:S,camera:C,renderer:R,selectedIndex:TI,actions:act,mode:MD}},
   get roster(){return {tiers:TIERS,skills:WP,stars:STAR,pity:TH,duplicate:SDUP,save:S2}},
   get menu(){return {nav,overlay:ov}},
   setModelFactory(fn){if(typeof fn!=='function')throw new TypeError('model factory must be a function');const original=mkMech;mkMech=function(i,b){return fn(i,b,original)}},
+  setEnemyFactory(fn){if(typeof fn!=='function')throw new TypeError('enemy factory must be a function');const original=mkKaiju;mkKaiju=function(i){return fn(i,original)}},
+  get enemyStats(){return KZ},
+  get modes(){return MODES},
   hitEnemy(e,damage,dx=0,dz=0,force=8){if(e&&!e.dead)hit(e,damage,dx,dz,force)},
   get actions(){return act}
  };
