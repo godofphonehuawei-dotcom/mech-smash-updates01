@@ -67,7 +67,7 @@ export default function(api){
   g.scale.setScalar(sc);return{g,legL,legR,armL,armR,torso,parts};
  }
  api.setModelFactory((i,b,original)=>i>=14&&i<=24?makeModel(i):original(i,b));
- const extra=api.extraSkills||{};extra[22]={u2n:'Red Core Annihilation'};extra[23]={u2n:'Maximum Core Flame'};extra[24]={u2n:'Three Screens Converge'};
+ const extra=api.extraSkills||{};extra[19]={s3n:'Core Flame Burst'};extra[20]={s3n:'Jetpack Sonic Rush'};extra[21]={s3n:'Teleport Ambush'};extra[22]={s3n:'Jetpack Dive',u2n:'Red Core Annihilation'};extra[23]={s3n:'Mechanical Hammer',u2n:'Maximum Core Flame'};extra[24]={s3n:'Detachable TV Assault',u2n:'Three Screens Converge'};
  const old=[api.actions.skill,api.actions.skill2,api.actions.ult,api.actions.skill3,api.actions.ult2],gs=()=>api.gameState,active=()=>!gs().over&&!gs().paused;
  function area(range,damage,force){const p=gs().player;for(const e of gs().enemies){if(e.dead||e.thrown)continue;const dx=e.g.position.x-p.x,dz=e.g.position.z-p.z;if(Math.hypot(dx,dz)<range+e.sz){api.hitEnemy(e,damage,dx,dz,force||12);e.stun=Math.max(e.stun||0,.4)}}}
  function line(range,damage){const p=gs().player;for(const e of gs().enemies){if(e.dead||e.thrown)continue;const dx=e.g.position.x-p.x,dz=e.g.position.z-p.z,along=dx*Math.sin(p.face)+dz*Math.cos(p.face),side=Math.abs(dx*Math.cos(p.face)-dz*Math.sin(p.face));if(along>0&&along<range&&side<3+e.sz)api.hitEnemy(e,damage,dx,dz,14)}}
@@ -78,7 +78,7 @@ export default function(api){
   if(i===14)line(24,1.3*d);else if(i===15||i===16)area(9,1.8*d,20);else if(i===17||i===18||i===20)line(32,2.4*d);else if(i===19||i===23){p.sh=5;area(8,1.5*d,20)}else if(i===21||i===24)area(10,2.8*d,2);else line(36,3*d);api.notify(skills[i].s2+'!');
  };
  api.actions.ult=function(){const i=gs().selectedIndex,p=gs().player;if(i<16||i>24)return old[2]();if(!active()||p.ult<100)return;p.ult=0;const d=tiers[i].d;area(i>=22?24:16,(i>=22?6:5)*d,i===21||i===24?2:24);api.notify(skills[i].u+'!')};
- api.actions.skill3=function(){const i=gs().selectedIndex,p=gs().player;if(i<22||i>24)return old[3]?.();if(!active()||p.sk3>0)return;p.sk3=16;area(14,3*tiers[i].d,22);api.notify(i===22?'Jetpack Dive':i===23?'Mechanical Hammer':'Detachable TV Assault')};
+ api.actions.skill3=function(){const i=gs().selectedIndex,p=gs().player;if(i<19||i>24)return old[3]?.();if(!active()||p.sk3>0)return;p.sk3=16;area(14,3*tiers[i].d,22);api.notify(extra[i].s3n)};
  api.actions.ult2=function(){const i=gs().selectedIndex,p=gs().player;if(i<22||i>24)return old[4]?.();if(!active()||p.ult2<100)return;p.ult2=0;area(30,8*tiers[i].d,28);api.notify(extra[i].u2n)};
  const weights=N.map(q=>q[2]);
  function pick(indices){let sum=indices.reduce((a,i)=>a+weights[i-14],0),r=Math.random()*sum;for(const i of indices){r-=weights[i-14];if(r<0)return i}return indices[indices.length-1]}
@@ -135,7 +135,7 @@ export default function(api){
    for(let k=0;k<6;k++)add(g,new T.BoxGeometry(.18,.6,.18),glow,(k-2.5)*.38,3.1,-1.1);
   }
   if(ty!==1&&ty!==3&&ty!==4){for(const side of [-1,1]){const leg=new T.Group();leg.position.set(side*.55,.5,0);g.add(leg);legs.push(leg);add(leg,new T.BoxGeometry(.35,.9,.4),dark,0,-.25,0)}}
-  if(ty===4)g.scale.setScalar(2.3);else if(ty===2)g.scale.setScalar(1.2);else g.scale.setScalar(ty===1?1.25:1);
+  while(arms.length<2){const a=new T.Group();a.position.set(arms.length?1.15:-1.15,1.9,0);g.add(a);add(a,new T.BoxGeometry(.38,1.2,.42),rim,0,-.5,0);arms.push(a)}\n  while(legs.length<2){const l=new T.Group();l.position.set(legs.length?.5:-.5,.45,0);g.add(l);add(l,new T.BoxGeometry(.38,.8,.48),dark,0,-.2,0);legs.push(l)}\n  if(ty===4)g.scale.setScalar(2.3);else if(ty===2)g.scale.setScalar(1.2);else g.scale.setScalar(ty===1?1.25:1);
   e.g=g;e.parts=parts;e.arms=arms;e.legs=legs;e.tail=null;e.cry=null;e.ph=0;
   e.bossName=ty===4?(api.gameState.mode&&api.gameState.mode.n==='Skibidi Very Hard'?'G-Toilet':'Chief Scientist Mech'):e.bossName;
   e.bossColor=ty===4?0xff3030:e.bossColor;
