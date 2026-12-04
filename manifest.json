@@ -26,11 +26,6 @@
       "id": "gacha-no-pity-v138",
       "url": "patches/gacha-no-pity-v138.mjs",
       "sha256": "1c7113c46cf3d49f8cf9b96988d926ee15d5d1f7be09aeadff0ddddae1a2a667"
-    },
-    {
-      "id": "secret-code-tt12038-v148",
-      "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/patches/secret-code-tt12038-v148.mjs?rev=8f0eeeef660d0ca9b78f9aa440a434dffce11e77",
-      "sha256": "c08cb44cc3a7861f05e8e9f51f353ac2e9c14f5b18be82f49498aa79e29245b5"
     }
   ],
   "gameVersion": "1.4.9",
