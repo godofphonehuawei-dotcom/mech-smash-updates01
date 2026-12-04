@@ -1681,6 +1681,8 @@ hk=function(n,dt){_hk(n,dt);try{
 // SSS phase-4 has its own IIFE, so define its visual helpers locally.
 function shock(x,z,c,R,dur){ring(x,z,R,c);flare(x,1.2,z,Math.max(3,R*.8),c,.25)}
 function dome(x,z,c,R,dur){ring(x,z,R*.65,c);ring(x,z,R,c);flare(x,1.5,z,Math.max(4,R*.55),c,.3)}
+// Expose effects to legacy skill callbacks that resolve helpers globally.
+window.shock=shock;window.dome=dome;
 const sd=(f,s,o)=>[P.x+Math.cos(f)*s*o,P.z-Math.sin(f)*s*o];
 const pct=(e,p,min)=>Math.max(min,(e.ty===4?.03:p)*(e.mh||e.hp));
 function grav(x,z,reach,to,t){for(const e of alive()){if(e.ty===4)continue;const p=e.g.position,dx=p.x-P.x,dz=p.z-P.z;if(Math.hypot(dx,dz)>reach)continue;const ex=p.x-x,ez=p.z-z,n=Math.hypot(ex,ez)||1;p.x=x+ex/n*Math.min(n,to);p.z=z+ez/n*Math.min(n,to);e.stun=Math.max(e.stun||0,t)}}
@@ -1763,6 +1765,10 @@ for(let i=25;i<=35;i++){
  const a=AN[KD[i]];ANI[i]=Object.assign({},a);
  if(GDT[i]){const col=n[3]||n[2]||'';GD[i]=[GDT[i][0],GDT[i][1]||3];GT[i]=[[String(w.u||'').toUpperCase(),''],[String(n[4]||''),'']]}
 }
+// Restore SSS-specific movement after the generic tier loop.
+ANI[33]={skill:'cannon',skill2:'spin',skill3:'cannon',ult:'charge',ult2:'spin'};
+ANI[34]={skill:'cannon',skill2:'spin',skill3:'slam',ult:'charge',ult2:'cannon'};
+ANI[35]={skill:'slash',skill2:'spin',skill3:'slash',ult:'charge',ult2:'spin'};
 WP[33].u=N[33][3];WP[34].u=N[34][3];WP[35].u=N[35][3];
 // third skill button
 const _s3=act.skill3;
