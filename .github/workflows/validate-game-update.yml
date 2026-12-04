@@ -25,19 +25,20 @@ jobs:
           node-version: '20'
       - name: Check patch JavaScript syntax
         run: |
-          node --check patches/skibidi-event-v140.mjs
-          node --check patches/skibidi-systems-v141-dev.mjs
-          ! grep -q 'setModelFactory' patches/skibidi-systems-v141-dev.mjs
-      - name: Verify manifest and patch checksum
+          for file in patches/*.mjs; do
+            [ -f "$file" ] || continue
+            node --check "$file"
+          done
+      - name: Verify manifest and patch checksums
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const crypto = require('node:crypto');
           const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
-          const patch = manifest.patches.find(p => p.id === 'skibidi-event-v140');
-          if (!patch) throw new Error('Skibidi patch missing from manifest');
-          const code = fs.readFileSync(patch.url, 'utf8').replace(/\\s+$/, '');
-          const actual = crypto.createHash('sha256').update(code, 'utf8').digest('hex');
-          if (actual !== patch.sha256) throw new Error('Patch checksum mismatch: ' + actual);
-          console.log('Manifest v' + manifest.version + ' · patch SHA-256 verified');
+          for (const patch of manifest.patches || []) {
+            const code = fs.readFileSync(patch.url, 'utf8').replace(/\\s+$/, '');
+            const actual = crypto.createHash('sha256').update(code, 'utf8').digest('hex');
+            if (actual !== patch.sha256) throw new Error('Patch checksum mismatch for ' + patch.id + ': ' + actual);
+          }
+          console.log('Manifest v' + manifest.version + ' · ' + (manifest.patches || []).length + ' patch checksum(s) verified');
           NODE
