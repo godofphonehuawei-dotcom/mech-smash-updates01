@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "releaseNotes": "Skibidi Update 1.4.0: เพิ่มตัวละคร R/C/S/SSS พร้อมโมเดล 3D, กาชาเรตตรงตามประกาศ, ระบบการันตีแยก, สกิลและท่าไม้ตาย, ปรับรางวัลโหมดอีเวนต์",
+  "version": "1.3.3",
+  "releaseNotes": "ย้อนกลับชั่วคราว: ถอด Skibidi Update v1.4.0 ออกจากรายการอัปเดต โดยคงระบบเดิม v1.3.3 และแพตช์ก่อนหน้าไว้",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -16,11 +16,6 @@
       "id": "coop-menu-v133",
       "url": "patches/coop-menu-v133.mjs",
       "sha256": "82886b7bc8ea3f6be5d8f71c6c3ac64fe650c69b90b5a88a473999118d05daec"
-    },
-    {
-      "id": "skibidi-event-v140",
-      "url": "patches/skibidi-event-v140.mjs",
-      "sha256": "c986397b5695bc17aab7c5864ef7bdd0de5263c866199bf21ebe5ae83dd1bf16"
     }
   ]
 }
