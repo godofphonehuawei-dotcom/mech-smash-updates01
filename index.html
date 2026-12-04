@@ -378,7 +378,7 @@ function die(e,dx,dz,f){e.dead=1;HS=Math.max(HS,e.ty===4?.4:.04);if(KI===13)P.hp
  for(const p of e.parts){S.attach(p);const o=p.position.clone().sub(e.g.position);
   D.push({m:p,v:new T.Vector3(dx/n*f*rnd(.6,1.2)+o.x*3,rnd(5,11)+(f>10?3:0),dz/n*f*rnd(.6,1.2)+o.z*3),w:new T.Vector3(rnd(-9,9),rnd(-9,9),rnd(-9,9)),life:4.5})}
  S.remove(e.g);{if(e.ty===4){const reward=e.bossReward||0;P.scrap=(P.scrap||0)+reward;say('BOSS DESTROYED',reward?'โบนัสสะสม +'+reward+' Scrap':'')}}P.hp=Math.min(P.max,P.hp+25);shake=Math.max(shake,.5);ring(e.g.position.x,e.g.position.z,2.5,0xffffff);flare(e.g.position.x,2.5,e.g.position.z,9,0xfff0c0,.35)}
-function hit(e,dmg,dx,dz,f){if(e.dead)return;e.hp-=dmg;P.ult=Math.min(100,(P.ult||0)+1.5);P.ult2=Math.min(100,(P.ult2||0)+1);spark(e.g.position.x,2.5,e.g.position.z,0xffe9a8,6,9);e.flash=.12;e.fc=0;if(KI===13||KI===4)e.burn=2.5;e.stun=e.ty===4?.1:e.ty===2?.25:.45;const n=Math.hypot(dx,dz)||1;e.kx=dx/n*f/e.sz;e.kz=dz/n*f/e.sz;shake=Math.max(shake,.3);
+function hit(e,dmg,dx,dz,f){if(e.dead)return;const hitMod=window.MechSmashUpdateAPI?.modifyHit?.(e,dmg);if(hitMod){dmg=hitMod.damage;P.ult=Math.min(100,(P.ult||0)+1.5+(hitMod.ultBonus||0));P.ult2=Math.min(100,(P.ult2||0)+1+(hitMod.ult2Bonus||0))}else{P.ult=Math.min(100,(P.ult||0)+1.5);P.ult2=Math.min(100,(P.ult2||0)+1)}e.hp-=dmg;spark(e.g.position.x,2.5,e.g.position.z,0xffe9a8,6,9);e.flash=.12;e.fc=0;if(KI===13||KI===4)e.burn=2.5;e.stun=e.ty===4?.1:e.ty===2?.25:.45;const n=Math.hypot(dx,dz)||1;e.kx=dx/n*f/e.sz;e.kz=dz/n*f/e.sz;shake=Math.max(shake,.3);
  if(e.hp<=0)die(e,dx,dz,f+8)}
 function ring(x,z,r,c){spark(x,.6,z,c,Math.min(16,5+r),r*1.4);const m=new T.Mesh(RG,new T.MeshBasicMaterial({color:c,transparent:true,opacity:.8,side:2}));m.rotation.x=-Math.PI/2;m.position.set(x,.1,z);S.add(m);FX.push({m,r,l:.4,L:.4})}
 let TM=[],PR=[];
@@ -1036,7 +1036,7 @@ window.MECH_SMASH_APP_VERSION='1.2.4';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'',checkOnStart:false};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
- const frameHooks=[];let currentVersion=BASE_VERSION;
+ const frameHooks=[],hitHooks=[];let currentVersion=BASE_VERSION;
  const api={
   get version(){return currentVersion},
   get baseVersion(){return BASE_VERSION},
@@ -1044,6 +1044,8 @@ window.MECH_SMASH_APP_VERSION='1.2.4';
   save(){sv()},
   notify(message){try{toast(String(message))}catch(e){console.log('[MECH SMASH]',message)}},
   addFrameHook(fn){if(typeof fn!=='function')throw new TypeError('hook must be a function');frameHooks.push(fn);return()=>{const i=frameHooks.indexOf(fn);if(i>=0)frameHooks.splice(i,1)}},
+  addHitHook(fn){if(typeof fn!=='function')throw new TypeError('hit hook must be a function');hitHooks.push(fn);return()=>{const i=hitHooks.indexOf(fn);if(i>=0)hitHooks.splice(i,1)}},
+  modifyHit(enemy,damage){const out={damage,ultBonus:0,ult2Bonus:0};for(const fn of hitHooks.slice()){try{const v=fn({enemy,damage:out.damage,player:P});if(v&&Number.isFinite(v.damage))out.damage=v.damage;if(v&&Number.isFinite(v.ultBonus))out.ultBonus+=v.ultBonus;if(v&&Number.isFinite(v.ult2Bonus))out.ult2Bonus+=v.ult2Bonus}catch(e){console.error('[MECH SMASH hit hook]',e)}}return out},
   runFrameHooks(dt,now){for(const fn of frameHooks.slice()){try{fn({dt,now,save:S2,notify:api.notify,saveGame:sv})}catch(e){console.error(e)}}},
   get elements(){return {body:document.body,canvas:document.querySelector('canvas')}},
   get gameState(){return {paused,over,wave:W,player:P,enemies:E,scene:S,camera:C,renderer:R}}
