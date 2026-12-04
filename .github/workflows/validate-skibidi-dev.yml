@@ -1,0 +1,34 @@
+name: Validate Skibidi development draft
+
+on:
+  push:
+    branches:
+      - dev/skibidi-event-no-release
+    paths:
+      - 'patches/skibidi-event-v140.mjs'
+      - '.github/workflows/validate-skibidi-dev.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check draft patch syntax
+        run: node --check patches/skibidi-event-v140.mjs
+      - name: Check required cinematic features
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const s = fs.readFileSync('patches/skibidi-event-v140.mjs', 'utf8');
+          for (const feature of ['showSSSCinematic', 'msArchive', 'sssSeen', 'แตะหน้าจอ 5 ครั้ง']) {
+            if (!s.includes(feature)) throw new Error('Missing feature: ' + feature);
+          }
+          console.log('Draft cinematic features found.');
+          NODE
