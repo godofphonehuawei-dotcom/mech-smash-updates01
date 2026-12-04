@@ -187,7 +187,7 @@ canvas{display:block;position:fixed;inset:0}
  <button class="pauseAction" id="restartBtn" type="button">↻ เริ่มรอบใหม่</button>
  <button class="pauseAction" id="menuBtn" type="button">⌂ กลับหน้าเมนู</button>
 </div>
-<div id="over" style="display:flex"><h1>MECH SMASH</h1><p id="ov">เลือกหุ่นก่อนลุย</p><div id="wal"></div><div id="md"></div><div id="gm" aria-label="เลือกโหมดเกม"></div><div id="pk"></div><button class="tb" id="gc" style="border-color:#ffd24d;color:#ffd24d"></button><button class="tb" id="g10" style="border-color:#ffd24d;color:#ffd24d">สุ่ม 10 ครั้ง (900 Scrap · การันตี Rare+)</button><p id="gr"></p><button class="tb" id="go" style="border-color:#7bd45a;color:#7bd45a;font-size:20px">เริ่มเกม</button></div>
+<div id="over" style="display:flex"><h1>MECH SMASH</h1><p id="ov">เลือกหุ่นก่อนลุย</p><div id="wal"></div><div id="md"></div><div id="gm" aria-label="เลือกโหมดเกม"></div><div id="pk"></div><button class="tb" id="gc" style="border-color:#ffd24d;color:#ffd24d"></button><button class="tb" id="g10" style="border-color:#ffd24d;color:#ffd24d">สุ่ม 10 ครั้ง (900 Scrap)</button><p id="gr"></p><button class="tb" id="go" style="border-color:#7bd45a;color:#7bd45a;font-size:20px">เริ่มเกม</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 window.onerror=(m,s,l)=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;background:#900;color:#fff;font:12px monospace;padding:6px;white-space:pre-wrap';d.textContent='ERR: '+m+' @'+l;document.body.appendChild(d)};
@@ -578,7 +578,7 @@ go.removeAttribute('style');go.className='nb';go.style.borderColor='#7bd45a';go.
 const bM=mkb('โหมด','','#7dd3ff',()=>pg('mode')),bI=mkb('คลัง','','#b36bff',()=>pg('inv')),bS=mkb('ร้านค้า (ตู้สุ่ม)','แบนเนอร์ Kaiju Hunter','#ffd24d',()=>pg('shop')),bT=mkb('ร้านค้าเติม','','#ff8ad0',()=>toast('เร็วๆ นี้'));
 const bW=mkb('โรงซ่อมหุ่น','อัปเกรดพลัง · เกราะ · ระบบขับเคลื่อน','#65e6ff',()=>pg('workshop'));nav.append(go,bM,bI,bS,bT,bW);
 const bn=document.createElement('div');bn.id='bn';bn.dataset.p='shop';bn.innerHTML=`<h2>✨ แบนเนอร์ KAIJU HUNTER</h2><div id='rs'></div><div id='bg'></div>`;
-const rb=document.createElement('div');rb.id='rb';rb.dataset.p='shop';rb.append(mkb('สุ่ม 1 ครั้ง','100 Scrap','#ffd24d',()=>roll(1)),mkb('สุ่ม 10 ครั้ง','900 Scrap · การันตี Rare+','#ff9a2e',()=>roll(10)));
+const rb=document.createElement('div');rb.id='rb';rb.dataset.p='shop';rb.append(mkb('สุ่ม 1 ครั้ง','100 Scrap','#ffd24d',()=>roll(1)),mkb('สุ่ม 10 ครั้ง','900 Scrap','#ff9a2e',()=>roll(10)));
 const bk=mkb('← กลับ','','#aaa',()=>pg('home'));bk.dataset.p='mode inv shop';
 const workshop=document.createElement('div');workshop.id='workshop';workshop.dataset.p='workshop';workshop.style.cssText='width:min(94vw,520px);display:flex;flex-direction:column;gap:9px;align-items:stretch;text-align:center';workshop.innerHTML=`<h2 style='margin:4px;color:#65e6ff'>⚙️ MECH FORGE · โรงซ่อมหุ่น</h2><p id='winfo' style='margin:0'>เลือกหุ่นจากคลัง แล้วติดตั้งอัปเกรดถาวร</p><div id='wstats' style='display:grid;grid-template-columns:repeat(3,1fr);gap:6px'></div><div id='wup' style='display:flex;flex-direction:column;gap:7px'></div>`;ov.append(sp,nav,bn,rb,workshop,bk);
 let pv=0;$('pk').addEventListener('pointerdown',()=>pv=selT,true);$('pk').addEventListener('pointerdown',()=>setTimeout(()=>{if(selT!==pv)pg('home')},120));
@@ -592,7 +592,6 @@ function bnr(){const g=$('bg');g.innerHTML='';TIERS.forEach((q,i)=>{if(q.ev)retu
 function showRes(res,fl,rf){const r=$('rs');r.innerHTML='';const w=document.createElement('div');w.id='rg';res.forEach((i,k)=>{const q=TIERS[i],d=document.createElement('div');d.className='cd pop'+(res.length===1?' big':'');d.style.borderColor=q.c;d.style.animationDelay=k*.12+'s';d.innerHTML=`<img src='${PO[i]||''}'><div style='color:${q.c}'>${q.m}</div><small>${fl[k]?'✨ NEW!':'ซ้ำ +40'}</small>`;w.appendChild(d)});r.appendChild(w);if(rf){const p=document.createElement('p');p.textContent='คืน Scrap จากตัวซ้ำ +'+rf;r.appendChild(p)}}
 function roll(n){const c=n===1?COST:COST*9;if(S2.scrap<c){toast('Scrap ไม่พอ (ต้องใช้ '+c+')');return}S2.scrap-=c;const res=[],fl=[];let rf=0;
  for(let k=0;k<n;k++){res.push(pick(rar1()))}
- if(n===10&&Math.max(...res.map(i=>TIERS[i].r))<2)res[9]=pick(2);
  res.forEach(i=>{if(S2.own[i]){S2.scrap+=40;fl.push(0);rf+=40}else{S2.own[i]=1;fl.push(1)}});
  selT=res.reduce((a,b)=>TIERS[b].r>=TIERS[a].r?b:a);sv();ui();$('rs').innerHTML='';cine(res,fl,rf)}
 function cine(res,fl,rf){
@@ -690,7 +689,7 @@ setTimeout(()=>{if(!S2.name){pg('save');toast('ตั้งชื่อผู้
 function applyStars(){for(const i of STAR)TIERS[i].d=TIERS[i].bd*(1+.2*(S2.lv[i]||0))}applyStars();
 function pickEv(){let r=Math.random()*100;const L=TIERS.slice(14);for(let k=0;k<L.length;k++){if(r<L[k].rt)return 14+k;r-=L[k].rt}return 14}
 function evRoll(n){if(window.DEV)S2.sand=999999;const c=n===1?50:500;if(S2.sand<c){toast('ทรายอีเวนต์ไม่พอ ('+c+')');return}S2.sand-=c;const out=[];
- for(let k=0;k<n;k++){let i=0;for(const t in TH)S2.pity[t]=(S2.pity[t]||0)+1;const f=Object.keys(TH).find(t=>S2.pity[t]>=TH[t]);i=f?+f:pickEv();S2.pity[i]=0;
+ for(let k=0;k<n;k++){let i=pickEv();
   const g=TIERS[i];let kind='new',amt=0;
   if(!S2.own[i]){S2.own[i]=1}
   else if(STAR.includes(i)){if((S2.lv[i]||0)+(S2.bk[i]||0)<5){S2.bk[i]=(S2.bk[i]||0)+1;kind='star'}else{amt=SDUP[i];S2.sand+=amt;kind='sand'}}
@@ -709,7 +708,7 @@ function sReveal(i,cb){const q=TIERS[i],o=document.createElement('div');o.id='mx
   const N=gi===2?9:7,M=gi===3?14:10,w=100/N,h=100/M;for(let a=0;a<N;a++)for(let b=0;b<M;b++){const s=document.createElement('div');s.className='mxs';s.style.cssText+=`left:${a*w}%;top:${b*h}%;width:${w+.5}%;height:${h+.5}%;clip-path:polygon(${Math.random()*30}% ${Math.random()*30}%,100% ${Math.random()*40}%,${70+Math.random()*30}% 100%,0 ${70+Math.random()*30}%)`;o.appendChild(s);const dx=(a-N/2)*(60+Math.random()*80),dy=(b-M/2)*(60+Math.random()*80)+(gi===1?300:0);setTimeout(()=>{s.style.transform=`translate(${dx}px,${dy}px) rotate(${Math.random()*360-180}deg) scale(${.4+Math.random()})`;s.style.opacity=0},20)}
   $('mxr').classList.add('on');$('mxr').style.zIndex=-1;setTimeout(()=>{for(const s of[...o.querySelectorAll('.mxs')])s.remove();$('mxr').style.zIndex=0;stage=1},950);stage=2;setTimeout(()=>{stage=1},950)}}
 function evUI(){const p=$('evi');if(!p)return;const L=TIERS.slice(14);
- p.innerHTML=`<div class='evr'>`+L.map(t=>`<span style='border-color:${t.c};color:${t.c}'>${t.m} ${t.rt}%</span>`).join('')+`</div><small>การันตี: Striker ${S2.pity[22]||0}/240 · Crimson ${S2.pity[23]||0}/250 · Gipsy ${S2.pity[24]||0}/350</small>`}
+ p.innerHTML=`<div class='evr'>`+L.map(t=>`<span style='border-color:${t.c};color:${t.c}'>${t.m} ${t.rt}%</span>`).join('')+`</div><small>สุ่มตามอัตราที่แสดง ไม่มีการันตี</small>`}
 function mdlUI(){const i=selMd,q=TIERS[i],lv=S2.lv[i]||0,bk=S2.bk[i]||0;$('mdi').innerHTML=`<h2 style='color:${q.c}'>${q.m}</h2><div style='font-size:26px;color:#ffd24d'>${'★'.repeat(lv)}${'☆'.repeat(5-lv)}</div><small>ดาเมจ +${lv*20}% · ดาวสำรอง ${bk}</small>`;$('mdu').style.opacity=bk>0&&lv<5?1:.4}
 function mdlOpen(i){selMd=i;setMech(i);pg('mdl');mdlUI()}
 let selMd=21;
@@ -1328,11 +1327,7 @@ window.SKIBIDI={get:()=>st,add:n=>{st.tc+=n;sv();paint()},chars:SK};
 /* ---------- pull logic ---------- */
 const roll=(min)=>{let L=SK;if(min)L=SK.filter(c=>c.g!=='R');const T=L.reduce((a,c)=>a+c.rt,0);let r=Math.random()*T;for(const c of L){if(r<c.rt)return c;r-=c.rt}return L[0]};
 function one(tenth){
- for(const c of SK)if(c.pity)st.pity[c.id]++;
- const hit=SK.find(c=>c.pity&&st.pity[c.id]>=c.pity);
- let ch=hit||roll(false);
- if(tenth&&!hit&&ch.g==='R')ch=roll(true);
- if(ch.pity)st.pity[ch.id]=0;
+ let ch=roll(false);
  let kind,amt=0;
  if(!st.own[ch.id]){st.own[ch.id]=1;kind='new';if(ch.g==='SSS')st.star[ch.id]=0}
  else if(ch.g==='SSS'&&(st.star[ch.id]||0)<5){st.star[ch.id]=(st.star[ch.id]||0)+1;kind='star'}
@@ -1359,7 +1354,7 @@ const css=document.createElement('style');css.textContent=`
 .skp{animation:skp .5s both}@keyframes skp{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes sks{50%{box-shadow:0 0 22px 6px var(--g)}}.skc.glow{animation:sks 1.2s infinite}`;
 document.head.appendChild(css);
-const V=document.createElement('div');V.id='skv';V.innerHTML=`<div id='skh'><button class='skbtn' style='flex:0 0 auto;padding:6px 12px' id='skx'>← กลับ</button><span>🚽 อีเวนต์สกิบิดี้</span><b id='skc'></b></div><div class='skt'><button id='t1' class='on'>แบนเนอร์</button><button id='t2'>คลัง</button></div><div id='skb'></div><div class='skrow' id='skr'><button class='skbtn' id='p1'>สุ่ม 1 ครั้ง<small>50 Toilet Coin</small></button><button class='skbtn' id='p10'>สุ่ม 10 ครั้ง<small>500 · ครั้งที่ 10 การันตี C+</small></button></div>`;
+const V=document.createElement('div');V.id='skv';V.innerHTML=`<div id='skh'><button class='skbtn' style='flex:0 0 auto;padding:6px 12px' id='skx'>← กลับ</button><span>🚽 อีเวนต์สกิบิดี้</span><b id='skc'></b></div><div class='skt'><button id='t1' class='on'>แบนเนอร์</button><button id='t2'>คลัง</button></div><div id='skb'></div><div class='skrow' id='skr'><button class='skbtn' id='p1'>สุ่ม 1 ครั้ง<small>50 Toilet Coin</small></button><button class='skbtn' id='p10'>สุ่ม 10 ครั้ง<small>500 Toilet Coin</small></button></div>`;
 document.body.appendChild(V);
 const VW=document.createElement('div');VW.id='skview';document.body.appendChild(VW);
 const TS=document.createElement('div');TS.id='skt';document.body.appendChild(TS);
@@ -1422,7 +1417,7 @@ function card(c,o){const d=document.createElement('div'),own=st.own[c.id],col=GR
  thumb(c).then(u=>{d.firstChild.src=u});d.onclick=()=>{if(o.lock&&!own){toast('ยังไม่มีตัวนี้');return}viewer(c)};return d}
 function paint(){$('skc').textContent='🚽 '+st.tc;$('t1').className=tab===1?'on':'';$('t2').className=tab===2?'on':'';$('skr').style.display=tab===1?'flex':'none';const b=$('skb');b.innerHTML='';
  if(tab===1){const h=document.createElement('div');h.style.cssText='font-size:12px;opacity:.85;margin-bottom:8px;line-height:1.6';
-  h.innerHTML=`อัตราสุ่ม: R ${(SK.filter(c=>c.g==='R').reduce((a,c)=>a+c.rt,0)).toFixed(1)}% · C 27% · S 7.5% · SSS 0.7%<br>การันตีแยกตัว: ${SK.filter(c=>c.pity).map(c=>c.th.replace('Titan ','').replace(' Upgrade','')+' '+st.pity[c.id]+'/'+c.pity).join(' · ')}<br>กดที่ตัวละครเพื่อดูโมเดล 3D หมุนได้`;b.appendChild(h);
+  h.innerHTML=`อัตราสุ่ม: R ${(SK.filter(c=>c.g==='R').reduce((a,c)=>a+c.rt,0)).toFixed(1)}% · C 27% · S 7.5% · SSS 0.7%<br>ไม่มีการันตีหรือตัวบังคับออก<br>กดที่ตัวละครเพื่อดูโมเดล 3D หมุนได้`;b.appendChild(h);
   for(const g of['SSS','S','C','R']){const t=document.createElement('div');t.style.cssText=`color:${GR[g].c};margin:8px 0 4px;font-weight:700`;t.textContent='เกรด '+g;b.appendChild(t);const gr=document.createElement('div');gr.className='skg';SK.filter(c=>c.g===g).forEach(c=>gr.appendChild(card(c,{sub:c.rt+'%'})));b.appendChild(gr)}
   const dv=document.createElement('button');dv.className='skbtn';dv.style.cssText='margin-top:14px;width:100%;opacity:.6';dv.textContent='🛠 +1000 Toilet Coin (ทดสอบ · ชั่วคราวจนกว่าโหมดอีเวนต์เสร็จ)';dv.onclick=()=>{st.tc+=1000;sv();paint()};b.appendChild(dv)}
  else{const gr=document.createElement('div');gr.className='skg';SK.forEach(c=>gr.appendChild(card(c,{lock:1,sub:c.g==='SSS'&&st.own[c.id]?'★'.repeat(st.star[c.id]||0)+'☆'.repeat(5-(st.star[c.id]||0)):st.own[c.id]?'มีแล้ว':'🔒'})));b.appendChild(gr)}}
