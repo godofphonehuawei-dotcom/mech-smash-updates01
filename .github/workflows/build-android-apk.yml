@@ -15,6 +15,10 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     env:
+      SIGNING_KEY_BASE64: ${{ secrets.SIGNING_KEY_BASE64 }}
+      SIGNING_STORE_PASSWORD: ${{ env.SIGNING_STORE_PASSWORD }}
+      SIGNING_KEY_ALIAS: ${{ env.SIGNING_KEY_ALIAS }}
+      SIGNING_KEY_PASSWORD: ${{ env.SIGNING_KEY_PASSWORD }}
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
       SIGNING_KEY_BASE64: ${{ secrets.SIGNING_KEY_BASE64 }}
