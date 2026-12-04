@@ -84,8 +84,7 @@ export default function(api){
  function pick(indices){let sum=indices.reduce((a,i)=>a+weights[i-14],0),r=Math.random()*sum;for(const i of indices){r-=weights[i-14];if(r<0)return i}return indices[indices.length-1]}
  function roll(n){const cost=n===10?500:50;if((S.sand||0)<cost){api.notify('ทรายไม่พอ ต้องใช้ '+cost);return}S.sand-=cost;const out=[];let last=14;
   for(let k=0;k<n;k++){[22,23,24].forEach(i=>S.pity[i]=(S.pity[i]||0)+1);let i;
-   if(k===9&&last<16)i=pick([16,17,18,19,20,21,22,23,24]);
-   else if(S.pity[22]>=280)i=22;else if(S.pity[23]>=300)i=23;else if(S.pity[24]>=370)i=24;else i=pick([14,15,16,17,18,19,20,21,22,23,24]);
+   if(S.pity[22]>=280)i=22;else if(S.pity[23]>=300)i=23;else if(S.pity[24]>=370)i=24;else if(k===9&&last<16)i=pick([16,17,18,19,20,21,22,23,24]);else i=pick([14,15,16,17,18,19,20,21,22,23,24]);
    if(i>=22)S.pity[i]=0;let result='NEW',refund=0;
    if(S.own[i]){if(i>=22){if((S.lv[i]||0)+(S.bk[i]||0)<5){S.bk[i]=(S.bk[i]||0)+1;result='STAR'}else{refund=200;S.sand+=refund;result='SAND'}}else{refund=i<16?5:i<19?10:25;S.sand+=refund;result='SAND'}}else S.own[i]=1;
    out.push({i,result,refund});last=i;
@@ -136,7 +135,8 @@ export default function(api){
   }
   if(ty!==1&&ty!==3&&ty!==4){for(const side of [-1,1]){const leg=new T.Group();leg.position.set(side*.55,.5,0);g.add(leg);legs.push(leg);add(leg,new T.BoxGeometry(.35,.9,.4),dark,0,-.25,0)}}
   while(arms.length<2){const a=new T.Group();a.position.set(arms.length?1.15:-1.15,1.9,0);g.add(a);add(a,new T.BoxGeometry(.38,1.2,.42),rim,0,-.5,0);arms.push(a)}
-  while(legs.length<2){const l=new T.Group();l.position.set(legs.length?.5:-.5,.45,0);g.add(l);add(l,new T.BoxGeometry(.38,.8,.48),dark,0,-.2,0);legs.push(l)}\n  if(ty===4)g.scale.setScalar(2.3);else if(ty===2)g.scale.setScalar(1.2);else g.scale.setScalar(ty===1?1.25:1);
+  while(legs.length<2){const l=new T.Group();l.position.set(legs.length?.5:-.5,.45,0);g.add(l);add(l,new T.BoxGeometry(.38,.8,.48),dark,0,-.2,0);legs.push(l)}
+  if(ty===4)g.scale.setScalar(2.3);else if(ty===2)g.scale.setScalar(1.2);else g.scale.setScalar(ty===1?1.25:1);
   e.g=g;e.parts=parts;e.arms=arms;e.legs=legs;e.tail=null;e.cry=null;e.ph=0;
   e.bossName=ty===4?(api.gameState.mode&&api.gameState.mode.n==='Skibidi Very Hard'?'G-Toilet':'Chief Scientist Mech'):e.bossName;
   e.bossColor=ty===4?0xff3030:e.bossColor;
