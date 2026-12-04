@@ -1,6 +1,6 @@
 {
-  "version": "1.3.2",
-  "releaseNotes": "อัปเดต 1.32: เพิ่มระบบบัญชีผู้เล่นด้วยชื่อและรหัสผ่าน บันทึกไว้ในโทรศัพท์เครื่องนี้ พร้อมระบบคอมโบและอัลติเดิม",
+  "version": "1.3.3",
+  "releaseNotes": "อัปเดต 1.33: เพิ่มปุ่ม CO-OP ในเมนูหลักสำหรับเกมเวอร์ชันเดิม โดยคงระบบห้องและเซฟเดิมไว้",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -11,6 +11,11 @@
       "id": "local-account-v132",
       "url": "patches/local-account-v132.mjs",
       "sha256": "eee1fe48cfe8cf27b21f5c1932929de90bd8aa5045d1e5c6c5596c80d379f14d"
+    },
+    {
+      "id": "coop-menu-v133",
+      "url": "patches/coop-menu-v133.mjs",
+      "sha256": "82886b7bc8ea3f6be5d8f71c6c3ac64fe650c69b90b5a88a473999118d05daec"
     }
   ]
 }
