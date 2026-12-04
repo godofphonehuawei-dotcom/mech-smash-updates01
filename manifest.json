@@ -1,6 +1,6 @@
 {
   "version": "1.4.9",
-  "releaseNotes": "MECH SMASH 1.4.9: แก้การดึงไฟล์แพตช์โค้ดลับด้วย URL ใหม่เพื่อหลีกเลี่ยงแคชเก่า",
+  "releaseNotes": "MECH SMASH 1.4.9: ปรับปรุงระบบอัปเดตแพตช์",
   "patches": [
     {
       "id": "combat-juice-v2",
