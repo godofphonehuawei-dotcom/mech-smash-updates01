@@ -140,6 +140,8 @@ export default function(api){
  panel.querySelector('#msArchive').onclick=()=>{if(selected<22){panel.querySelector('#msStatus').textContent='เลือกตัวละคร SSS ก่อน';return}if(!S.own[selected]){panel.querySelector('#msStatus').textContent='ต้องปลดล็อกตัวละครก่อน';return}showSSSCinematic(selected,()=>{panel.style.display='block';refresh()},true)};
  function reveal(out){revealResults(out)}
  const nav=api.menu&&api.menu.nav;if(nav){const b=[...nav.querySelectorAll('button')].find(x=>x.textContent.includes('ตู้อีเวนต์'));if(b){b.innerHTML='🚽 SKIBIDI EVENT<small>กาชาตัวละคร · โมเดล 3D</small>';b.onclick=e=>{e.preventDefault();open()}}}
+ // Enable the event-only Acid Striker telegraph; the main game's classic mode stays unchanged.
+ api.skibidiAcidTelegraph=true;
  // Replace the arena enemies with recognizable fan-made Skibidi-style toilet silhouettes.
  api.setEnemyFactory((ty,original)=>{
   const e=original(ty),g=new T.Group(),parts=[],arms=[],legs=[];
