@@ -77,7 +77,7 @@ export default function(api){
  api.actions.skill2=function(){const i=gs().selectedIndex,p=gs().player;if(i<14||i>24)return old[1]();if(!active()||p.sk2>0)return;p.sk2=skills[i].cd2;const d=tiers[i].d;
   if(i===14)line(24,1.3*d);else if(i===15||i===16)area(9,1.8*d,20);else if(i===17||i===18||i===20)line(32,2.4*d);else if(i===19||i===23){p.sh=5;area(8,1.5*d,20)}else if(i===21||i===24)area(10,2.8*d,2);else line(36,3*d);api.notify(skills[i].s2+'!');
  };
- api.actions.ult=function(){const i=gs().selectedIndex,p=gs().player;if(i<16||i>24)return old[2]();if(!active()||p.ult<100)return;p.ult=0;const d=tiers[i].d;area(i>=22?24:16,(i>=22?6:5)*d,i===21||i===24?2:24);api.notify(skills[i].u+'!')};
+ api.actions.ult=function(){const i=gs().selectedIndex,p=gs().player;if(i<14||i>24)return old[2]();if(i<16)return;if(!active()||p.ult<100)return;p.ult=0;const d=tiers[i].d;area(i>=22?24:16,(i>=22?6:5)*d,i===21||i===24?2:24);api.notify(skills[i].u+'!')};
  api.actions.skill3=function(){const i=gs().selectedIndex,p=gs().player;if(i<19||i>24)return old[3]?.();if(!active()||p.sk3>0)return;p.sk3=16;area(14,3*tiers[i].d,22);api.notify(extra[i].s3n)};
  api.actions.ult2=function(){const i=gs().selectedIndex,p=gs().player;if(i<22||i>24)return old[4]?.();if(!active()||p.ult2<100)return;p.ult2=0;area(30,8*tiers[i].d,28);api.notify(extra[i].u2n)};
  const weights=N.map(q=>q[2]);
