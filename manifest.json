@@ -1,6 +1,6 @@
 {
   "version": "1.4.7",
-  "releaseNotes": "MECH SMASH 1.4.7: เพิ่ม Sewer Event ใหม่ รวมโมเดล Toilet, G-Toilet, Mech Boss, ศัตรูและมินิบอส พร้อมโหมด 15/30 เวฟ; คงระบบอัปเดตและแพตช์เดิม",
+  "releaseNotes": "MECH SMASH 1.4.7: เพิ่มเนื้อหา Sewer Event และปรับปรุงระบบแลกรางวัล พร้อมคงแพตช์เดิม",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -30,5 +30,5 @@
   ],
   "gameVersion": "1.4.7",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "9d40c96db14a3d6eaa7e5480b7798d790f8e5a58c674f179071903f4b5218e9c"
+  "gameSha256": "0ae02e20a4691f84d3ac46eb7f4a80e3735946adae40c67da63b742e7cfeaa9c"
 }
