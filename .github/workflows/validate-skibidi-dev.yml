@@ -23,6 +23,17 @@ jobs:
           node-version: '20'
       - name: Check draft patch syntax
         run: node --check patches/skibidi-event-v140.mjs
+      - name: Check inline game scripts syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('No inline script blocks found');
+          scripts.forEach((m, i) => fs.writeFileSync('/tmp/mech-smash-' + i + '.js', m[1]));
+          console.log('Extracted ' + scripts.length + ' inline script blocks.');
+          NODE
+          for f in /tmp/mech-smash-*.js; do node --check "$f"; done
       - name: Check required cinematic features
         run: |
           node <<'NODE'
