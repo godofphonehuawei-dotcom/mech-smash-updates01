@@ -23,7 +23,7 @@ export default function(api){
     for(const [i,q] of active){
       const m=q.m,elapsed=now-q.start,k=clamp(elapsed/(q.until-q.start)),swing=Math.sin(Math.PI*k);
       if(!m||!m.armR){active.delete(i);continue}
-      if(i===34||i===35)attachWeapon(q);
+      attachWeapon(q);
       m.armR.rotation.x=-.6-(i===33?1.05:1.45)*swing;m.armR.rotation.z=(i===33?-.16:i===34?-.2:i===35?.22:0)*swing;
       if(m.armL)m.armL.rotation.x=-.3-.22*swing;if(m.torso)m.torso.rotation.x=-.08*swing;
       const p=api.gameState.player,face=p.face,fx=Math.sin(face),fz=Math.cos(face),d=damage(i,p);
