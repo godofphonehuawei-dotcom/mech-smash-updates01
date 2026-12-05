@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x5",
-  "releaseNotes": "MECH SMASH 1.5.3.x5: ปรับสกิลไททัน SSS ทั้ง 3 ตัวให้มีท่าโจมตีและอัลติเมตเฉพาะตัว เพิ่มเอฟเฟกต์ตามสีประจำตัว ลดแสงขาวในอัลติเมต และล็อกกล้องให้อยู่มุมปกติไม่แหงนขึ้นฟ้า พร้อมคงระบบเซฟและฟีเจอร์เดิม",
+  "version": "1.5.3.x6",
+  "releaseNotes": "MECH SMASH 1.5.3.x6: ปรับดาเมจโจมตีปกติของ Titan Speaker Man Upgrade เป็น 4, Titan Cameraman Upgrade เป็น 3 และ Titan Cinema Man เป็น 2.5 โดยไม่เปลี่ยนสกิลหรือระบบอื่น",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -31,8 +31,13 @@
       "id": "skill-effects-global-v154",
       "url": "patches/skill-effects-global-v154.mjs",
       "sha256": "c59f524006f5ce818759afe24a049cd9c40c7aa48c268c6964e2c6357fd9117f"
+    },
+    {
+      "id": "sss-basic-attack-v1",
+      "url": "patches/sss-basic-attack-v1.mjs",
+      "sha256": "c2f306494472dc546adacb035a01e8621357b296cd8f750de2003bd2f1c9c478"
     }
   ],
-  "gameVersion": "1.5.3.x5",
+  "gameVersion": "1.5.3.x6",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html"
 }
