@@ -203,7 +203,7 @@ html body #bU.rdy,html body #bV.rdy{animation:rdyp .8s ease-in-out infinite alte
 </div>
 <div id="over" style="display:flex"><h1>MECH SMASH X2</h1><p id="ov">เลือกหุ่นก่อนลุย</p><div id="wal"></div><div id="md"></div><div id="gm" aria-label="เลือกโหมดเกม"></div><div id="pk"></div><button class="tb" id="gc" style="border-color:#ffd24d;color:#ffd24d"></button><button class="tb" id="g10" style="border-color:#ffd24d;color:#ffd24d">สุ่ม 10 ครั้ง (900 Scrap)</button><p id="gr"></p><button class="tb" id="go" style="border-color:#7bd45a;color:#7bd45a;font-size:20px">เริ่มเกม</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>if(typeof THREE==='undefined'){document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\\/script>')}</script>
+<script>if(typeof THREE==='undefined'){document.write('<scr'+'ipt src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></scr'+'ipt>')}</script>
 <script>
 if(typeof THREE==='undefined'){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#900;color:#fff;font:14px monospace;padding:10px';d.textContent='THREE.js โหลดไม่ขึ้น - เช็คเน็ต / แอปนี้บล็อก CDN (cdnjs) ลองเปิดใน Chrome แทน';document.body.appendChild(d)}window.onerror=(m,s,l)=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;background:#900;color:#fff;font:12px monospace;padding:6px;white-space:pre-wrap';d.textContent='ERR: '+m+' @'+l;document.body.appendChild(d)};
 const MOB=matchMedia('(pointer:coarse)').matches,T=window.T=THREE,$=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a);
@@ -1071,11 +1071,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
  $('hp').classList.toggle('low',P.hp<P.max*.3)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!over&&!paused)togglePause(true)});
 
-window.MECH_SMASH_APP_VERSION='1.5.3.x18.8';
+window.MECH_SMASH_APP_VERSION='1.5.3.x18.9';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='1.5.3.x18.8';
+ const BASE_VERSION='1.5.3.x18.9';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -2632,46 +2632,6 @@ doAtk=function(){
 
 
 
-<script>
-/* x18.7 Android WebView menu launch fallback */
-(function(){
- const b=document.getElementById('go'); if(!b)return;
- let last=0;
- function launch(e){
-  const t=Date.now(); if(t-last<900)return; last=t;
-  if(e){e.preventDefault();e.stopPropagation();}
-  try{
-   if(typeof MD!=='undefined'&&typeof MODES!=='undefined'&&typeof selM!=='undefined'){
-    MD=Object.assign({},MODES[selM]);
-    if(typeof GAME_MODE!=='undefined'){
-     if(GAME_MODE==='boss')MD.win=1;
-     else if(GAME_MODE==='endless')MD.win=999999;
-    }
-   }
-   if(typeof start!=='function')throw new Error('ไม่พบระบบเริ่มเกม');
-   start(selT);
-   const panel=document.getElementById('over');
-   if(panel)panel.style.display='none';
-   if(typeof goFS==='function'&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches){
-    const p=goFS(true);if(p&&p.catch)p.catch(()=>{});
-   }
-  }catch(err){
-   console.error('[MECH SMASH x18.7 launch]',err);
-   const panel=document.getElementById('over');
-   if(panel)panel.style.display='flex';
-   if(typeof toast==='function')toast('เริ่มเกมไม่สำเร็จ: '+(err&&err.message||err));
-  }
- }
- // Capture touch release at document level for Android WebViews that swallow button click.
- document.addEventListener('touchend',function(e){
-  const target=e.target&&e.target.closest&&e.target.closest('#go');
-  if(target)launch(e);
- },{capture:true,passive:false});
- document.addEventListener('click',function(e){
-  const target=e.target&&e.target.closest&&e.target.closest('#go');
-  if(target)launch(e);
- },true);
-})();
-</script>
+
 
 </body></html>
