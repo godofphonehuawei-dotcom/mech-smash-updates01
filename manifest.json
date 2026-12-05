@@ -1,5 +1,5 @@
 {
-  "version": "1.5.3.x21",
+  "version": "1.5.3.x20",
   "releaseNotes": "แก้ปุ่มเริ่มเกมบน Android WebView โดยรองรับ pointerup พร้อม click fallback และป้องกันการเริ่มซ้ำ",
   "patches": [
     {
@@ -43,7 +43,7 @@
       "sha256": "fd15d2f69dde48912dff32217a1fb0b628ac16f06f67546db98a634ef7d42523"
     }
   ],
-  "gameVersion": "1.5.3.x21",
+  "gameVersion": "1.5.3.x20",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "66bd6dcc7da821f899b054f90f4c9fb4386b2a187e7e24464fc47c3adc86468d"
+  "gameSha256": "9a9d02ec068aa2c20e61e6a7c829f713ac4b537f2122f0957a095bda76e9cab0"
 }
