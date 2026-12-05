@@ -23,7 +23,7 @@ import java.security.MessageDigest;
 public class MainActivity extends Activity {
     private static final String BASE_URL = "https://godofphonehuawei-dotcom.github.io/mech-smash-updates01/";
     private static final String MANIFEST_URL = "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json";
-    private static final String ASSET_VERSION = "1.5.3.x16";
+    private static final String ASSET_VERSION = "1.5.3.x19";
     private WebView webView;
     private TextView status;
     private Button updateButton;
@@ -161,19 +161,20 @@ public class MainActivity extends Activity {
         if (backup.exists()) backup.delete();
     }
 
+    // Compare each numeric token separately: x18.9 is older than x19, not 189.
     private int compareVersion(String a, String b) {
-        String[] x = a.split("\\."), y = b.split("\\.");
-        for (int i = 0; i < Math.max(x.length, y.length); i++) {
-            int p = i < x.length ? parsePart(x[i]) : 0;
-            int q = i < y.length ? parsePart(y[i]) : 0;
+        java.util.regex.Matcher mx = java.util.regex.Pattern.compile("\\d+").matcher(a == null ? "" : a);
+        java.util.regex.Matcher my = java.util.regex.Pattern.compile("\\d+").matcher(b == null ? "" : b);
+        java.util.ArrayList<Integer> x = new java.util.ArrayList<>();
+        java.util.ArrayList<Integer> y = new java.util.ArrayList<>();
+        while (mx.find()) x.add(Integer.parseInt(mx.group()));
+        while (my.find()) y.add(Integer.parseInt(my.group()));
+        for (int i = 0; i < Math.max(x.size(), y.size()); i++) {
+            int p = i < x.size() ? x.get(i) : 0;
+            int q = i < y.size() ? y.get(i) : 0;
             if (p != q) return Integer.compare(p, q);
         }
         return 0;
-    }
-    private int parsePart(String s) {
-        String digits = s.replaceAll("\\D", "");
-        try { return digits.isEmpty() ? 0 : Integer.parseInt(digits); }
-        catch (Exception e) { return 0; }
     }
 
     private void checkForUpdate() {
