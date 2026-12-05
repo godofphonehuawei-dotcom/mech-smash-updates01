@@ -533,7 +533,10 @@ function launchGameFromMenu(e){
   try{toast('เริ่มเกมไม่สำเร็จ: '+(err&&err.message||err));}catch(_){}
  }
 }
-$('go').addEventListener('pointerup',launchGameFromMenu);
+// Start on pointerdown for Android WebView: some builds fail to synthesize
+// pointerup/click reliably after the fullscreen gesture. The launch guard
+// below prevents the fallback click from starting a second round.
+$('go').addEventListener('pointerdown',launchGameFromMenu,{passive:false});
 $('go').addEventListener('click',launchGameFromMenu);
 function skUpd(dt){const W=TIERS[TI].d,fx=Math.sin(P.face),fz=Math.cos(P.face),cdt=dt*Math.pow(1.1,(S2.upgrades[TI]||{}).cool||0)*((TIERS[TI].skibidi&&window.SKB)?window.SKB.cdr:1);P.skcd-=cdt;P.od-=dt;P.sh-=dt;P.sk2-=cdt;P.rage-=dt;P.sk3-=cdt;skUpd2(dt,W);
  if(P.dash>0){P.dash-=dt;P.x+=fx*40*dt;P.z+=fz*40*dt;for(const e of E)if(!e.thrown&&e.dm!==P.did&&Math.hypot(e.g.position.x-P.x,e.g.position.z-P.z)<3.4){e.dm=P.did;hit(e,2.5*W,e.g.position.x-P.x,e.g.position.z-P.z,18)}if(Math.random()<.5)ring(P.x,P.z,2,0x9fe6ff)}
