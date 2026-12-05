@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x17",
-  "releaseNotes": "MECH SMASH 1.5.3.x17: แก้ท่าโจมตี Skibidi ให้มีเอฟเฟกต์ฟัน/โจมตีที่เห็นได้แม้โมเดลไม่มี rig แขน พร้อมติดอาวุธให้ตัวละครระดับสูง",
+  "version": "1.5.3.x18",
+  "releaseNotes": "MECH SMASH 1.5.3.x18: Titan Speakerman S ยกแขนยิงปืนที่ติดแขน และปรับ Titan Cameraman S ให้มีแกนกลาง ชุดคลุมดำ เสื้อด้านในสีขาว พร้อมคงท่าโจมตี SSS",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -35,10 +35,10 @@
     {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
-      "sha256": "31e4a5f946cde8a0eb490f011515b98f47f8b6cbf69d37a5fcfbf20d894043dd"
+      "sha256": "d872d4a5536720d4a3dd021d658b7d5c2ea244fc3c323976867437e84b09bd7d"
     }
   ],
-  "gameVersion": "1.5.3.x17",
+  "gameVersion": "1.5.3.x18",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "2936a2c6f21b49518dee7bf2618c771b91d685d8890229eb2dc367bf90ffc3ec"
+  "gameSha256": "06617a43e82536880b4f9e2551c97c51734ea17a92e20dee649ca3f0febfcc19"
 }
