@@ -29,12 +29,29 @@ jobs:
             [ -f "$file" ] || continue
             node --check "$file"
           done
+      - name: Check full game JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const cp = require('node:child_process');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(s => s.trim());
+          for (let i = 0; i < scripts.length; i++) {
+            const file = '/tmp/mech-smash-inline-' + i + '.js';
+            fs.writeFileSync(file, scripts[i]);
+            const result = cp.spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+            if (result.status !== 0) throw new Error('Inline script ' + i + ' syntax error: ' + result.stderr);
+          }
+          console.log('Checked ' + scripts.length + ' inline game scripts');
+          NODE
       - name: Verify manifest and patch checksums
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const crypto = require('node:crypto');
           const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          const gameHash = crypto.createHash('sha256').update(fs.readFileSync('index.html')).digest('hex');
+          if (gameHash !== manifest.gameSha256) throw new Error('Game checksum mismatch: ' + gameHash);
           for (const patch of manifest.patches || []) {
             const code = fs.readFileSync(patch.url, 'utf8').replace(/\s+$/, '');
             const actual = crypto.createHash('sha256').update(code, 'utf8').digest('hex');
