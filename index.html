@@ -536,6 +536,7 @@ function launchGameFromMenu(e){
 // Start on pointerdown for Android WebView: some builds fail to synthesize
 // pointerup/click reliably after the fullscreen gesture. The launch guard
 // below prevents the fallback click from starting a second round.
+$('go').addEventListener('touchstart',launchGameFromMenu,{passive:false});
 $('go').addEventListener('pointerdown',launchGameFromMenu,{passive:false});
 $('go').addEventListener('click',launchGameFromMenu);
 function skUpd(dt){const W=TIERS[TI].d,fx=Math.sin(P.face),fz=Math.cos(P.face),cdt=dt*Math.pow(1.1,(S2.upgrades[TI]||{}).cool||0)*((TIERS[TI].skibidi&&window.SKB)?window.SKB.cdr:1);P.skcd-=cdt;P.od-=dt;P.sh-=dt;P.sk2-=cdt;P.rage-=dt;P.sk3-=cdt;skUpd2(dt,W);
