@@ -5,45 +5,45 @@
     {
       "id": "combat-juice-v2",
       "url": "patches/combat-juice-v2.mjs",
-      "sha256": "f7046623ac78f16a558450c29cc87c595a9d488bfe7fec7631838ce79168780e"
+      "sha256": "8772b3ccc7b4db193ac9bda2ace630c12ac96115ed192b886adf25e22c24f3ae"
     },
     {
       "id": "local-account-v132",
       "url": "patches/local-account-v132.mjs",
-      "sha256": "76f1bbe72575f18881d4d63811e69cb26e703f7c9c6a4ef3cb60030528172866"
+      "sha256": "eee1fe48cfe8cf27b21f5c1932929de90bd8aa5045d1e5c6c5596c80d379f14d"
     },
     {
       "id": "coop-menu-v133",
       "url": "patches/coop-menu-v133.mjs",
-      "sha256": "aa002d3d130f4cc370ff4b7b5a77207896ca01b00a7c00e31203c13866b63c67"
+      "sha256": "6044a3cf56341b182e19ef53c37323ecc2c6c55f7fae251e3ff4e0291b5cfcd4"
     },
     {
       "id": "version-refresh-v137",
       "url": "patches/version-refresh-v137.mjs",
-      "sha256": "b6425d87a422012ed0099f5a5563b30537d47a9135ebb705791e51bb81102961"
+      "sha256": "1b5514155fb4cce186272052211e161e9588fffe842b60442d67ed6aaa78ea10"
     },
     {
       "id": "gacha-no-pity-v138",
       "url": "patches/gacha-no-pity-v138.mjs",
-      "sha256": "e1be2c9f2fd92dfe30b9858780af5493bc5e7a46abf5a9b70e487c428ad49661"
+      "sha256": "c5943470ccf6e3ff5d0bec9e92c2423070a44a6f4b4d8a99396f7a382a512fb9"
     },
     {
       "id": "skill-effects-global-v154",
       "url": "patches/skill-effects-global-v154.mjs",
-      "sha256": "f7b64a1c0e5129187b32e9d3caf4cbd0dff572c544b1be2c20485163e3299c43"
+      "sha256": "c59f524006f5ce818759afe24a049cd9c40c7aa48c268c6964e2c6357fd9117f"
     },
     {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
-      "sha256": "4092da8a0070d36c33506ab219b04be1d6f4cc67160cffe2d44413e803aa275c"
+      "sha256": "b4c1bb7d9ef072f0aa4decbe701b7b03058b69834366bd1c3fee27dc071e416e"
     },
     {
       "id": "full-game-updater-v1",
       "url": "full-game-updater.mjs",
-      "sha256": "a1776e54a821f0a43932e272125b872f0843edd9dc82e5926c775c5218bdaf0f"
+      "sha256": "958463f78f9218e8c6f743be4ca542626495d3b7a6c4921f8153140541c7484c"
     }
   ],
   "gameVersion": "1.5.3.x20",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "9a9d02ec068aa2c20e61e6a7c829f713ac4b537f2122f0957a095bda76e9cab0"
+  "gameSha256": "69feca17d76fa086ee17d58e9a7d90a893953ad903a3cd9806a98948bf4884c3"
 }
