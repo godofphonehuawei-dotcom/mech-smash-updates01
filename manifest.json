@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x16",
-  "releaseNotes": "MECH SMASH 1.5.3.x16: แก้ระบบเลือกแคชแพตช์ให้เลือกไฟล์ที่ SHA-256 ตรงกับ manifest ก่อน ป้องกันหน้าต่างอัปเดตเด้งซ้ำเมื่อ IndexedDB และ localStorage มีแคชคนละชุด",
+  "version": "1.5.3.x17",
+  "releaseNotes": "MECH SMASH 1.5.3.x17: แก้ท่าโจมตี Skibidi ให้มีเอฟเฟกต์ฟัน/โจมตีที่เห็นได้แม้โมเดลไม่มี rig แขน พร้อมติดอาวุธให้ตัวละครระดับสูง",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -35,7 +35,7 @@
     {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
-      "sha256": "556000614303c1704edf279a312f06dbe3eec9da0dc6cfce90d286d004fe52c8"
+      "sha256": "31e4a5f946cde8a0eb490f011515b98f47f8b6cbf69d37a5fcfbf20d894043dd"
     }
   ],
   "gameVersion": "1.5.3.x16",
