@@ -5,17 +5,17 @@ export default function(api){
   function damage(i,p){const w=api.weapons[i],t=api.tiers[i];return (w.dmg||1)*t.d*(p.od>0?2:1)*(p.rage>0?2.2:1)*(p.form>0?1.8:1)}
   function visibleArm(m){const v=m&&m.skv;return v?.rig?.armR||v?.bones?.find(b=>b.role==='armR')?.o||null}
   function attachWeapon(q){
-    const arm=visibleArm(q.m);if(!arm||q.weapon)return;
-    const T=window.THREE,g=new T.Group();g.name='mech_basic_'+q.i;g.position.set(0,-2.65,.28);arm.add(g);q.weapon=g;
+    if(q.i<33||q.i>35)return;const arm=visibleArm(q.m);if(!arm||q.weapon)return;
+    const T=q.T,g=new T.Group();g.name='mech_basic_'+q.i;g.position.set(0,-.92,.34);arm.add(g);q.weapon=g;
     const mat=c=>new T.MeshStandardMaterial({color:c,metalness:.72,roughness:.28});
     const box=(w,h,d,c,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));o.position.set(x,y,z);g.add(o)};
-    if(q.i===34){box(.22,1.45,.24,0x596575,0,-.5,0);box(1.05,.72,.62,0x9aa8b8,.12,-1.42,0);box(.9,.13,.68,0x27313e,.12,-1.0,.02);box(.12,.12,.12,0x38cfff,.12,-1.42,.35)}
+    if(q.i===33){box(.58,.82,.66,0x303944,0,-.18,.02);const barrel=new T.Mesh(new T.CylinderGeometry(.18,.22,1.05,12),mat(0x7d8999));barrel.rotation.x=Math.PI/2;barrel.position.set(0,-.28,.55);g.add(barrel);const muzzle=new T.Mesh(new T.TorusGeometry(.19,.045,8,20),new T.MeshBasicMaterial({color:0xff4055}));muzzle.position.set(0,-.28,1.08);g.add(muzzle)}else if(q.i===34){box(.22,1.45,.24,0x596575,0,-.5,0);box(1.05,.72,.62,0x9aa8b8,.12,-1.42,0);box(.9,.13,.68,0x27313e,.12,-1.0,.02);box(.12,.12,.12,0x38cfff,.12,-1.42,.35)}
     else if(q.i===35)for(let n=-1;n<=1;n++){const b=new T.Mesh(new T.ConeGeometry(.105,.85,6),mat(0xd7dce5));b.position.set(n*.2,-.52,.35);b.rotation.x=-Math.PI/2;g.add(b)}
   }
   function begin(ctx){
     const i=ctx.TI;if(i<FIRST||i>=LAST)return false;const m=ctx.mech;if(!m?.armR||!m?.armL)return false;
     const now=performance.now()/1000,old=active.get(i);if(old&&old.until>now)return true;
-    const duration=i===33?1.42:i===34?.78:i===35?.9:.62,q={i,m,start:now,until:now+duration,done:false,fired:false,weapon:null};active.set(i,q);attachWeapon(q);
+    const duration=i===33?1.42:i===34?.78:i===35?.9:.62,q={i,m,T:ctx.TH(),start:now,until:now+duration,done:false,fired:false,weapon:null};active.set(i,q);attachWeapon(q);
     if(i===33)api.notify('ยกแขนเล็งปืนใหญ่ที่ติดตั้งบนแขน · ชาร์จ 1 วินาที');return true;
   }
   function update(){
