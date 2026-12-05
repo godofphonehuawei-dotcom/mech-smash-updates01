@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x7",
-  "releaseNotes": "MECH SMASH 1.5.3.x7: เพิ่มท่าโจมตีปกติแบบแยกตามตัวละคร Skibidi ทั้ง 11 ตัว ระดับ R, C, S และ SSS; Speaker Upgrade ชาร์จปืนที่แขน 1 วินาทีก่อนยิงหนึ่งนัด; คงสกิลและอัลติเมตเดิม",
+  "version": "1.5.3.x8",
+  "releaseNotes": "MECH SMASH 1.5.3.x8: แก้การติดตั้งอาวุธโจมตีปกติให้เชื่อมกับแขนที่มองเห็นของโมเดล Skibidi; ท่าโจมตี R–SSS และการยิงปืนแขนชาร์จ 1 วินาที",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -40,9 +40,9 @@
     {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
-      "sha256": "78db5416f688553ce61843e79d2ac868ccc60ce64e2cd4b81f72f678cd338211"
+      "sha256": "6742f4282f0145ab23976ea6d6bcba7862099517640427be5aded16549f5327c"
     }
   ],
-  "gameVersion": "1.5.3.x7",
+  "gameVersion": "1.5.3.x8",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html"
 }
