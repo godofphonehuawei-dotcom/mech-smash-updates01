@@ -515,20 +515,24 @@ $('gc').onpointerdown=e=>{e.preventDefault();if(S2.scrap<COST){$('gr').style.col
 $('g10').onpointerdown=e=>{e.preventDefault();const c=COST*9;if(S2.scrap<c){$('gr').style.color='#fff';$('gr').textContent='Scrap ไม่พอ (ต้องใช้ '+c+')';return}S2.scrap-=c;const got=[];let ref=0,hi=-1;
  for(let k=0;k<10;k++){let r=Math.random()*100,i=0;for(;i<6&&r>=RATE[i];i++)r-=RATE[i];if(k===9&&hi<2)i=2;if(S2.own[i]){S2.scrap+=40;ref+=40}else S2.own[i]=1;got.push(i);hi=Math.max(hi,i)}
  selT=hi;$('gr').style.color=TIERS[hi].c;$('gr').textContent='ได้: '+got.map(i=>TIERS[i].n).join(', ')+(ref?' (ซ้ำคืน '+ref+' Scrap)':'');sv();ui()};
-// Mobile-safe start: use the synthesized click event instead of pointerdown.
-// preventDefault() on pointerdown can suppress click activation in some Android WebViews.
-$('go').addEventListener('click',e=>{
- e.preventDefault();
+// Android WebView-safe launch: handle touch/pointer directly, with click fallback for keyboard.
+let launchLock=0;
+function launchFromMenu(e){
+ if(e)e.preventDefault();
+ const now=Date.now();if(now-launchLock<650)return;launchLock=now;
  try{
-  if(!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches)goFS(true);
   MD=Object.assign({},MODES[selM]);
   if(GAME_MODE==='boss')MD.win=1;else if(GAME_MODE==='endless')MD.win=999999;
   start(selT);
+  if(!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches){const p=goFS(true);if(p&&p.catch)p.catch(()=>{});}
  }catch(err){
   console.error('[MECH SMASH] start failed',err);
   toast('เริ่มเกมไม่สำเร็จ: '+(err&&err.message||err));
+  launchLock=0;
  }
-});
+}
+$('go').addEventListener('pointerdown',launchFromMenu,{passive:false});
+$('go').addEventListener('click',launchFromMenu);
 function skUpd(dt){const W=TIERS[TI].d,fx=Math.sin(P.face),fz=Math.cos(P.face),cdt=dt*Math.pow(1.1,(S2.upgrades[TI]||{}).cool||0)*((TIERS[TI].skibidi&&window.SKB)?window.SKB.cdr:1);P.skcd-=cdt;P.od-=dt;P.sh-=dt;P.sk2-=cdt;P.rage-=dt;P.sk3-=cdt;skUpd2(dt,W);
  if(P.dash>0){P.dash-=dt;P.x+=fx*40*dt;P.z+=fz*40*dt;for(const e of E)if(!e.thrown&&e.dm!==P.did&&Math.hypot(e.g.position.x-P.x,e.g.position.z-P.z)<3.4){e.dm=P.did;hit(e,2.5*W,e.g.position.x-P.x,e.g.position.z-P.z,18)}if(Math.random()<.5)ring(P.x,P.z,2,0x9fe6ff)}
  if(P.spin>0){P.spin-=dt;mech.g.rotation.y+=dt*22;P.stk-=dt;if(P.stk<=0){P.stk=.2;strike(5.2,1.2*W,14,-2,0xffa040)}}
@@ -1067,11 +1071,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
  $('hp').classList.toggle('low',P.hp<P.max*.3)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!over&&!paused)togglePause(true)});
 
-window.MECH_SMASH_APP_VERSION='1.5.3.x18.5';
+window.MECH_SMASH_APP_VERSION='1.5.3.x18.6';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='1.5.3.x18.5';
+ const BASE_VERSION='1.5.3.x18.6';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
