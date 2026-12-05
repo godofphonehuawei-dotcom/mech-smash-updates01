@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x18.6",
-  "releaseNotes": "MECH SMASH X2: แก้ปุ่มเริ่มเกมค้างหน้าเลือกหุ่นบน Android WebView",
+  "version": "1.5.3.x18.7",
+  "releaseNotes": "MECH SMASH X2: แก้ปุ่มเริ่มเกมค้างหน้าเลือกหุ่น เพิ่มตัวรับสัมผัสสำรองสำหรับ Android WebView",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -43,7 +43,7 @@
       "sha256": "7c4cc1ab46468bed0ed53ce3bf978562ede16a15b532baecc05406b4c037e57b"
     }
   ],
-  "gameVersion": "1.5.3.x18.6",
+  "gameVersion": "1.5.3.x18.7",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "703c1bf0647e064e1a0ea6fee035ef6a939a69b0d7e9378aeb63e51cd72b0d5c"
+  "gameSha256": "a5f0734eac8c1d1f0446e4884d6f9db55cb2dfd1222304793063976b815cfce7"
 }
