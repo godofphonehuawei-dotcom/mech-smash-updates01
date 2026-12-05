@@ -1085,6 +1085,7 @@ window.MECH_SMASH_APP_VERSION='1.5.3.x5';
   modifyHit(enemy,damage){const out={damage,ultBonus:0,ult2Bonus:0};for(const fn of hitHooks.slice()){try{const v=fn({enemy,damage:out.damage,player:P});if(v&&Number.isFinite(v.damage))out.damage=v.damage;if(v&&Number.isFinite(v.ultBonus))out.ultBonus+=v.ultBonus;if(v&&Number.isFinite(v.ult2Bonus))out.ult2Bonus+=v.ult2Bonus}catch(e){console.error('[MECH SMASH hit hook]',e)}}return out},
   runFrameHooks(dt,now){for(const fn of frameHooks.slice()){try{fn({dt,now,save:S2,notify:api.notify,saveGame:sv})}catch(e){console.error(e)}}},
   get elements(){return {body:document.body,canvas:document.querySelector('canvas')}},
+  get weapons(){return WP},
   get gameState(){return {paused,over,wave:P.wave,player:P,enemies:E,scene:S,camera:C,renderer:R}}
  };
  window.MechSmashUpdateAPI=api;
