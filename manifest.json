@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x18.4",
-  "releaseNotes": "MECH SMASH X2: อัปเดตชุดใหม่จากไฟล์ที่ส่งมา พร้อมระบบและคอนเทนต์ล่าสุด",
+  "version": "1.5.3.x18.6",
+  "releaseNotes": "แก้ปุ่มเริ่มเกมบน Android WebView ให้ตอบสนองทั้งการแตะและคลิก พร้อมตรวจสอบไฟล์เกมเต็ม",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -38,7 +38,7 @@
       "sha256": "b4c1bb7d9ef072f0aa4decbe701b7b03058b69834366bd1c3fee27dc071e416e"
     }
   ],
-  "gameVersion": "1.5.3.x18.4",
+  "gameVersion": "1.5.3.x18.6",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "014df06aec697eb9a3241b205c197e9f18216748bb373639c908deb6165b8e22"
+  "gameSha256": "8fa2a580ac0714f1ce6d39062242244200000000a41fec9c630751b4115f54f7"
 }
