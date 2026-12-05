@@ -1524,7 +1524,7 @@ function procSSS(c){const T=TH(),g=new T.Group(),k=c.k;
   const BLK=0x0e0f13,COAT=0x15171c,CY=0x34e8ff,BL=0x2f8cff,SIL=0xb9c2cf,YEL=0xffd24d;
   legs(0x0f1014,0x1a1c22,0x07080a,SIL);                                               /* metal plating on both shins */
   B(g,1.7,.28,.85,dark,0,1.4,0);B(g,.26,.2,.05,silver,0,1.4,.44);
-  B(g,1.5,1.4,.8,0x1c1e24,0,2.1,0);                                                   /* long vest */
+  B(g,1.5,1.4,.8,0x1c1e24,0,2.1,0);if(c.id==='tcam'){B(g,.68,.9,.08,0xf2f4f7,0,2.1,.43);B(g,.13,.78,.04,0x15171c,0,2.1,.49)}                                                   /* long vest */
   for(const s of[-1,1]){B(g,.4,1.6,.95,COAT,s*.85,2.05,0);B(g,.4,1.3,.08,COAT,s*.52,2.35,.47).rotation.z=-s*.12}  /* unbuttoned black coat */
   B(g,1.9,1.1,.12,COAT,0,.95,-.5);B(g,.8,.9,.1,COAT,-.5,1.0,.46);B(g,.8,.9,.1,COAT,.5,1.0,.46);
   B(g,1.7,.28,.95,0x23262d,0,2.97,0);B(g,.5,.4,.5,dark,0,3.2,0);
