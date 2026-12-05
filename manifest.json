@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x18.1",
-  "releaseNotes": "MECH SMASH 1.5.3.x18.1: แก้ระบบโจมตี Skibidi ให้ทำงานกับ mech rig จริง เพิ่มปืนติดแขน Titan Speakerman S และปรับโมเดล Titan Cameraman S พร้อมคงท่าโจมตี SSS",
+  "version": "1.5.3.x18.2",
+  "releaseNotes": "MECH SMASH 1.5.3.x18.2: แก้ rig ของท่าโจมตี Skibidi ให้ทำงานกับตัวละครจริง เพิ่มปืนติดแขน Titan Speakerman S ปรับโมเดล Titan Cameraman S และคงอาวุธ/ท่าโจมตี SSS",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -35,10 +35,10 @@
     {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
-      "sha256": "828e12badaca479802063f4f75777935a7e7824b1a5ddda68fca8d810adc1537"
+      "sha256": "f7abf8a77508e9e522c33e8c99c7414ee2e52f1de55fb01e3e4cc30c915ebff5"
     }
   ],
-  "gameVersion": "1.5.3.x18.1",
+  "gameVersion": "1.5.3.x18.2",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "ddfb32610e8795e6f7c91fe5a817ad869e98a7d6db67c07b702574847f8843a5"
+  "gameSha256": "14d4a974fe191531fc61510edb1a7c452092e22bfb0e8f8cff681a8c7dc244cf"
 }
