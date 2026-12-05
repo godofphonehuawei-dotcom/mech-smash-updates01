@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x10",
-  "releaseNotes": "MECH SMASH 1.5.3.x10: แก้ระบบอัปเดตให้จำเวอร์ชันที่ติดตั้งใน IndexedDB และเปิดใช้แพตช์ที่แคชไว้ทุกครั้งเมื่อเปิดเกม แม้ localStorage ถูกล้าง; ไม่แสดงเวอร์ชันเก่าเมื่อปิดและเปิดแอปใหม่",
+  "version": "1.5.3.x11",
+  "releaseNotes": "MECH SMASH 1.5.3.x11: แก้การอัปเดตวนซ้ำ โดยสำรองข้อมูลแพตช์และเวอร์ชันลง localStorage ควบคู่กับ IndexedDB และอ่านข้อมูลสำรองเมื่อ IndexedDB ว่างหรืออ่านไม่ได้",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -38,6 +38,6 @@
       "sha256": "b6d4e3152a94397d31218e4001fbd6da0806e18f7f8d979c75e184867698dcec"
     }
   ],
-  "gameVersion": "1.5.3.x10",
+  "gameVersion": "1.5.3.x11",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html"
 }
