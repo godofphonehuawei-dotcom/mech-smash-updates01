@@ -354,6 +354,8 @@ SKIBIDI_ROSTER.forEach((a,k)=>{
  hp:a[4],d:a[5],bd:a[5],s:a[6],kit,ev:1,skibidi:1};
  TIERS.push(tier);WP.push(Object.assign({},WP[kit]));
 });
+// SSS basic attack damage multipliers: Speaker 4, Cameraman 3, Cinema 2.5.
+WP[33].dmg=4;WP[34].dmg=3;WP[35].dmg=2.5;
 
 const tor=(p,r,t,c,x,y,z)=>{const m=new T.Mesh(new T.TorusGeometry(r,t,8,20),M(c,c));m.position.set(x,y,z);p.add(m);return m};
 const rz=(m,a)=>{m.rotation.z=a;return m},rx=(m,a)=>{m.rotation.x=a;return m};
