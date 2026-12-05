@@ -1672,9 +1672,9 @@ function procBase(c){const T=TH(),g=new T.Group(),id=c.id,K=sbKit(T,g),{B,Cy,Sp,
 function addMk(g,T,k){g.updateMatrixWorld(true);const mkr=(par,nm,x,y,z)=>{const o=new T.Group();o.name='rig_'+nm;o.position.set(x,y,z);par.add(o);return o};
  for(const s of[-1,1]){const j=g.getObjectByName('rig_'+(s<0?'armL':'armR'));if(j){const bb=new T.Box3().setFromObject(j),lp=j.worldToLocal(new T.Vector3(0,bb.min.y+.35,bb.max.z));mkr(j,s<0?'muzzleL':'muzzleR',0,lp.y,Math.max(.4,lp.z))}}
  mkr(g,'core',0,2.3,.5);mkr(g,'shL',-1.3,3.15,.1);mkr(g,'shR',1.3,3.15,.1)}
-function proc(c){if(c.g==="SSS")return procSSS(c);const g=procBase(c);try{addMk(g,TH(),c.k)}catch(e){}return g}
+function proc(c){if(c.g==="SSS"||c.id==="tcam")return procSSS(c);const g=procBase(c);try{addMk(g,TH(),c.k)}catch(e){}return g}
 async function model(c){if(cache[c.id])return cache[c.id];if(pendingModels[c.id])return pendingModels[c.id];pendingModels[c.id]=(async()=>{const T=TH();let o=null;
- if(c.glb){try{const data=await glbBuf(c);if(data){await loadLib();o=await new Promise((ok,no)=>new T.GLTFLoader().parse(data,'',g=>{ANIMS[c.id]=g.animations||[];ok(g.scene)},no))}}catch(e){console.warn('GLB',c.glb,e)}}
+ if(c.glb&&c.g!=="SSS"&&c.id!=="tcam"){try{const data=await glbBuf(c);if(data){await loadLib();o=await new Promise((ok,no)=>new T.GLTFLoader().parse(data,'',g=>{ANIMS[c.id]=g.animations||[];ok(g.scene)},no))}}catch(e){console.warn('GLB',c.glb,e)}}
  c.fake=!o;if(!o)o=proc(c);
  const bb=new T.Box3().setFromObject(o),sz=bb.getSize(new T.Vector3()),ct=bb.getCenter(new T.Vector3()),k=3.4/Math.max(sz.y,.01);
  const w=new T.Group();o.scale.multiplyScalar(k);o.position.set(-ct.x*k,-bb.min.y*k,-ct.z*k);w.add(o);cache[c.id]=w;return w})();try{return await pendingModels[c.id]}finally{delete pendingModels[c.id]}}
