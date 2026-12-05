@@ -443,7 +443,7 @@ function nextWave(){const w=++P.wave;P.wt=2.5;const fin=w===MD.win,bo=GAME_MODE=
  if(bo){spawnBoss(w);if(fin){const b=E[E.length-1];b.hp*=1.8;b.mh=b.hp}if(GAME_MODE==='boss'){const b=E[E.length-1];b.hp*=1.8;b.mh=b.hp}}
  say(fin?'FINAL WAVE':'WAVE '+w,bo?'⚠ BOSS มาแล้ว!':'Kaiju '+n+' ตัว กำลังมา!')}
 function endGame(w){over=true;const b=(w?MD.pay:10*Math.max(1,P.wave))+(P.scrap||0);S2.scrap+=b;if(w&&MD.sand){const sd=MD.sand+(MD.first&&!S2.win[selM]?MD.first:0);S2.sand+=sd;setTimeout(()=>toast('ได้ทรายอีเวนต์ +'+sd),300)}if(w)S2.win[selM]=(S2.win[selM]||0)+1;sv();$('over').firstElementChild.textContent=w?'VICTORY!':'MECH DOWN';$('ov').textContent=(w?'ผ่านครบ '+MD.win+' เวฟ! โบนัส +'+b+' Scrap':(GAME_MODE==='endless'?'เอาชีวิตรอดถึง Wave '+P.wave:'ไปถึง Wave '+P.wave+'/'+MD.win)+' · ได้ '+b+' Scrap');$('over').style.display='flex';ui()}
-function doAtk(){const W=WP[TI],d=TIERS[TI].d*(P.od>0?2:1)*(P.rage>0?2.2:1)*(P.form>0?1.8:1),fx=Math.sin(P.face),fz=Math.cos(P.face);
+function doAtk(){if(window.MechSmashUpdateAPI?.runBasicAttack?.())return;const W=WP[TI],d=TIERS[TI].d*(P.od>0?2:1)*(P.rage>0?2.2:1)*(P.form>0?1.8:1),fx=Math.sin(P.face),fz=Math.cos(P.face);
  if(W.k){atkN(W.k,d,fx,fz);return}
  if(W.beam){const bm=new T.Mesh(new T.BoxGeometry(.8,.8,28),new T.MeshBasicMaterial({color:0xff4040,transparent:true,opacity:.9}));bm.position.set(P.x+fx*15,3,P.z+fz*15);bm.rotation.y=P.face;S.add(bm);FX.push({m:bm,beam:1,l:.25,L:.25});shake=.5;
   for(const e of E){if(e.thrown||e.dead)continue;const dx=e.g.position.x-P.x,dz=e.g.position.z-P.z,al=dx*fx+dz*fz;if(al>0&&al<30&&Math.abs(dx*fz-dz*fx)<2.4)hit(e,W.dmg*d,dx,dz,W.kb)}return}
@@ -1073,7 +1073,7 @@ window.MECH_SMASH_APP_VERSION='1.5.3.x5';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'',checkOnStart:false};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
- const frameHooks=[],hitHooks=[];let currentVersion=BASE_VERSION;
+ const frameHooks=[],hitHooks=[],basicAttackHooks=[];let currentVersion=BASE_VERSION;
  const api={
   get version(){return currentVersion},
   get baseVersion(){return BASE_VERSION},
@@ -1081,6 +1081,8 @@ window.MECH_SMASH_APP_VERSION='1.5.3.x5';
   save(){sv()},
   notify(message){try{toast(String(message))}catch(e){console.log('[MECH SMASH]',message)}},
   addFrameHook(fn){if(typeof fn!=='function')throw new TypeError('hook must be a function');frameHooks.push(fn);return()=>{const i=frameHooks.indexOf(fn);if(i>=0)frameHooks.splice(i,1)}},
+  addBasicAttackHook(fn){if(typeof fn!=='function')throw new TypeError('hook must be a function');basicAttackHooks.push(fn);return()=>{const i=basicAttackHooks.indexOf(fn);if(i>=0)basicAttackHooks.splice(i,1)}},
+  runBasicAttack(){for(const fn of basicAttackHooks.slice()){try{if(fn({TI,KI,player:P,mech,enemies:E,weapons:WP,tiers:TIERS,hit,strike,projectile:pr,ring,flare,scene:S,TH})===true)return true}catch(e){console.error('[MECH SMASH basic attack]',e)}}return false},
   addHitHook(fn){if(typeof fn!=='function')throw new TypeError('hit hook must be a function');hitHooks.push(fn);return()=>{const i=hitHooks.indexOf(fn);if(i>=0)hitHooks.splice(i,1)}},
   modifyHit(enemy,damage){const out={damage,ultBonus:0,ult2Bonus:0};for(const fn of hitHooks.slice()){try{const v=fn({enemy,damage:out.damage,player:P});if(v&&Number.isFinite(v.damage))out.damage=v.damage;if(v&&Number.isFinite(v.ultBonus))out.ultBonus+=v.ultBonus;if(v&&Number.isFinite(v.ult2Bonus))out.ult2Bonus+=v.ult2Bonus}catch(e){console.error('[MECH SMASH hit hook]',e)}}return out},
   runFrameHooks(dt,now){for(const fn of frameHooks.slice()){try{fn({dt,now,save:S2,notify:api.notify,saveGame:sv})}catch(e){console.error(e)}}},
