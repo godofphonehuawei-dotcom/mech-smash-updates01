@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x13",
-  "releaseNotes": "MECH SMASH 1.5.3.x13: แก้ต้นเหตุท่าโจมตีโดยให้ frame hooks ทำงานก่อนซิงก์แอนิเมชันโมเดล, เปิดตรวจแพตช์ออนไลน์อัตโนมัติ, แก้การอ่านแคชซ้ำและตัวเปรียบเทียบเวอร์ชัน Android",
+  "version": "1.5.3.x14",
+  "releaseNotes": "MECH SMASH 1.5.3.x14: แก้แคชอัปเดตที่อาจอ่านข้อมูลเก่าจาก IndexedDB ทับสำเนา localStorage และแก้แพตช์ท่าโจมตีให้ไม่ดักการโจมตีก่อนโมเดล Skibidi พร้อมใช้งาน",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -35,10 +35,10 @@
     {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
-      "sha256": "1f85aad7a408cf76dfc8db116a8d14c3baf756609809be9df9dc791bf821cef5"
+      "sha256": "556000614303c1704edf279a312f06dbe3eec9da0dc6cfce90d286d004fe52c8"
     }
   ],
-  "gameVersion": "1.5.3.x13",
+  "gameVersion": "1.5.3.x14",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "1fe75265515457f4f9513dcaa371ad9656b2a0e44c2cf2592bc382501202bb47"
+  "gameSha256": "a618bbdecaba87fd6a3a5e424f4e0b4c0aed0baf36ed669b8f11e784cdb4a1e2"
 }
