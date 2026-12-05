@@ -5,7 +5,7 @@
     {
       "id": "combat-juice-v2",
       "url": "patches/combat-juice-v2.mjs",
-      "sha256": "8772b3ccc7b4db193ac9bda2ace630c12ac96115ed192b886adf25e22c24f3ae"
+      "sha256": "af79e4db14b070c4c5e3b28830244569c2ee0687d7364236ed316b716e519541"
     },
     {
       "id": "local-account-v132",
@@ -15,17 +15,17 @@
     {
       "id": "coop-menu-v133",
       "url": "patches/coop-menu-v133.mjs",
-      "sha256": "6044a3cf56341b182e19ef53c37323ecc2c6c55f7fae251e3ff4e0291b5cfcd4"
+      "sha256": "82886b7bc8ea3f6be5d8f71c6c3ac64fe650c69b90b5a88a473999118d05daec"
     },
     {
       "id": "version-refresh-v137",
       "url": "patches/version-refresh-v137.mjs",
-      "sha256": "1b5514155fb4cce186272052211e161e9588fffe842b60442d67ed6aaa78ea10"
+      "sha256": "cd76e530f597b4a15455d8397ac244f83162adcdddba3b3e7df6c95be9c9c068"
     },
     {
       "id": "gacha-no-pity-v138",
       "url": "patches/gacha-no-pity-v138.mjs",
-      "sha256": "c5943470ccf6e3ff5d0bec9e92c2423070a44a6f4b4d8a99396f7a382a512fb9"
+      "sha256": "1c7113c46cf3d49f8cf9b96988d926ee15d5d1f7be09aeadff0ddddae1a2a667"
     },
     {
       "id": "skill-effects-global-v154",
@@ -40,10 +40,10 @@
     {
       "id": "full-game-updater-v1",
       "url": "full-game-updater.mjs",
-      "sha256": "958463f78f9218e8c6f743be4ca542626495d3b7a6c4921f8153140541c7484c"
+      "sha256": "fd15d2f69dde48912dff32217a1fb0b628ac16f06f67546db98a634ef7d42523"
     }
   ],
   "gameVersion": "1.5.3.x20",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "69feca17d76fa086ee17d58e9a7d90a893953ad903a3cd9806a98948bf4884c3"
+  "gameSha256": "9a9d02ec068aa2c20e61e6a7c829f713ac4b537f2122f0957a095bda76e9cab0"
 }
