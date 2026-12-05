@@ -8,6 +8,7 @@ on:
       - 'index.html'
       - 'manifest.json'
       - 'patches/**'
+      - 'android/**'
       - '.github/workflows/validate-game-update.yml'
 
 permissions:
@@ -43,6 +44,24 @@ jobs:
             if (result.status !== 0) throw new Error('Inline script ' + i + ' syntax error: ' + result.stderr);
           }
           console.log('Checked ' + scripts.length + ' inline game scripts');
+          NODE
+      - name: Verify Android bundle matches web release
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const web = fs.readFileSync('index.html', 'utf8');
+          const bundled = fs.readFileSync('android/app/src/main/assets/game/index.html', 'utf8');
+          const gradle = fs.readFileSync('android/app/build.gradle', 'utf8');
+          const activity = fs.readFileSync('android/app/src/main/java/com/godofphonehuaweidotcom/mechsmash/MainActivity.java', 'utf8');
+          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          if (web !== bundled) throw new Error('Android bundled HTML is out of sync with index.html');
+          const version = manifest.gameVersion;
+          if (!version || !web.includes("window.MECH_SMASH_APP_VERSION='" + version + "'")) {
+            throw new Error('Web game version does not match manifest gameVersion');
+          }
+          if (!gradle.includes("versionName '" + version + "'")) throw new Error('Android versionName does not match manifest');
+          if (!activity.includes('ASSET_VERSION = "' + version + '"')) throw new Error('Android updater baseline does not match manifest');
+          console.log('Android bundle and all version labels match ' + version);
           NODE
       - name: Verify manifest and patch checksums
         run: |
