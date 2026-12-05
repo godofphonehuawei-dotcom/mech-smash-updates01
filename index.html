@@ -2448,4 +2448,39 @@ const _h=hk;hk=function(n,dt){_h(n,dt);try{
 }catch(e){console.warn('[sss fx]',e)}};
 }catch(e){console.error('sss fx',e)}})();
 </script>
+
+<script>
+/* ===== SSS HOTFIX: fixed gameplay camera + zero white ultimate flashes ===== */
+(function(){
+  'use strict';
+  window.MS_SSS_ULT = 0;
+  const ULT_TIME = {33:{ult:3.6,ult2:3.8},34:{ult:4.6,ult2:4.4},35:{ult:4.2,ult2:4.2}};
+  grand = function(c,d,tag){
+    say(tag[0],tag[1]);
+    const mat=new T.MeshBasicMaterial({color:c,transparent:true,opacity:.82,blending:T.AdditiveBlending,side:2,depthWrite:false});
+    const a=new T.Mesh(new T.RingGeometry(3,3.6,48),mat),b=new T.Mesh(new T.RingGeometry(5.5,6,6),mat);
+    for(const q of [a,b]){q.rotation.x=-Math.PI/2;q.position.set(P.x,.2,P.z);S.add(q)}
+    const n=Math.max(1,Math.round(d*20));
+    for(let k=0;k<=n;k++)TM.push({t:k*.05,f:()=>{const u=k/n;a.scale.setScalar(1+u*3);b.scale.setScalar(1+u*3);a.rotation.z+=.25;b.rotation.z-=.35;mat.opacity=.82*(1-u*.7);if(k>=n){S.remove(a);S.remove(b)}}});
+    for(let k=0;k<8;k++)TM.push({t:.4+k*d*.08,f:()=>{const q=k*.785,x=P.x+Math.sin(q)*9,z=P.z+Math.cos(q)*9;pillar(x,z,c,1.1,.7);flare(x,3,z,10,c,.5);ring(x,z,4,c)}});
+    TM.push({t:d*.75,f:()=>{shake=2.6;for(let k=0;k<8;k++)TM.push({t:k*.08,f:()=>ring(P.x,P.z,10+k*8,c)});for(let k=0;k<6;k++)bolt(P.x+rnd(-10,10),P.z+rnd(-10,10),c);const sh=new T.Mesh(new T.SphereGeometry(1,24,16),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.58,blending:T.AdditiveBlending,depthWrite:false,side:2}));sh.position.set(P.x,2,P.z);S.add(sh);for(let k=0;k<=16;k++)TM.push({t:k*.05,f:()=>{const u=k/16;sh.scale.setScalar(2+36*u);sh.material.opacity=.58*(1-u);if(k===16)S.remove(sh)}})}});
+  };
+  for(const id of [33,34,35]) for(const key of ['u1','u2']){
+    if(!SX[id] || typeof SX[id][key]!=='function') continue;
+    const original=SX[id][key],duration=ULT_TIME[id][key==='u1'?'ult':'ult2'];
+    SX[id][key]=function(){window.MS_SSS_ULT=1;TM.push({t:duration+.35,f:()=>{window.MS_SSS_ULT=0}});return original.apply(this,arguments)};
+  }
+  const originalUpdate=update;
+  update=function(dt){
+    originalUpdate(dt);
+    if(over || GA) return;
+    cp=0;CINE=0;UC=null;
+    const tx=P.x+(LK?(LK.g.position.x-P.x)*.12:0),tz=P.z+(LK?(LK.g.position.z-P.z)*.12:0);
+    C.position.set(P.x+Math.sin(cy)*13,P.y+5.6,P.z+Math.cos(cy)*13);
+    C.lookAt(tx,P.y+2.5,tz);
+    if(window.MS_SSS_ULT){const layer=document.getElementById('fl');if(layer){layer.style.transition='none';layer.style.opacity='0';layer.style.background='transparent'}}
+  };
+})();
+</script>
+
 </body></html>
