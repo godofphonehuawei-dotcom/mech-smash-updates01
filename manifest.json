@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x14",
-  "releaseNotes": "MECH SMASH 1.5.3.x14: แก้แคชอัปเดตที่อาจอ่านข้อมูลเก่าจาก IndexedDB ทับสำเนา localStorage และแก้แพตช์ท่าโจมตีให้ไม่ดักการโจมตีก่อนโมเดล Skibidi พร้อมใช้งาน",
+  "version": "1.5.3.x15",
+  "releaseNotes": "MECH SMASH 1.5.3.x15: แก้การเลือกแคชสำรองโดยเทียบเลขเวอร์ชันอย่างถูกต้อง ป้องกันการใช้แพตช์เก่าทับแพตช์ใหม่ และแก้การโจมตี Skibidi ให้รอ rig ที่มองเห็นได้",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -38,7 +38,7 @@
       "sha256": "556000614303c1704edf279a312f06dbe3eec9da0dc6cfce90d286d004fe52c8"
     }
   ],
-  "gameVersion": "1.5.3.x14",
+  "gameVersion": "1.5.3.x15",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "a618bbdecaba87fd6a3a5e424f4e0b4c0aed0baf36ed669b8f11e784cdb4a1e2"
+  "gameSha256": "a3edae4dadb085a1dfded1d29e3bd550b9f55a91a8934babb9abede6283ead83"
 }
