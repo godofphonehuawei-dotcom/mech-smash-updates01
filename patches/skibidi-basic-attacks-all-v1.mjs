@@ -13,7 +13,7 @@ export default function(api){
     else if(q.i===35)for(let n=-1;n<=1;n++){const b=new T.Mesh(new T.ConeGeometry(.105,.85,6),mat(0xd7dce5));b.position.set(n*.2,-.52,.35);b.rotation.x=-Math.PI/2;g.add(b)}
   }
   function begin(ctx){
-    const i=ctx.TI;if(i<FIRST||i>=LAST)return false;const m=ctx.mech;if(!m?.armR||!m?.armL)return false;
+    const i=ctx.TI;if(i<FIRST||i>=LAST)return false;const m=ctx.mech,v=m&&m.skv,hasVisibleArm=!!(v&&(v.rig?.armR||v.bones?.some(b=>b.role==='armR')));if(!m?.armR||!m?.armL||!hasVisibleArm)return false;
     const now=performance.now()/1000,old=active.get(i);if(old&&old.until>now)return true;
     const duration=i===33?1.42:i===34?.78:i===35?.9:.62,q={i,m,T:ctx.TH(),start:now,until:now+duration,done:false,fired:false,weapon:null};active.set(i,q);attachWeapon(q);
     if(i===33)api.notify('ยกแขนเล็งปืนใหญ่ที่ติดตั้งบนแขน · ชาร์จ 1 วินาที');return true;
@@ -21,7 +21,7 @@ export default function(api){
   function update(){
     const now=performance.now()/1000;
     for(const [i,q] of active){
-      const m=q.m,elapsed=now-q.start,k=clamp(elapsed/(q.until-q.start)),swing=Math.sin(Math.PI*k);
+      const m=q.m,elapsed=now-q.start,k=clamp(elapsed/(q.until-q.start)),swing=Math.sin(Math.PI*k);if(!m?.skv||(!m.skv.rig?.armR&&!m.skv.bones?.some(b=>b.role==='armR'))){active.delete(i);continue}
       if(!m||!m.armR){active.delete(i);continue}
       attachWeapon(q);
       m.armR.rotation.x=-.6-(i===33?1.05:1.45)*swing;m.armR.rotation.z=(i===33?-.16:i===34?-.2:i===35?.22:0)*swing;
