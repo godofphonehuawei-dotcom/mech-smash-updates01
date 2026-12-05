@@ -112,14 +112,11 @@ public class MainActivity extends Activity {
         if (p < 0) return "0.0.0";
         int eq = html.indexOf('=', p + key.length());
         if (eq < 0) return "0.0.0";
-        int q1 = html.indexOf('\\'', eq);
-        int q2 = html.indexOf('"', eq);
-        int q;
-        if (q1 < 0) q = q2;
-        else if (q2 < 0) q = q1;
-        else q = Math.min(q1, q2);
-        if (q < 0) return "0.0.0";
+        int q = eq + 1;
+        while (q < html.length() && Character.isWhitespace(html.charAt(q))) q++;
+        if (q >= html.length()) return "0.0.0";
         char quote = html.charAt(q);
+        if (quote != 39 && quote != 34) return "0.0.0";
         int end = html.indexOf(quote, q + 1);
         return end > q ? html.substring(q + 1, end) : "0.0.0";
     }
