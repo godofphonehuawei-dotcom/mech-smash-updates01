@@ -33,11 +33,6 @@
       "sha256": "c59f524006f5ce818759afe24a049cd9c40c7aa48c268c6964e2c6357fd9117f"
     },
     {
-      "id": "sss-basic-attack-v1",
-      "url": "patches/sss-basic-attack-v1.mjs",
-      "sha256": "c2f306494472dc546adacb035a01e8621357b296cd8f750de2003bd2f1c9c478"
-    },
-    {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
       "sha256": "6742f4282f0145ab23976ea6d6bcba7862099517640427be5aded16549f5327c"
