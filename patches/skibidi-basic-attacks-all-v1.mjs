@@ -75,25 +75,25 @@ export default function(api){
    }else if(i===33){ // SSS Speakerman: charge for one second, then dual cannon shots
     m.armR.rotation.x=-.6-1.5*clamp(e/1.02);m.armL.rotation.x=-.3-1.35*clamp(e/1.02);m.armR.rotation.z=-.12;m.armL.rotation.z=.12;m.torso.rotation.x=-.12*s;
     if(e>.68&&e<1.25){q.fx.visible=true;coreCharge(q,0xff3448)}
-    if(!q.fired&&e>=1.02){q.fired=1;for(const side of[-1,1])api.projectile(p.x+fx*2.4+side*.7,p.z+fz*2.4,face+side*.035,38,1.05,1,d*.5,20,0xff3448,{y:2.75,trail:true});api.notify('Titan Speakerman Upgrade: ยิงปืนคู่จากแขน!')}
+    if(!q.fired&&e>=1.02){q.fired=1;for(const side of[-1,1])api.projectile(p.x+fx*2.4+side*.7,p.z+fz*2.4,face+side*.035,38,1.05,1,d,20,0xff3448,{y:2.75,trail:true});api.notify('Titan Speakerman Upgrade: ยิงปืนคู่จากแขน!')}
    }else if(i===34){ // SSS Cameraman: overhead hammer wind-up, then heavy ground slam
     m.armR.rotation.x=-.6-2.35*clamp(e/.48);m.armL.rotation.x=-.3-.55*s;m.torso.rotation.x=-.2*s;
     if(e>.38&&e<.78){q.fx.visible=true;hammerArc(q,0x4dbbff)}
     if(!q.hit1&&e>=.53){q.hit1=1;api.strike(7.2,d,26,-.2,0x4dbbff);groundSlam(q,0x4dbbff)}
    }else if(i===35){ // Cinema Man: forward punch, then claw slash / pierce
     if(e<.42){m.armR.rotation.x=-.6-1.8*clamp(e/.22);m.armL.rotation.x=-.3-.2*s;m.torso.rotation.x=-.16*s;if(e>.18&&!q.hit1){q.hit1=1;api.strike(4.4,d,13,-.1,0xe5e9f2);punchFlash(q,0xe5e9f2)}}
-    else{const z=clamp((e-.42)/.34);m.armR.rotation.x=-.6-1.7*(1-z);m.armR.rotation.z=-.95*Math.sin(Math.PI*z);m.armL.rotation.x=-.3-.9*Math.sin(Math.PI*z);m.torso.rotation.y=.28*Math.sin(Math.PI*z);if(e>.52&&e<.92){q.fx.visible=true;clawSlash(q,0xb54cff)}if(!q.hit2&&e>=.66){q.hit2=1;api.strike(5.1,d,17,-.15,0xb54cff);api.strike(4.5,d*.0+0.0001,0,-.1,0xb54cff)}}
+    else{const z=clamp((e-.42)/.34);m.armR.rotation.x=-.6-1.7*(1-z);m.armR.rotation.z=-.95*Math.sin(Math.PI*z);m.armL.rotation.x=-.3-.9*Math.sin(Math.PI*z);m.torso.rotation.y=.28*Math.sin(Math.PI*z);if(e>.52&&e<.92){q.fx.visible=true;clawSlash(q,0xb54cff)}if(!q.hit2&&e>=.66){q.hit2=1;api.strike(5.1,d,17,-.15,0xb54cff);api.strike(5.1,d,17,-.15,0xb54cff)}}
    }
    if(e>=q.until){m.armR.rotation.x=-.6;m.armL.rotation.x=-.3;m.armR.rotation.z=0;m.armL.rotation.z=0;m.torso.rotation.x=0;m.torso.rotation.y=0;m.g.remove(q.fx);active.delete(i)}
   }
  }
  function ringFx(q,color,r,op){const T=q.T,m=new T.Mesh(new T.TorusGeometry(r,.07,8,28),new T.MeshBasicMaterial({color,transparent:true,opacity:op,depthWrite:false}));m.position.set(0,2.1,1.2);m.rotation.x=.25;q.fx.add(m)}
  function sonic(q,color,r){const T=q.T;for(let j=0;j<2;j++){const m=new T.Mesh(new T.TorusGeometry(r+j*1.2,.055,8,32),new T.MeshBasicMaterial({color,transparent:true,opacity:.7,depthWrite:false}));m.position.set(0,2.25,1.05);m.rotation.x=Math.PI/2;q.fx.add(m)}}
- function screenPulse(q,color){const T=q.T;const m=new T.Mesh(new T.PlaneGeometry(1.8,1.25),new T.MeshBasicMaterial({color,transparent:true,opacity:.5,side:T.DoubleSide,depthWrite:false}));m.position.set(0,2.45,1.15);q.fx.add(m);const r=new T.Mesh(new T.TorusGeometry(1.25,.07,8,24),new T.MeshBasicMaterial({color,transparent:true,opacity:.75,depthWrite:false}));r.position.set(0,2.45,1.12);q.fx.add(r)}
- function coreCharge(q,color){const T=q.T;const a=new T.Mesh(new T.TorusGeometry(.55,.075,8,24),new T.MeshBasicMaterial({color,transparent:true,opacity:.9}));a.position.set(0,1.75,1.05);q.fx.add(a);const b=new T.Mesh(new T.SphereGeometry(.27,16,12),new T.MeshBasicMaterial({color,transparent:true,opacity:.65}));b.position.set(0,1.75,1.05);q.fx.add(b)}
- function hammerArc(q,color){const T=q.T;const m=new T.Mesh(new T.TorusGeometry(1.4,.1,8,30,Math.PI*1.4),new T.MeshBasicMaterial({color,transparent:true,opacity:.9}));m.position.set(0,2.2,1.2);m.rotation.y=.5;q.fx.add(m)}
- function groundSlam(q,color){const T=q.T;for(let j=0;j<3;j++){const m=new T.Mesh(new T.TorusGeometry(2+j*1.5,.09,8,32),new T.MeshBasicMaterial({color,transparent:true,opacity:.75-j*.15,depthWrite:false}));m.rotation.x=Math.PI/2;m.position.set(0,.18+j*.015,0);q.fx.add(m)}}
- function punchFlash(q,color){const T=q.T;const m=new T.Mesh(new T.SphereGeometry(.45,12,10),new T.MeshBasicMaterial({color,transparent:true,opacity:.8}));m.position.set(0,2.1,1.3);q.fx.add(m)}
- function clawSlash(q,color){const T=q.T;for(let j=0;j<3;j++){const m=new T.Mesh(new T.TorusGeometry(1.2+j*.28,.055,7,24,Math.PI*.75),new T.MeshBasicMaterial({color,transparent:true,opacity:.9}));m.position.set(0,2.15,1.2);m.rotation.z=-.7+j*.3;q.fx.add(m)}}
+ function screenPulse(q,color){if(q.fx.userData.screen)return;q.fx.userData.screen=1;const T=q.T;const m=new T.Mesh(new T.PlaneGeometry(1.8,1.25),new T.MeshBasicMaterial({color,transparent:true,opacity:.5,side:T.DoubleSide,depthWrite:false}));m.position.set(0,2.45,1.15);q.fx.add(m);const r=new T.Mesh(new T.TorusGeometry(1.25,.07,8,24),new T.MeshBasicMaterial({color,transparent:true,opacity:.75,depthWrite:false}));r.position.set(0,2.45,1.12);q.fx.add(r)}
+ function coreCharge(q,color){if(q.fx.userData.core)return;q.fx.userData.core=1;const T=q.T;const a=new T.Mesh(new T.TorusGeometry(.55,.075,8,24),new T.MeshBasicMaterial({color,transparent:true,opacity:.9}));a.position.set(0,1.75,1.05);q.fx.add(a);const b=new T.Mesh(new T.SphereGeometry(.27,16,12),new T.MeshBasicMaterial({color,transparent:true,opacity:.65}));b.position.set(0,1.75,1.05);q.fx.add(b)}
+ function hammerArc(q,color){if(q.fx.userData.hammer)return;q.fx.userData.hammer=1;const T=q.T;const m=new T.Mesh(new T.TorusGeometry(1.4,.1,8,30,Math.PI*1.4),new T.MeshBasicMaterial({color,transparent:true,opacity:.9}));m.position.set(0,2.2,1.2);m.rotation.y=.5;q.fx.add(m)}
+ function groundSlam(q,color){if(q.fx.userData.slam)return;q.fx.userData.slam=1;const T=q.T;for(let j=0;j<3;j++){const m=new T.Mesh(new T.TorusGeometry(2+j*1.5,.09,8,32),new T.MeshBasicMaterial({color,transparent:true,opacity:.75-j*.15,depthWrite:false}));m.rotation.x=Math.PI/2;m.position.set(0,.18+j*.015,0);q.fx.add(m)}}
+ function punchFlash(q,color){if(q.fx.userData.punch)return;q.fx.userData.punch=1;const T=q.T;const m=new T.Mesh(new T.SphereGeometry(.45,12,10),new T.MeshBasicMaterial({color,transparent:true,opacity:.8}));m.position.set(0,2.1,1.3);q.fx.add(m)}
+ function clawSlash(q,color){if(q.fx.userData.claw)return;q.fx.userData.claw=1;const T=q.T;for(let j=0;j<3;j++){const m=new T.Mesh(new T.TorusGeometry(1.2+j*.28,.055,7,24,Math.PI*.75),new T.MeshBasicMaterial({color,transparent:true,opacity:.9}));m.position.set(0,2.15,1.2);m.rotation.z=-.7+j*.3;q.fx.add(m)}}
  api.addBasicAttackHook(start);api.addFrameHook(update);api.notify('โหลดท่าโจมตีเฉพาะตัว Skibidi R–SSS แล้ว');
 }
