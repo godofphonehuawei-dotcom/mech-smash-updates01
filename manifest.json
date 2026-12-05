@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x21",
-  "releaseNotes": "นำแพตช์ start-button-webview ออก เนื่องจากปัญหาปุ่มเริ่มเกมได้รับการแก้ไขแล้ว",
+  "version": "1.5.3.x20",
+  "releaseNotes": "ยกเลิกการเผยแพร่เวอร์ชัน x21 และกลับไปใช้หมายเลขเวอร์ชัน x20",
   "patches": [
     {
       "id": "combat-juice-v2",
