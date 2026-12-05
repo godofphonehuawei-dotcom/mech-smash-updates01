@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x18.9",
-  "releaseNotes": "MECH SMASH X2: แก้การโหลด Three.js สำรองแบบรอให้พร้อมก่อนเริ่มเกม และเอาตัวรับปุ่มซ้ำที่อาจสั่งเริ่มเกมสองครั้งออก",
+  "version": "1.5.3.x18.4",
+  "releaseNotes": "MECH SMASH X2: อัปเดตชุดใหม่จากไฟล์ที่ส่งมา พร้อมระบบและคอนเทนต์ล่าสุด",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -36,14 +36,9 @@
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
       "sha256": "b4c1bb7d9ef072f0aa4decbe701b7b03058b69834366bd1c3fee27dc071e416e"
-    },
-    {
-      "id": "game-bootstrap-x185",
-      "url": "patches/game-bootstrap-x185.mjs",
-      "sha256": "7c4cc1ab46468bed0ed53ce3bf978562ede16a15b532baecc05406b4c037e57b"
     }
   ],
-  "gameVersion": "1.5.3.x18.9",
+  "gameVersion": "1.5.3.x18.4",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "c4d515daadab4433981e5eeb693e9c14240af1790ff38552bbb63ab59a5cc755"
+  "gameSha256": "014df06aec697eb9a3241b205c197e9f18216748bb373639c908deb6165b8e22"
 }
