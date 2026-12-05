@@ -1067,11 +1067,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
  $('hp').classList.toggle('low',P.hp<P.max*.3)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!over&&!paused)togglePause(true)});
 
-window.MECH_SMASH_APP_VERSION='1.5.3.x18.3';
+window.MECH_SMASH_APP_VERSION='1.5.3.x18.4';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='1.5.3.x18.3';
+ const BASE_VERSION='1.5.3.x18.4';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -1534,15 +1534,16 @@ function procSSS(c){const T=TH(),g=new T.Group(),k=c.k;
   B(g,1.15,1.15,.22,dark,0,2.15,.5);Tr(g,.44,.07,silver,0,2.15,.62);GT(g,.36,.05,CY,0,2.15,.63,'z');GC(g,.3,.3,.08,CY,0,2.15,.62,'z');GC(g,.12,.12,.1,0xffffff,0,2.15,.66,'z');
   for(const[x,y,r]of[[-.5,2.6,-.8],[.5,2.6,.8],[0,1.62,0]]){const cl=B(g,.12,.55,.12,GR,x,y,.62);cl.rotation.z=r}
   B(g,.95,.3,.14,GR,0,1.55,.6,{metalness:.8});
-  /* jetpack with 4 silver wings, laser cannons on its sides, blue flames */
-  B(g,1.5,1.7,.7,SIL,0,2.4,-.85,{metalness:.8,roughness:.3});B(g,1.3,.1,.72,GR,0,2.9,-.85);B(g,1.3,.1,.72,GR,0,1.9,-.85);
-  for(const s of[-1,1]){B(g,1.5,.08,1.1,SIL,s*1.35,1.75,-1.15,{metalness:.85}).rotation.y=s*.5;B(g,1.0,.08,.8,SIL,s*1.15,3.05,-1.05,{metalness:.85}).rotation.y=s*.45;
+  /* jetpack with 4 silver wings, laser cannons on its sides, blue flames  (NOT built for Titan Cameraman 1.0 / tcam) */
+  const JP=c.id!=='tcam';
+  if(JP){B(g,1.5,1.7,.7,SIL,0,2.4,-.85,{metalness:.8,roughness:.3});B(g,1.3,.1,.72,GR,0,2.9,-.85);B(g,1.3,.1,.72,GR,0,1.9,-.85)}
+  for(const s of[-1,1]){if(JP){B(g,1.5,.08,1.1,SIL,s*1.35,1.75,-1.15,{metalness:.85}).rotation.y=s*.5;B(g,1.0,.08,.8,SIL,s*1.15,3.05,-1.05,{metalness:.85}).rotation.y=s*.45;
    Cy(g,.25,.32,.5,dark,s*.45,1.3,-.9);GC(g,.22,.02,.9,BL,s*.45,.8,-.9);
-   B(g,.6,.6,.9,0x23262d,s*1.0,3.7,-.65);Cy(g,.24,.28,2.4,0x2a2d36,s*1.0,3.75,.35,'z');Cy(g,.18,.18,.4,dark,s*1.0,3.75,1.7,'z');GT(g,.28,.05,BL,s*1.0,3.75,1.25,'z');GC(g,.12,.12,.08,CY,s*1.0,3.75,1.92,'z');
+   B(g,.6,.6,.9,0x23262d,s*1.0,3.7,-.65);Cy(g,.24,.28,2.4,0x2a2d36,s*1.0,3.75,.35,'z');Cy(g,.18,.18,.4,dark,s*1.0,3.75,1.7,'z');GT(g,.28,.05,BL,s*1.0,3.75,1.25,'z');GC(g,.12,.12,.08,CY,s*1.0,3.75,1.92,'z')}
    B(g,.95,.35,.95,0x23262d,s*1.2,3.0,0);                                             /* shoulder pad + CCTV camera */
    B(g,.12,.4,.12,dark,s*1.3,3.3,.2);B(g,.38,.36,.9,BLK,s*1.3,3.55,.3);Cy(g,.13,.13,.1,0x15171c,s*1.3,3.55,.77,'z');GC(g,.05,.05,.06,0xff2020,s*1.3,3.78,.7,'y')}
   /* stowed mechanical hammer across the lower back (hidden while the hammer skill plays) */
-  {const hm=new T.Group();hm.name='stowHammer';hm.position.set(-.4,1.15,-.65);g.add(hm);
+  if(c.id!=='tcam'){const hm=new T.Group();hm.name='stowHammer';hm.position.set(-.4,1.15,-.65);g.add(hm);
    Cy(hm,.09,.09,2.8,0xaab4c2,.0,0,0,'x');for(const x of[-.8,-.3,.2])GC(hm,.1,.1,.08,BL,x,0,0,'x');
    B(hm,.9,1.1,.9,0x9aa5b5,1.7,-.1,0,{metalness:.8});B(hm,.9,.3,.95,0x2a2d36,1.7,.35,0);
    add(hm,new T.CylinderGeometry(.3,.3,.08,6),BM(BL),1.7,-.1,.47).rotation.x=Math.PI/2;
@@ -1555,13 +1556,15 @@ function procSSS(c){const T=TH(),g=new T.Group(),k=c.k;
   for(const s of[-1,1]){B(h,.5,.62,.95,0xe8eaee,s*1.12,.75,.0);B(h,.3,.4,.5,0xdfe2e6,s*1.12,1.2,-.2);Cy(h,.13,.15,.35,0x15171c,s*1.12,.75,.6,'z')}  /* 2 Arriflex side cameras */
   { /* right arm: hand gravity gun (cylindrical, gray, glowing blue energy) */
    const j=armJ(1,1.05,2.7,COAT,0x23262d);B(j,.78,.8,.8,0x0b0c10,0,-1.2,0);
-   Cy(j,.38,.4,1.6,GR,0,-1.9,0);for(let i=0;i<3;i++)GT(j,.42,.05,BL,0,-1.4-i*.45,0,'y');
-   Cy(j,.2,.2,.3,silver,0,-2.8,0);GS(j,.22,CY,0,-3.0,0);GS(j,.1,0xffffff,0,-3.0,0)}
+   if(c.id==='tcam'){B(j,.5,1.0,.54,COAT,0,-1.9,0);B(j,.55,.45,.6,0x050506,0,-2.6,0)}
+   else{Cy(j,.38,.4,1.6,GR,0,-1.9,0);for(let i=0;i<3;i++)GT(j,.42,.05,BL,0,-1.4-i*.45,0,'y');
+   Cy(j,.2,.2,.3,silver,0,-2.8,0);GS(j,.22,CY,0,-3.0,0);GS(j,.1,0xffffff,0,-3.0,0)}}
   { /* left arm: mechanized plasma railgun (blocky gray engine, blue muzzle, black + yellow cables) */
-   const j=armJ(-1,1.05,2.7,COAT,0x23262d);B(j,.8,1.0,.8,GR,0,-1.3,0);B(j,.3,.05,.4,dark,0,-.78,0);
+   const j=armJ(-1,1.05,2.7,COAT,0x23262d);
+   if(c.id==='tcam'){B(j,.5,1.0,.54,COAT,0,-1.9,0);B(j,.55,.45,.6,0x050506,0,-2.6,0)}else{B(j,.8,1.0,.8,GR,0,-1.3,0);B(j,.3,.05,.4,dark,0,-.78,0);
    B(j,.14,.5,.14,0x555a66,.4,-1.2,.2);B(j,.14,.5,.14,0x555a66,.4,-1.2,-.2);
    B(j,.05,1.0,.05,0x111111,-.42,-1.4,.2);B(j,.05,1.0,.05,YEL,-.42,-1.4,-.2);B(j,.34,.1,.04,YEL,0,-1.0,.42);
-   Cy(j,.22,.26,1.1,0x3a3d46,0,-2.3,0);GC(j,.13,.13,1.0,BL,0,-2.3,0);GT(j,.28,.05,BL,0,-1.95,0,'y');GC(j,.16,.16,.1,CY,0,-2.88,0)}
+   Cy(j,.22,.26,1.1,0x3a3d46,0,-2.3,0);GC(j,.13,.13,1.0,BL,0,-2.3,0);GT(j,.28,.05,BL,0,-1.95,0,'y');GC(j,.16,.16,.1,CY,0,-2.88,0)}}
  }
  /* ======================= TITAN CINEMAMAN (Titan TV Man, speaker-armour form) ======================= */
  else{
@@ -2555,6 +2558,62 @@ update=function(dt){
  C.position.set(P.x+Math.sin(cy)*13,P.y+5.6,P.z+Math.cos(cy)*13);
  C.lookAt(tx,P.y+2.5,tz);
 };
+
+/* ===== Titan Cameraman 1.0 (index 30): hammer skill removed -> Finger Blaster (canon 1.0/1.1 ability) ===== */
+try{
+SX[30].s2=function(f,fx,fz,d){
+ cast2(cW);po(.8,u=>({armR:-1.6*Math.min(1,u*5),armL:-.2,spine:-.08}));orbAt(()=>mz(1),cW,.4,1.3);
+ L(.4,()=>{const m=mz(1);flare(m.x,m.y,m.z,8,cW,.2);spark(m.x,m.y,m.z,cW,8,10);
+  pr(m.x,m.z,P.face,38,1.3,1.5,6.5*d,20,cB,{boom:9,orb:1.3,trail:1,zone:2.5,y:m.y});kick(.5);shake=1;hs(.1)})};
+WP[30].s2='Finger Blaster';
+delete SX[30].s3;delete WP[30].s3;delete WP[30].cd3;   /* railgun skill removed */
+ANI[30]=Object.assign({},ANI[30],{skill3:'cannon'});   /* railgun shot should not use the hammer-slam pose */
+}catch(e){console.warn('[tcam skills]',e)}
+
+/* ===== Basic attacks + damage table for the Skibidi roster (indices 25-35) ===== */
+try{
+const BD={25:1,26:1.5,27:2,28:1.5,29:2,30:2.5,31:2.5,32:2.5,33:4,34:3,35:5};
+for(const i in BD)WP[i].dmg=BD[i];
+WP[29].a='t';WP[31].a='t';WP[33].a='t';          /* arm-forward shooting pose */
+WP[33].sw=1;WP[33].h=.3;                           /* Upgrade Titan Speakerman: 1 second cooldown */
+WP[34].sw=.9;WP[34].h=.5;                          /* Upgrade Titan Cameraman: big hammer swing */
+const imp=(r,c)=>{const a=ahead(r);burst(a[0],2.4,a[1],0xffffff,c,2.2)};
+const BA={
+ /* Cameraman: straight punch */
+ 25:(f,fx,fz,d,D)=>{strike(4.6,D*d,12,.45,0xdfe6ff);imp(3,0xdfe6ff)},
+ /* Speakerman: sound-wave punch */
+ 26:(f,fx,fz,d,D)=>{strike(5.4,D*d,18,.35,0x9fb4ff);const a=ahead(3);wave(a[0],2,a[1],6,0x9fb4ff,.35,true)},
+ /* TV Man: close-range light beam */
+ 27:(f,fx,fz,d,D)=>{beamAt(P.x,2.6,P.z,f,10,0xaef6ff);sw(f,10,1.6,D*d);flare(P.x+fx*3,2.6,P.z+fz*3,5,0xaef6ff,.15);shake=Math.max(shake,.25)},
+ /* Large Speakerman: heavy sound-wave punch */
+ 28:(f,fx,fz,d,D)=>{strike(6.4,D*d,24,.3,0x4aa8ff);const a=ahead(3.5);wave(a[0],2,a[1],8,0x4aa8ff,.45,true);wave(P.x,.3,P.z,6,0x4aa8ff,.35);shake=Math.max(shake,.6)},
+ /* Large Cameraman: single gun shot */
+ 29:(f,fx,fz,d,D)=>{shot(1,0xffe080,D*d)},
+ /* Titan Cameraman: punch + core laser (2.5 total) */
+ 30:(f,fx,fz,d,D)=>{strike(5,D*d*.4,14,.3,cW);imp(3,cW);
+  L(.15,()=>{const c=ch();beamAt(c.x,c.y,c.z,P.face,26,cB);sw(P.face,26,1.5,D*d*.6);flare(c.x,c.y,c.z,6,cW,.2);shake=Math.max(shake,.5)})},
+ /* Titan Speakerman: fires the gun on its arm */
+ 31:(f,fx,fz,d,D)=>{shot(-1,0xff5a3a,D*d)},
+ /* Titan TV Man: punch + red screen (2.5 total) */
+ 32:(f,fx,fz,d,D)=>{strike(5,D*d*.45,14,.3,RD);imp(3,RD);
+  L(.14,()=>{screenP(.5,4,RD);flash('#ff2030',.18);const a=ahead(4.5);aoe(a[0],a[1],6.5,D*d*.55,12,RD,.4);shake=Math.max(shake,.5)})},
+ /* Upgrade Titan Speakerman: raise both hands, fire the built-in guns (4 total per volley) */
+ 33:(f,fx,fz,d,D)=>{raise(.85,1.3);L(.2,()=>{shot(-1,OR,D/2*d,1);shot(1,OR,D/2*d,1);hs(.04)})},
+ /* Upgrade Titan Cameraman: giant hammer, wide smash */
+ 34:(f,fx,fz,d,D)=>{hpose(.8);hamm(.8);
+  L(.38,()=>{slam(10,D*d,HM);arc(P.face,11,cB);const a=ahead(5);wave(a[0],.35,a[1],14,cW,.55);ember(cB,a[0],a[1],6,14);hs(.12)})},
+ /* Titan Cinema Man: punch, then claws pierce (5 total) */
+ 35:(f,fx,fz,d,D)=>{strike(5,D*d*.4,16,.3,RD);imp(3,RD);
+  L(.16,()=>{claws(.4,RD);arc(P.face,9,0x8d1bff);strike(9,D*d*.6,20,.2,0x8d1bff);const p=mz(1);spark(p.x,p.y,p.z,RD,8,10);shake=Math.max(shake,.9)})}
+};
+const _doAtkBase=doAtk;
+doAtk=function(){
+ const B=BA[TI];
+ if(B&&TIERS[TI]&&TIERS[TI].skibidi){
+  const d=TIERS[TI].d*(P.od>0?2:1)*(P.rage>0?2.2:1)*(P.form>0?1.8:1),f=P.face;
+  B(f,Math.sin(f),Math.cos(f),d,WP[TI].dmg);return}
+ return _doAtkBase.apply(this,arguments)};
+}catch(e){console.warn('[skibidi basic attacks]',e)}
 
 }catch(e){console.error('sss fx',e)}})();
 </script>
