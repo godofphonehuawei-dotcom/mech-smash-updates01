@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x18.3",
-  "releaseNotes": "คืนไฟล์เกมจาก index_2.html ซึ่งเป็นไฟล์ต้นฉบับที่ผู้ใช้ยืนยันว่าไม่มีบัค",
+  "version": "1.5.3.x18.7",
+  "releaseNotes": "คืนไฟล์เกมต้นฉบับ index_2.html ที่ผู้ใช้ยืนยันว่าไม่มีบัค โดยไม่แก้เนื้อหาเกม",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -38,7 +38,7 @@
       "sha256": "b4c1bb7d9ef072f0aa4decbe701b7b03058b69834366bd1c3fee27dc071e416e"
     }
   ],
-  "gameVersion": "1.5.3.x18.3",
+  "gameVersion": "1.5.3.x18.7",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
   "gameSha256": "014df06aec697eb9a3241b205c197e9f18216748bb373639c908deb6165b8e22"
 }
