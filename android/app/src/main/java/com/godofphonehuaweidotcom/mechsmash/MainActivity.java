@@ -189,7 +189,12 @@ public class MainActivity extends Activity {
                 String hash = m.optString("gameSha256", "");
                 if (remote.isEmpty() || url.isEmpty() || hash.isEmpty())
                     throw new IOException("Manifest ยังไม่มีข้อมูลไฟล์เกมครบ");
-                if (compareVersion(remote, installedVersion) > 0) {
+                // Check the installed HTML itself as well as its version.
+                // This catches changed game files even when gameVersion was not bumped.
+                boolean newerVersion = compareVersion(remote, installedVersion) > 0;
+                boolean sameVersion = compareVersion(remote, installedVersion) == 0;
+                boolean fileChanged = !gameFile.exists() || !sha256(gameFile).equalsIgnoreCase(hash);
+                if (newerVersion || (sameVersion && fileChanged)) {
                     downloadAndInstall(url, hash);
                     installedVersion = remote;
                     getPreferences(MODE_PRIVATE).edit().putString("game_version", remote).apply();
