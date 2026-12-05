@@ -5,42 +5,42 @@
     {
       "id": "combat-juice-v2",
       "url": "patches/combat-juice-v2.mjs",
-      "sha256": "af79e4db14b070c4c5e3b28830244569c2ee0687d7364236ed316b716e519541"
+      "sha256": "f7046623ac78f16a558450c29cc87c595a9d488bfe7fec7631838ce79168780e"
     },
     {
       "id": "local-account-v132",
       "url": "patches/local-account-v132.mjs",
-      "sha256": "eee1fe48cfe8cf27b21f5c1932929de90bd8aa5045d1e5c6c5596c80d379f14d"
+      "sha256": "76f1bbe72575f18881d4d63811e69cb26e703f7c9c6a4ef3cb60030528172866"
     },
     {
       "id": "coop-menu-v133",
       "url": "patches/coop-menu-v133.mjs",
-      "sha256": "82886b7bc8ea3f6be5d8f71c6c3ac64fe650c69b90b5a88a473999118d05daec"
+      "sha256": "aa002d3d130f4cc370ff4b7b5a77207896ca01b00a7c00e31203c13866b63c67"
     },
     {
       "id": "version-refresh-v137",
       "url": "patches/version-refresh-v137.mjs",
-      "sha256": "cd76e530f597b4a15455d8397ac244f83162adcdddba3b3e7df6c95be9c9c068"
+      "sha256": "b6425d87a422012ed0099f5a5563b30537d47a9135ebb705791e51bb81102961"
     },
     {
       "id": "gacha-no-pity-v138",
       "url": "patches/gacha-no-pity-v138.mjs",
-      "sha256": "1c7113c46cf3d49f8cf9b96988d926ee15d5d1f7be09aeadff0ddddae1a2a667"
+      "sha256": "e1be2c9f2fd92dfe30b9858780af5493bc5e7a46abf5a9b70e487c428ad49661"
     },
     {
       "id": "skill-effects-global-v154",
       "url": "patches/skill-effects-global-v154.mjs",
-      "sha256": "c59f524006f5ce818759afe24a049cd9c40c7aa48c268c6964e2c6357fd9117f"
+      "sha256": "f7b64a1c0e5129187b32e9d3caf4cbd0dff572c544b1be2c20485163e3299c43"
     },
     {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
-      "sha256": "b4c1bb7d9ef072f0aa4decbe701b7b03058b69834366bd1c3fee27dc071e416e"
+      "sha256": "4092da8a0070d36c33506ab219b04be1d6f4cc67160cffe2d44413e803aa275c"
     },
     {
       "id": "full-game-updater-v1",
       "url": "full-game-updater.mjs",
-      "sha256": "fd15d2f69dde48912dff32217a1fb0b628ac16f06f67546db98a634ef7d42523"
+      "sha256": "a1776e54a821f0a43932e272125b872f0843edd9dc82e5926c775c5218bdaf0f"
     }
   ],
   "gameVersion": "1.5.3.x20",
