@@ -36,9 +36,14 @@
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
       "sha256": "b4c1bb7d9ef072f0aa4decbe701b7b03058b69834366bd1c3fee27dc071e416e"
+    },
+    {
+      "id": "full-game-updater-v1",
+      "url": "full-game-updater.mjs",
+      "sha256": "fd15d2f69dde48912dff32217a1fb0b628ac16f06f67546db98a634ef7d42523"
     }
   ],
   "gameVersion": "1.5.3.x19",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "b520943f3f12c7c790312d63f17fa97fd3fea158735e16a65e4d841d0bb51416"
+  "gameSha256": "193bfe462173d5f4ba662632e352c1793b4f0bd8230cd4d9c6d91843b3e29619"
 }
