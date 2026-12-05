@@ -13,7 +13,7 @@ const cached=await get(ID).catch(()=>null);if(cached&&cmp(cached.version,version
 const manifest=await fetch(MANIFEST,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('โหลดข้อมูลอัปเดตไม่ได้');return r.json()});
 if(!manifest.gameVersion||!manifest.gameUrl||!manifest.gameSha256||cmp(manifest.gameVersion,version())<=0)return;
 async function install(){
-const gameUrl=new URL(manifest.gameUrl);gameUrl.searchParams.set('v',manifest.gameVersion);const r=await fetch(gameUrl.href,{cache:'no-store'});if(!r.ok)throw Error('ดาวน์โหลดเกมไม่สำเร็จ ('+r.status+')');
+const r=await fetch(manifest.gameUrl,{cache:'no-store'});if(!r.ok)throw Error('ดาวน์โหลดเกมไม่สำเร็จ ('+r.status+')');
 const code=await r.text(),hash=await digest(code);if(hash.toLowerCase()!==manifest.gameSha256.toLowerCase())throw Error('ตรวจสอบไฟล์เกมไม่ผ่าน');
 await put({id:ID,sha256:hash,code,version:manifest.gameVersion});localStorage.setItem('ms_full_updater_bootstrapped','1');apply(code);
 }
