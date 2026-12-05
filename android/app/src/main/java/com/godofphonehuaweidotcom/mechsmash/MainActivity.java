@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
         bar.setPadding(12, 4, 12, 4);
         bar.setBackgroundColor(Color.rgb(8, 19, 34));
         status = new TextView(this);
-        status.setText("MECH SMASH 1.5.3.x13 • พร้อมเล่น");
+        status.setText("MECH SMASH • กำลังเริ่มต้น");
         status.setTextColor(Color.WHITE);
         status.setTextSize(12);
         bar.addView(status, new LinearLayout.LayoutParams(0, 42, 1));
@@ -74,7 +74,10 @@ public class MainActivity extends Activity {
         gameFile = new File(getFilesDir(), "game/index.html");
         try {
             if (!gameFile.exists()) copyBundledGame();
-            installedVersion = getPreferences(MODE_PRIVATE).getString("game_version", ASSET_VERSION);
+            // Read the actual version embedded in the installed HTML.
+            // A hard-coded x19 fallback can incorrectly hide updates on older installs.
+            installedVersion = detectGameVersion(readGame());
+            getPreferences(MODE_PRIVATE).edit().putString("game_version", installedVersion).apply();
             loadInstalledGame();
         } catch (Exception e) {
             status.setText("เปิดเกมไม่สำเร็จ: " + e.getMessage());
@@ -101,6 +104,24 @@ public class MainActivity extends Activity {
             while ((n = in.read(b)) != -1) out.write(b, 0, n);
         }
         return out.toString("UTF-8");
+    }
+
+    private String detectGameVersion(String html) {
+        String key = "MECH_SMASH_APP_VERSION";
+        int p = html == null ? -1 : html.indexOf(key);
+        if (p < 0) return "0.0.0";
+        int eq = html.indexOf('=', p + key.length());
+        if (eq < 0) return "0.0.0";
+        int q1 = html.indexOf('\\'', eq);
+        int q2 = html.indexOf('"', eq);
+        int q;
+        if (q1 < 0) q = q2;
+        else if (q2 < 0) q = q1;
+        else q = Math.min(q1, q2);
+        if (q < 0) return "0.0.0";
+        char quote = html.charAt(q);
+        int end = html.indexOf(quote, q + 1);
+        return end > q ? html.substring(q + 1, end) : "0.0.0";
     }
 
     private void loadInstalledGame() throws Exception {
@@ -192,6 +213,7 @@ public class MainActivity extends Activity {
                     throw new IOException("Manifest ยังไม่มีข้อมูลไฟล์เกมครบ");
                 // Check the installed HTML itself as well as its version.
                 // This catches changed game files even when gameVersion was not bumped.
+                installedVersion = detectGameVersion(readGame());
                 boolean newerVersion = compareVersion(remote, installedVersion) > 0;
                 boolean sameVersion = compareVersion(remote, installedVersion) == 0;
                 boolean fileChanged = !gameFile.exists() || !sha256(gameFile).equalsIgnoreCase(hash);
