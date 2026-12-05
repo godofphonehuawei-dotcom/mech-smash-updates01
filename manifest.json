@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x12",
-  "releaseNotes": "MECH SMASH 1.5.3.x12: ซิงก์ไฟล์เกมใน APK กับเกมออนไลน์ และเปิดใช้ตัวอัปเดต Android แบบดาวน์โหลดเกมจริงโดยตรวจ SHA-256; รวม API ท่าโจมตี Skibidi ที่ APK รุ่นเก่าไม่มี",
+  "version": "1.5.3.x13",
+  "releaseNotes": "MECH SMASH 1.5.3.x13: แก้ต้นเหตุท่าโจมตีโดยให้ frame hooks ทำงานก่อนซิงก์แอนิเมชันโมเดล, เปิดตรวจแพตช์ออนไลน์อัตโนมัติ, แก้การอ่านแคชซ้ำและตัวเปรียบเทียบเวอร์ชัน Android",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -35,10 +35,10 @@
     {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
-      "sha256": "b6d4e3152a94397d31218e4001fbd6da0806e18f7f8d979c75e184867698dcec"
+      "sha256": "1f85aad7a408cf76dfc8db116a8d14c3baf756609809be9df9dc791bf821cef5"
     }
   ],
-  "gameVersion": "1.5.3.x12",
+  "gameVersion": "1.5.3.x13",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "cb63b95dc8bdca3795104d2fdd1beb2e0d88d23cd19bf2e934bea030de17ab3d"
+  "gameSha256": "1fe75265515457f4f9513dcaa371ad9656b2a0e44c2cf2592bc382501202bb47"
 }
