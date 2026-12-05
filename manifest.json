@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x20",
-  "releaseNotes": "ยกเลิกการเผยแพร่เวอร์ชัน x21 และกลับไปใช้หมายเลขเวอร์ชัน x20",
+  "version": "1.5.3.x21",
+  "releaseNotes": "x21: ปรับสมดุล HP หุ่นอีเวนต์ Pacific Rim และ Skibidi พร้อมเปิดอัปเดตเกมเต็ม",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -43,7 +43,7 @@
       "sha256": "fd15d2f69dde48912dff32217a1fb0b628ac16f06f67546db98a634ef7d42523"
     }
   ],
-  "gameVersion": "1.5.3.x20",
+  "gameVersion": "1.5.3.x21",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "a165b61ac08ff20446d0d3310ee060cb594d8324c145104857d4f405ab36cb0b"
+  "gameSha256": "22c393b7b77a5cbdd040b6244f23910477e736446cba4a9504d7cb225afe41a8"
 }
