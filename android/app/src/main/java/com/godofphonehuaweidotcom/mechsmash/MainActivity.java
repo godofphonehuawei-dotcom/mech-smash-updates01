@@ -23,7 +23,7 @@ import java.security.MessageDigest;
 public class MainActivity extends Activity {
     private static final String BASE_URL = "https://godofphonehuawei-dotcom.github.io/mech-smash-updates01/";
     private static final String MANIFEST_URL = "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json";
-    private static final String ASSET_VERSION = "1.5.3.x12";
+    private static final String ASSET_VERSION = "1.5.3.x13";
     private WebView webView;
     private TextView status;
     private Button updateButton;
@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
         bar.setPadding(12, 4, 12, 4);
         bar.setBackgroundColor(Color.rgb(8, 19, 34));
         status = new TextView(this);
-        status.setText("MECH SMASH 1.5.3.x12 • พร้อมเล่น");
+        status.setText("MECH SMASH 1.5.3.x13 • พร้อมเล่น");
         status.setTextColor(Color.WHITE);
         status.setTextSize(12);
         bar.addView(status, new LinearLayout.LayoutParams(0, 42, 1));
@@ -171,7 +171,8 @@ public class MainActivity extends Activity {
         return 0;
     }
     private int parsePart(String s) {
-        try { return Integer.parseInt(s.replaceAll("[^0-9].*$", "")); }
+        String digits = s.replaceAll("\\D", "");
+        try { return digits.isEmpty() ? 0 : Integer.parseInt(digits); }
         catch (Exception e) { return 0; }
     }
 
