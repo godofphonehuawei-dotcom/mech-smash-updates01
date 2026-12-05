@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x18.4",
-  "releaseNotes": "MECH SMASH X2: อัปเดตชุดใหม่จากไฟล์ที่ส่งมา พร้อมระบบและคอนเทนต์ล่าสุด",
+  "version": "1.5.3.x18.5",
+  "releaseNotes": "MECH SMASH X2: แก้ระบบอัปเดตในแอป และอัปเดตเกมชุดใหม่",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -36,9 +36,14 @@
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
       "sha256": "b4c1bb7d9ef072f0aa4decbe701b7b03058b69834366bd1c3fee27dc071e416e"
+    },
+    {
+      "id": "game-bootstrap-x185",
+      "url": "patches/game-bootstrap-x185.mjs",
+      "sha256": "7c4cc1ab46468bed0ed53ce3bf978562ede16a15b532baecc05406b4c037e57b"
     }
   ],
-  "gameVersion": "1.5.3.x18.4",
+  "gameVersion": "1.5.3.x18.5",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "014df06aec697eb9a3241b205c197e9f18216748bb373639c908deb6165b8e22"
+  "gameSha256": "f33a86f595f8f38ab9a1ae99647e34a3656fefb3c3a941da41712de5dabc6b22"
 }
