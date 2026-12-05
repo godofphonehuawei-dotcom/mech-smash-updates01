@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x8",
-  "releaseNotes": "MECH SMASH 1.5.3.x8: แก้การติดตั้งอาวุธโจมตีปกติให้เชื่อมกับแขนที่มองเห็นของโมเดล Skibidi; ท่าโจมตี R–SSS และการยิงปืนแขนชาร์จ 1 วินาที",
+  "version": "1.5.3.x9",
+  "releaseNotes": "MECH SMASH 1.5.3.x9: แก้ระบบสร้างอาวุธท่าโจมตีให้ใช้ Three.js จากเกมโดยตรง และติดตั้งปืนแขน/ค้อน/กรงเล็บบนข้อมือของโมเดลจริง",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -35,9 +35,9 @@
     {
       "id": "skibidi-basic-attacks-all-v1",
       "url": "patches/skibidi-basic-attacks-all-v1.mjs",
-      "sha256": "6742f4282f0145ab23976ea6d6bcba7862099517640427be5aded16549f5327c"
+      "sha256": "b6d4e3152a94397d31218e4001fbd6da0806e18f7f8d979c75e184867698dcec"
     }
   ],
-  "gameVersion": "1.5.3.x8",
+  "gameVersion": "1.5.3.x9",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html"
 }
