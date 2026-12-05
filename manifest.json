@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x11",
-  "releaseNotes": "MECH SMASH 1.5.3.x11: แก้การอัปเดตวนซ้ำ โดยสำรองข้อมูลแพตช์และเวอร์ชันลง localStorage ควบคู่กับ IndexedDB และอ่านข้อมูลสำรองเมื่อ IndexedDB ว่างหรืออ่านไม่ได้",
+  "version": "1.5.3.x12",
+  "releaseNotes": "MECH SMASH 1.5.3.x12: ซิงก์ไฟล์เกมใน APK กับเกมออนไลน์ และเปิดใช้ตัวอัปเดต Android แบบดาวน์โหลดเกมจริงโดยตรวจ SHA-256; รวม API ท่าโจมตี Skibidi ที่ APK รุ่นเก่าไม่มี",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -38,6 +38,7 @@
       "sha256": "b6d4e3152a94397d31218e4001fbd6da0806e18f7f8d979c75e184867698dcec"
     }
   ],
-  "gameVersion": "1.5.3.x11",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html"
+  "gameVersion": "1.5.3.x12",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
+  "gameSha256": "cb63b95dc8bdca3795104d2fdd1beb2e0d88d23cd19bf2e934bea030de17ab3d"
 }
