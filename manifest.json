@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x18.3",
-  "releaseNotes": "MECH SMASH 1.5.3.x18.3: แก้ท่าโจมตีพื้นฐาน Skibidi ทุกตัวให้มีคอมโบและเอฟเฟกต์เฉพาะตัว; ปรับ Titan Speakerman S และคงท่า SSS ตามที่ตกลง",
+  "version": "1.5.3.x18.4",
+  "releaseNotes": "MECH SMASH X2: อัปเดตชุดใหม่จากไฟล์ที่ส่งมา พร้อมระบบและคอนเทนต์ล่าสุด",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -38,7 +38,7 @@
       "sha256": "b4c1bb7d9ef072f0aa4decbe701b7b03058b69834366bd1c3fee27dc071e416e"
     }
   ],
-  "gameVersion": "1.5.3.x18.3",
+  "gameVersion": "1.5.3.x18.4",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "a35937aef6d848009edbe9922af808c4b4665e3a70cba8d00ecf775c1a115571"
+  "gameSha256": "014df06aec697eb9a3241b205c197e9f18216748bb373639c908deb6165b8e22"
 }
