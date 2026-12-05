@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x15",
-  "releaseNotes": "MECH SMASH 1.5.3.x15: แก้การเลือกแคชสำรองโดยเทียบเลขเวอร์ชันอย่างถูกต้อง ป้องกันการใช้แพตช์เก่าทับแพตช์ใหม่ และแก้การโจมตี Skibidi ให้รอ rig ที่มองเห็นได้",
+  "version": "1.5.3.x16",
+  "releaseNotes": "MECH SMASH 1.5.3.x16: แก้ระบบเลือกแคชแพตช์ให้เลือกไฟล์ที่ SHA-256 ตรงกับ manifest ก่อน ป้องกันหน้าต่างอัปเดตเด้งซ้ำเมื่อ IndexedDB และ localStorage มีแคชคนละชุด",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -38,7 +38,7 @@
       "sha256": "556000614303c1704edf279a312f06dbe3eec9da0dc6cfce90d286d004fe52c8"
     }
   ],
-  "gameVersion": "1.5.3.x15",
+  "gameVersion": "1.5.3.x16",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "a3edae4dadb085a1dfded1d29e3bd550b9f55a91a8934babb9abede6283ead83"
+  "gameSha256": "4582f32539d0bd072ed63558a1ffa2d22f53c9ef175cfac79884c0e277938853"
 }
