@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "releaseNotes": "CO-OP fixes: sync host-selected mode and wave rules to guests, correct Skibidi event mode, filter unjoined peers, and avoid stopping the host session when a guest disconnects.",
+  "version": "1.6.1",
+  "releaseNotes": "CO-OP multiplayer overhaul: independent player state for up to three guests, remote mech rendering, host-authoritative enemy targeting and per-player damage, safer guest hit validation, enemy despawn synchronization, and FX relay. Existing local save keys/schema unchanged.",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -43,7 +43,7 @@
       "sha256": "fd15d2f69dde48912dff32217a1fb0b628ac16f06f67546db98a634ef7d42523"
     }
   ],
-  "gameVersion": "1.6.0",
+  "gameVersion": "1.6.1",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "243e8c6458314fa8f244691600a5e90c9d2e103105715961d0d29808e92dd6f6"
+  "gameSha256": "96f18ebaa8ce12738e3094ed5fa12e58f3301440aa1358f1be33885de798fc4e"
 }
