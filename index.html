@@ -866,17 +866,17 @@ function fxP(k,u,Z){const c=hx(TIERS[TI].c),f=P.face,sx=Math.sin(f),cz=Math.cos(
  else if(k==='saw'&&Math.random()<.5){const b=rnd(0,6.28);flare(P.x+sx*3+Math.sin(b)*1.5,2.5,P.z+cz*3+Math.cos(b)*1.5,5,0xff6a3a,.1)}}
 // ===== CO-OP (PeerJS, 4-player private rooms) =====
 const NET={on:0,host:0,guest:0,conn:null,peer:null,peers:[],roomName:'',roomPass:'',ghost:null,gt:-1,gp:null,ids:0,go:0};
-const nsend=o=>{try{if(NET.host){for(const c of NET.peers)if(c.open)c.send(o)}else if(NET.conn&&NET.conn.open)NET.conn.send(o)}catch(e){}};
+const nsend=o=>{try{if(NET.host){for(const c of NET.peers)if(c.open&&c._msJoined)c.send(o)}else if(NET.conn&&NET.conn.open)NET.conn.send(o)}catch(e){}};
 const N_hit=hit;hit=function(e,dmg,dx,dz,f){if(NET.guest&&NET.on&&e.nid!==undefined){nsend({t:'h',id:e.nid,d:dmg,dx,dz,f});const h=e.hp;e.hp=1e9;N_hit(e,dmg,dx,dz,f);e.hp=Math.max(1,h-dmg);return}N_hit(e,dmg,dx,dz,f)};
 const N_nw=nextWave;nextWave=function(){if(NET.guest&&NET.on)return;N_nw()};
 const N_eg=endGame;endGame=function(w){if(NET.guest&&over)return;if(NET.host&&NET.on)nsend({t:'end',w});NET.on=0;N_eg(w)};
-const N_st=start;start=function(i){if(NET.guest&&NET.conn&&!NET.go){toast('รอเจ้าของห้องกดเริ่ม');return}if(NET.host&&NET.peers.length){NET.on=1;nsend({t:'go',m:selM})}N_st(i)};
+const N_st=start;start=function(i){if(NET.guest&&NET.conn&&!NET.go){toast('รอเจ้าของห้องกดเริ่ม');return}if(NET.host&&NET.peers.length){NET.on=1;nsend({t:'go',m:selM,gm:GAME_MODE,win:MD.win})}N_st(i)};
 function netSnap(m){if(!NET.guest||!NET.on||over)return;P.wave=m.w;const seen=new Set();for(const a of m.e){seen.add(a[0]);let e=E.find(q=>q.nid===a[0]);if(!e){e=mkKaiju(a[1]);e.nid=a[0];e.g.position.set(a[2],0,a[3]);S.add(e.g);E.push(e)}e.tx=a[2];e.tz=a[3];e.tr=a[4];e.hp=a[5];e.mh=a[6]}for(const e of E)if(e.nid!==undefined&&!seen.has(e.nid)&&!e.dead)die(e,0,0,10);NET.gp=m.p}
 function onMsg(m,c){
- if(m.t==='join'&&NET.host&&c){if(NET.peers.length>=3){c.send({t:'reject',why:'ห้องเต็ม (4/4)'});c.close();return}if(m.pass!==NET.roomPass){c.send({t:'reject',why:'รหัสผ่านไม่ถูกต้อง'});c.close();return}c._msJoined=true;stt('ห้อง '+NET.roomName+' · ผู้เล่น '+(NET.peers.filter(x=>x._msJoined).length+1)+'/4');c.send({t:'welcome',name:NET.roomName,count:NET.peers.filter(x=>x._msJoined).length+1});return}
+ if(m.t==='join'&&NET.host&&c){if(NET.peers.filter(x=>x._msJoined&&x.open).length>=3){c.send({t:'reject',why:'ห้องเต็ม (4/4)'});c.close();return}if(m.pass!==NET.roomPass){c.send({t:'reject',why:'รหัสผ่านไม่ถูกต้อง'});c.close();return}c._msJoined=true;stt('ห้อง '+NET.roomName+' · ผู้เล่น '+(NET.peers.filter(x=>x._msJoined).length+1)+'/4');c.send({t:'welcome',name:NET.roomName,count:NET.peers.filter(x=>x._msJoined).length+1});return}
  if(m.t==='welcome'&&NET.guest){NET.on=0;stt('เข้าห้อง '+m.name+' สำเร็จ · รอเจ้าของห้องเริ่ม');return}
  if(m.t==='reject'&&NET.guest){stt(m.why||'เข้าห้องไม่ได้');if(NET.conn)NET.conn.close();return}
- if(m.t==='fx')fxRemote(m);else if(m.t==='hurt'&&NET.guest)hurt(m.d);else if(m.t==='s')netSnap(m);else if(m.t==='p'&&NET.host)NET.gp=m.p;else if(m.t==='h'&&NET.host){const e=E.find(q=>q.nid===m.id);if(e&&!e.dead)N_hit(e,m.d,m.dx,m.dz,m.f)}else if(m.t==='go'&&NET.guest){MD=MODES[m.m];NET.on=1;NET.go=1;try{N_st(selT)}finally{NET.go=0}}else if(m.t==='end'&&NET.guest&&NET.on&&!over)endGame(m.w)
+ if(m.t==='fx')fxRemote(m);else if(m.t==='hurt'&&NET.guest)hurt(m.d);else if(m.t==='s')netSnap(m);else if(m.t==='p'&&NET.host)NET.gp=m.p;else if(m.t==='h'&&NET.host){const e=E.find(q=>q.nid===m.id);if(e&&!e.dead)N_hit(e,m.d,m.dx,m.dz,m.f)}else if(m.t==='go'&&NET.guest){const mi=Number.isInteger(m.m)&&m.m>=0&&m.m<MODES.length?m.m:1;selM=mi;GAME_MODE=['classic','boss','endless'].includes(m.gm)?m.gm:'classic';MD=Object.assign({},MODES[mi]);if(Number.isFinite(m.win)&&m.win>0)MD.win=Math.floor(m.win);NET.on=1;NET.go=1;try{N_st(selT)}finally{NET.go=0}}else if(m.t==='end'&&NET.guest&&NET.on&&!over)endGame(m.w)
 }
 const _hk2=hk;hk=function(n,dt){_hk2(n,dt);try{netTick(dt)}catch(e){}};
 function netTick(dt){if(!over&&!paused){P.ult=Math.min(100,KC1/1.5);P.ult2=Math.min(100,KC2/1.5)}hostAI(dt);bossAI(dt);if(NET.guest&&NET.on&&!over)for(const e of E)if(e.nid!==undefined&&!e.dead){e.stun=1e9;e.cd=9;const p=e.g.position,k=Math.min(1,dt*12);p.x+=(e.tx-p.x)*k;p.z+=(e.tz-p.z)*k;e.g.rotation.y=turn(e.g.rotation.y,e.tr,Math.min(1,dt*10))}
@@ -891,7 +891,7 @@ cop.innerHTML="<div>🤝 สร้างห้อง CO-OP (สูงสุด 4
 document.body.append(cob,cop);
 for(const b of cop.querySelectorAll('button'))b.style.cssText="background:#222233;color:#fff;border:2px solid #4ad8ff;border-radius:12px;padding:10px 22px;font:700 16px Fredoka,sans-serif";
 function loadPeer(cb){if(window.Peer)return cb();const q=document.createElement('script');q.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';q.onload=cb;q.onerror=()=>stt('โหลดระบบเชื่อมต่อไม่ได้ (ต้องมีเน็ต)');document.head.appendChild(q)}
-function wire(c){NET.conn=c;c.on('open',()=>{if(NET.guest){c.send({t:'join',pass:$('cJP').value});stt('กำลังตรวจสอบรหัสผ่าน…')} });c.on('data',m=>onMsg(m,c));c.on('close',()=>{NET.peers=NET.peers.filter(x=>x!==c);if(NET.conn===c)NET.conn=null;NET.on=0;stt('การเชื่อมต่อห้องหลุด')})}
+function wire(c){NET.conn=c;c.on('open',()=>{if(NET.guest){c.send({t:'join',pass:$('cJP').value});stt('กำลังตรวจสอบรหัสผ่าน…')} });c.on('data',m=>onMsg(m,c));c.on('close',()=>{NET.peers=NET.peers.filter(x=>x!==c);if(NET.conn===c){NET.conn=null;NET.on=0;NET.guest=0;NET.host=0;stt('การเชื่อมต่อห้องหลุด')}else{stt('ผู้เล่นออกจากห้อง · '+(NET.peers.filter(x=>x._msJoined&&x.open).length+1)+'/4')}})}
 cob.onclick=()=>{cop.style.display='flex'};$('cX').onclick=()=>{cop.style.display='none'};
 $('cH').onclick=()=>loadPeer(()=>{if(NET.peer)NET.peer.destroy();NET.roomName=$('cN').value.trim().slice(0,20)||'ห้องของฉัน';NET.roomPass=$('cP').value;NET.peers=[];NET.host=1;NET.guest=0;NET.conn=null;const code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join(''),p=new Peer('mechsmash-'+code);NET.peer=p;p.on('open',()=>{$('cRoom').textContent='ชื่อ: '+NET.roomName+' · เลขห้อง: '+code+' · ผู้เล่น 1/4';stt('แชร์เลขห้องและรหัสผ่านให้เพื่อน')});p.on('connection',c=>{if(NET.peers.length>=3){c.close();return}NET.peers.push(c);wire(c)});p.on('error',e=>stt(e.type==='unavailable-id'?'เลขห้องซ้ำ กดสร้างใหม่':'ผิดพลาด: '+e.type))});
 $('cJ').onclick=()=>{const code=$('cC').value.trim().toUpperCase();if(code.length!==4){stt('ใส่เลขห้อง 4 ตัว');return}loadPeer(()=>{if(NET.peer)NET.peer.destroy();const p=new Peer();NET.peer=p;NET.guest=1;NET.host=0;p.on('open',()=>wire(p.connect('mechsmash-'+code,{reliable:true})));p.on('error',e=>stt(e.type==='peer-unavailable'?'ไม่พบห้องนี้':'ผิดพลาด: '+e.type))})};
@@ -1096,7 +1096,7 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='1.5.3.x24';
+window.MECH_SMASH_APP_VERSION='1.6.0';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
