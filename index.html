@@ -189,7 +189,7 @@ html body #bL{right:calc(env(safe-area-inset-right,0px) + 170px);top:calc(env(sa
 html body #bU.rdy,html body #bV.rdy{animation:rdyp .8s ease-in-out infinite alternate}
 @keyframes rdyp{to{transform:scale(1.1)}}
 </style>
-</head><body>
+<style id="ivx">.ivq{display:flex;gap:6px;align-items:center}.ivq input{flex:1;min-width:0;padding:8px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.3);background:rgba(20,22,30,.95);color:#fff;font:700 14px "Fredoka",sans-serif;outline:none}.ivq input:focus{border-color:#b36bff}.ivq button{flex:0 0 auto;width:46px;height:38px;border-radius:12px;border:2px solid #b36bff;background:rgba(20,22,30,.95);color:#b36bff;font-size:16px;touch-action:manipulation}.ive{padding:18px;text-align:center;opacity:.7;font-size:13px}</style></head><body>
 <div id="hud">
  <div id="top"><div id="wave">WAVE 1</div><div id="left" class="pill" style="display:inline-block;padding:2px 12px">Kaiju left: 0</div></div>
  <div id="hp"><div id="nm">Hammer Mech (Secret)</div><div class="bar"><i id="hpf"></i><div id="hpt"></div></div><div id="lv"></div></div>
@@ -551,6 +551,7 @@ function ui(){if(window.DEV){S2.scrap=999999;S2.sand=999999}$('wal').textContent
  const hd=el('div','ivh','<img src="'+(po[selT]||'')+'"><div class="t"><b>'+cur.m+'</b><small>'+gl(cur)+' · '+(w.w||'')+'</small><small>'+[w.sk,w.s2].filter(Boolean).join(' · ')+(w.u?' · ULT '+w.u:'')+'</small></div><div class="n">มี '+have(all)+'/'+all.length+'</div>');
  hd.style.setProperty('--c',cur.c);$('pk').appendChild(hd);
  const fb=el('div','ivf');[{k:'all',n:'ทั้งหมด',a:all}].concat(GR.map(g=>({k:g.k,n:g.n,a:all.filter(g.f)}))).forEach(g=>{const b=el('button',f===g.k?'on':'',g.n+'<small>'+have(g.a)+'/'+g.a.length+'</small>');b.onpointerdown=e=>{e.preventDefault();window.INVF=g.k;ui()};fb.appendChild(b)});$('pk').appendChild(fb);
+  const tl=el('div','ivq','<input id="ivqi" type="search" inputmode="search" autocomplete="off" placeholder="🔍 ค้นหาชื่อตัวละคร (ที่มีแล้ว)"><button type="button" id="ivup" aria-label="เลื่อนขึ้น">▲</button><button type="button" id="ivdn" aria-label="เลื่อนลง">▼</button>');$('pk').appendChild(tl);
  const sc=el('div','ivs');
  GR.forEach(g=>{if(f!=='all'&&f!==g.k)return;const a=all.filter(g.f);if(!a.length)return;
   const ti=el('div','ivt',g.n+'<small>'+have(a)+'/'+a.length+'</small>');ti.style.setProperty('--c',g.c);sc.appendChild(ti);
@@ -558,10 +559,26 @@ function ui(){if(window.DEV){S2.scrap=999999;S2.sand=999999}$('wal').textContent
   a.forEach(i=>{const q=TIERS[i],o=S2.own[i],img=o?po[i]:ps[i];
    const b=el('button','ivc'+(i===selT?' on':'')+(o?'':' lk'),(img?'<img src="'+img+'">':'<div class="ph">'+(o?'🤖':'🔒')+'</div>')+'<span>'+(o?q.m:'???')+'</span><small>'+(o?gl(q):'🔒')+'</small>'+(MODES[selM].rec===i?'<i class="r">★</i>':'')+(i===selT?'<i class="s">✔</i>':''));
    b.style.setProperty('--c',q.c);
-   b.onpointerdown=e=>{e.preventDefault();if(o){selT=i;ui()}else try{toast('🔒 ยังไม่มีหุ่นตัวนี้ · สุ่มจากตู้ในร้านค้า')}catch(e){}};
+   b.dataset.o=o?'1':'0';b.dataset.nm=q.m+' '+q.n+' '+gl(q)+' '+((WP[i]&&WP[i].w)||'');let dn=null;
+    b.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY}};
+    b.onpointerup=e=>{if(!dn)return;const mv=Math.hypot(e.clientX-dn.x,e.clientY-dn.y);dn=null;if(mv>10)return;if(o){selT=i;pg('home')}else try{toast('🔒 ยังไม่มีหุ่นตัวนี้ · สุ่มจากตู้ในร้านค้า')}catch(e){}};
+    b.onpointercancel=b.onpointerleave=()=>{dn=null};
    gd.appendChild(b)});
   sc.appendChild(gd)});
- $('pk').appendChild(sc)})();
+ $('pk').appendChild(sc);
+  const qi=tl.querySelector('#ivqi');qi.value=window.INVQ||'';
+  for(const ev of['keydown','keyup','keypress'])qi.addEventListener(ev,e=>e.stopPropagation());
+  const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
+  const applyQ=()=>{const v=norm(window.INVQ);let shown=0;
+   sc.querySelectorAll('.ivc').forEach(b=>{const ok=!v||(b.dataset.o==='1'&&norm(b.dataset.nm).includes(v));b.style.display=ok?'':'none';if(ok)shown++});
+   sc.querySelectorAll('.ivg').forEach(g=>{const any=[...g.children].some(c=>c.style.display!=='none');g.style.display=any?'':'none';if(g.previousElementSibling)g.previousElementSibling.style.display=any?'':'none'});
+   let em=sc.querySelector('.ive');if(!shown){if(!em){em=el('div','ive','ไม่พบตัวละครที่ชื่อตรงกับคำค้น');sc.appendChild(em)}}else if(em)em.remove()};
+  qi.addEventListener('input',()=>{window.INVQ=qi.value;applyQ()});applyQ();
+  const sb=(btn,dir)=>{let raf=0,hold=0,tmr=0,dw=0;const step=()=>{sc.scrollTop+=dir*10;raf=requestAnimationFrame(step)},stop=()=>{clearTimeout(tmr);cancelAnimationFrame(raf)};
+   btn.addEventListener('pointerdown',e=>{e.preventDefault();dw=1;hold=0;tmr=setTimeout(()=>{hold=1;step()},260)});
+   btn.addEventListener('pointerup',()=>{if(!dw)return;dw=0;const h=hold;stop();hold=0;if(!h)sc.scrollBy({top:dir*Math.max(140,sc.clientHeight*.8),behavior:'smooth'})});
+   btn.addEventListener('pointerleave',()=>{dw=0;stop()});btn.addEventListener('pointercancel',()=>{dw=0;stop()})};
+  sb(tl.querySelector('#ivup'),-1);sb(tl.querySelector('#ivdn'),1)})();
  $('gc').textContent='สุ่มหุ่น ('+COST+' Scrap)'}
 $('gc').onpointerdown=e=>{e.preventDefault();if(S2.scrap<COST){$('gr').style.color='#fff';$('gr').textContent='Scrap ไม่พอ ไปเก็บจากเกมก่อน';return}S2.scrap-=COST;let r=Math.random()*100,i=0;for(;i<6&&r>=RATE[i];i++)r-=RATE[i];
  if(S2.own[i]){S2.scrap+=40;$('gr').textContent='ได้ '+TIERS[i].n+' ซ้ำ! คืน 40 Scrap'}else{S2.own[i]=1;selT=i;$('gr').textContent='🎉 ได้ '+TIERS[i].n+' Mech ('+WP[i].w+')!'}$('gr').style.color=TIERS[i].c;sv();ui()};
@@ -682,7 +699,7 @@ const bn=document.createElement('div');bn.id='bn';bn.dataset.p='shop';bn.innerHT
 const rb=document.createElement('div');rb.id='rb';rb.dataset.p='shop';rb.append(mkb('สุ่ม 1 ครั้ง','100 Scrap','#ffd24d',()=>roll(1)),mkb('สุ่ม 10 ครั้ง','900 Scrap','#ff9a2e',()=>roll(10)));
 const bk=mkb('← กลับ','','#aaa',()=>pg('home'));bk.dataset.p='mode inv shop';
 const workshop=document.createElement('div');workshop.id='workshop';workshop.dataset.p='workshop';workshop.style.cssText='width:min(94vw,520px);display:flex;flex-direction:column;gap:9px;align-items:stretch;text-align:center';workshop.innerHTML=`<h2 style='margin:4px;color:#65e6ff'>⚙️ MECH FORGE · โรงซ่อมหุ่น</h2><p id='winfo' style='margin:0'>เลือกหุ่นจากคลัง แล้วติดตั้งอัปเกรดถาวร</p><div id='wstats' style='display:grid;grid-template-columns:repeat(3,1fr);gap:6px'></div><div id='wup' style='display:flex;flex-direction:column;gap:7px'></div>`;ov.append(sp,nav,bn,rb,workshop,bk);
-let pv=0;$('pk').addEventListener('pointerdown',()=>pv=selT,true);$('pk').addEventListener('pointerdown',()=>setTimeout(()=>{if(selT!==pv)pg('home')},120));
+let pv=0;
 $('md').addEventListener('pointerdown',()=>setTimeout(()=>pg('home'),120));
 function clr(){if(DRN)for(const q of DRN)q.g.visible=false;for(const q of TUR)S.remove(q.m);TUR=[];for(const q of FLM)S.remove(q.s);FLM=[];if(DR){S.remove(DR.m);DR=null}for(const q of ZN)S.remove(q.m);ZN=[];LK=null;lockOn=false;rt.style.display='none';lkr.visible=false;bL.classList.remove('on');for(const e of E)S.remove(e.g);E=[];for(const d of D)S.remove(d.m);D=[];for(const q of PR)S.remove(q.m);PR=[];TM=[];MET=[];GW=null;orbM.visible=false;gw.visible=false;shield.visible=false}
 function pg(n){PG=n;paused=false;$('pauseLayer').style.display='none';$('pauseBtn').style.display='none';ov.style.display='flex';ui();if(n==='home'){clr();setMech(selT)}mech.g.visible=true;mech.g.position.set(0,0,0);mech.g.rotation.y=.5;{const ls=innerWidth>innerHeight&&n==='home';C.position.set(8,5,10);C.lookAt(ls?2.7:0,2.5,ls?-2.2:0)}
@@ -1219,7 +1236,7 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='1.7';
+window.MECH_SMASH_APP_VERSION='1.8';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
@@ -3068,9 +3085,73 @@ SX[NI]={
 /* ---- new mode: 5 waves, a boss every wave, wave 5 = all bosses ---- */
 MODES.push({n:'EVO 5 เวฟ 🔥',hp:2.2,sp:1.4,dmg:2.5,k:1.5,r:7,rec:35,win:5,pay:6000,evo5:1});
 const BS=[['BERSERKER MUTANT',1000,0,0xff3030,'คลั่งทุบพื้น!'],['CHIEF SCIENTIST MECH',1500,1,0x4ae6ff,'กรงเล็บ 6 อัน + เลเซอร์'],['DETAINER ASTRO',2000,2,0xb56bff,'กรงเล็บจับตัว!'],['JUGGERNAUT ASTRO',2400,0,0xff8a1a,'Shockwave cannon!'],['G-MAN 3.0',2800,1,0x7bd45a,'เลเซอร์ 6 กระบอก!']];
-function mkBoss(i,fr){const q=BS[i];spawn(4);const b=E[E.length-1];b.bossType=q[2];b.bossName=q[0];b.bossReward=100*(i+1);b.hp=q[1]*(fr||1);b.mh=b.hp;b.bossPhase=0;b.bossColor=q[3];b.dm=(b.dm||1)*[1,1.1,1.2,1.35,1.6][i];for(const m of b.parts){m.material.emissive.setHex(q[3]);m.material.emissiveIntensity=.25}b.vs=['s',q[3]];return b}
+/* ---- Skibidi-style EVO bosses: toilet body + human head (replaces the plain kaiju look) ---- */
+const SKG={s:new T.SphereGeometry(1,14,10),b:new T.BoxGeometry(1,1,1),c:new T.CylinderGeometry(1,1,1,12),k:new T.ConeGeometry(1,1,8),t:new T.TorusGeometry(1,.2,8,20),r:new T.TorusGeometry(1,.07,8,24),w:new T.SphereGeometry(1,16,10,0,Math.PI*2,Math.PI/2,Math.PI/2)};
+function skiBoss(e,i){try{
+ const col=BS[i][3],root=new T.Group();
+ for(const c of e.g.children)c.visible=false;for(const m of e.parts)m.visible=false;
+ e.g.add(root);e.skg=root;e.arms=[];e.legs=[];e.tail=new T.Group();root.add(e.tail);
+ const add=(p,geo,c,x,y,z,sx,sy,sz,o)=>{o=o||{};const em=o.e!==undefined?o.e:col;
+  const m=new T.Mesh(SKG[geo],new T.MeshStandardMaterial({color:c,roughness:o.r===undefined?.45:o.r,metalness:o.m||0,emissive:em,emissiveIntensity:o.e!==undefined?1:.08,transparent:!!o.op,opacity:o.op||1,side:o.ds?T.DoubleSide:T.FrontSide}));
+  m.position.set(x,y,z);m.scale.set(sx,sy,sz);if(o.rx)m.rotation.x=o.rx;if(o.rz)m.rotation.z=o.rz;m.userData.e=em;p.add(m);e.parts.push(m);return m};
+ const por=[0xe8dcd0,0xeef2f4,0xe6e0f4,0xf0e8dc,0x1a1a20][i],sk=[0xb5584a,0xe6b896,0xdcb89a,0xc89a82,0xd6d9cf][i],bw=[1.1,1,1,1.25,1][i],mm=i===4?.5:0;
+ /* toilet */
+ add(root,'c',por,0,.85,0,.6*bw,1.7,.6*bw,{r:.3,m:mm});
+ add(root,'w',por,0,3.1,.15,1.7*bw,1.5,2.0*bw,{r:.25,m:mm,ds:1});
+ add(root,'t',por,0,3.1,.15,1.72*bw,2.02*bw,1.72*bw,{rx:Math.PI/2,r:.25,m:mm});
+ add(root,'c',0x2a6a8a,0,2.95,.15,1.6*bw,.05,1.9*bw,{e:0});
+ add(root,'b',por,0,3.8,-1.6,2.4*bw,2,1,{r:.3,m:mm});
+ add(root,'b',por,0,4.9,-1.6,2.6*bw,.2,1.2,{r:.3,m:mm});
+ add(root,'c',0x9aa0a8,1*bw,4.4,-1.05,.08,.5,.08,{rz:Math.PI/2,m:.6,e:0});
+ /* head */
+ const hd=new T.Group();hd.position.set(0,3,.15);root.add(hd);
+ add(hd,'c',sk,0,.35,0,.55,.9,.55);add(hd,'s',sk,0,1,0,.9,.98,.88);add(hd,'s',sk,0,.85,.88,.14,.14,.14);
+ const eyeC=i===0?0xff3030:0x111111,eyeE=i===0?0xff3030:0;
+ for(const s of[-1,1]){add(hd,'s',0xffffff,s*.33,1.12,.7,.25,.25,.15,{e:0});add(hd,'s',eyeC,s*.33,1.12,.84,.1,.1,.06,{e:eyeE});add(hd,'b',0x2a1a14,s*.33,1.45,.72,.5,.1,.12,{rz:s*.45,e:0});add(hd,'s',sk,s*.9,1,0,.18,.28,.18)}
+ add(hd,'b',0x3a0f0f,0,.55,.8,.55,.2,.1,{e:0});for(let k=0;k<4;k++)add(hd,'b',0xffffff,(k-1.5)*.13,.62,.87,.09,.1,.05,{e:0});
+ /* arms / legs helpers */
+ const mkArm=(s,o)=>{const a=new T.Group(),t=o.t||1;a.position.set(s*(1.8*bw+.15),2.9,.1);root.add(a);
+  add(a,'s',o.sh||o.ac||sk,0,0,0,.55*t,.55*t,.55*t,{m:o.m||0});add(a,'b',o.ac||sk,0,-.9,0,.5*t,1.5,.5*t,{m:o.m||0});add(a,'b',o.ac||sk,0,-2.1,.1,.42*t,1.3,.42*t,{m:o.m||0});
+  if(o.hand)o.hand(a,s);else add(a,'s',o.hc||sk,0,-2.95,.2,.5*t,.5*t,.5*t);e.arms.push(a)};
+ const mkLeg=(s,o)=>{const l=new T.Group(),t=o.t||1,c=o.lc||0x888e96;l.position.set(s*.8*bw,1.6,0);root.add(l);
+  add(l,'b',c,0,-.5,0,.5*t,1,.5*t,{m:o.m||0});add(l,'b',c,0,-1.1,.05,.45*t,.7,.45*t,{m:o.m||0});add(l,'b',c,0,-1.5,.35,.7*t,.3,1.2*t,{m:o.m||0});e.legs.push(l)};
+ const claws=(n,c,len)=>(a,s)=>{add(a,'s',c,0,-2.9,.15,.45,.45,.45,{m:.5});for(let j=0;j<n;j++){const q=(j-(n-1)/2);add(a,'k',c,q*.36,-3.5,.3,.12,len||.8,.12,{rx:Math.PI,rz:q*.35,e:c})}};
+ const arms2=o=>{for(const s of[-1,1])mkArm(s,o)},legs2=o=>{for(const s of[-1,1])mkLeg(s,o)};
+ if(i===0){ /* BERSERKER MUTANT: cracked, huge fists, horns + spikes */
+  arms2({t:1.5,ac:0xa04a3c,hc:0x7a3228,hand:(a)=>add(a,'s',0x7a3228,0,-3.2,.25,.85,.85,.85)});legs2({t:1.4,lc:0x6a3a30});
+  for(const s of[-1,1])add(hd,'k',0xe8dcc0,s*.5,1.75,-.1,.2,.9,.2,{rz:-s*.5,e:0});
+  for(let k=-2;k<=2;k++)add(root,'k',0x3a2a2a,k*.5,5.6,-1.6,.28,1.1+(2-Math.abs(k))*.25,.28,{e:0});
+  add(root,'b',0x3a0a0a,0,2.4,1.5,1.4,.1,.1,{e:0xff3030,rz:.5});
+ }else if(i===1){ /* CHIEF SCIENTIST MECH: wild hair, goggles, 6 claws, laser */
+  arms2({t:.8,ac:0x9aa6b4,m:.6,hand:claws(3,0x4ae6ff,.9)});legs2({t:1.1,lc:0x5a6670,m:.6});
+  for(let k=0;k<7;k++){const a=k/7*Math.PI*2;add(hd,'s',0xf4f4f4,Math.cos(a)*.62,1.45+Math.abs(Math.sin(a))*.15,Math.sin(a)*.55-.15,.3,.3,.3,{e:0})}
+  for(const s of[-1,1])add(hd,'c',0x4ae6ff,s*.33,1.12,.86,.27,.1,.27,{rx:Math.PI/2,e:0x4ae6ff});
+  add(hd,'r',0x222222,0,1.12,.55,.95,.95,.95,{rx:Math.PI/2,e:0});
+  add(root,'c',0x5a6670,0,5.3,-.6,.35,1.6,.35,{rx:Math.PI/2,m:.6,e:0});add(root,'s',0x4ae6ff,0,5.3,.25,.3,.3,.3,{e:0x4ae6ff});
+ }else if(i===2){ /* DETAINER ASTRO: bubble helmet, backpack, big purple claws */
+  arms2({t:1,ac:0xe6e0f4,hand:claws(3,0xb56bff,1.4)});legs2({t:1,lc:0xcfc8e0});
+  add(hd,'s',0xaee4ff,0,1,0,1.18,1.22,1.18,{op:.28,r:.1,e:0});add(hd,'r',0xffffff,0,.15,0,1.05,1.05,1.05,{rx:Math.PI/2,e:0});
+  add(root,'b',0xb8b0cc,0,3.8,-2.3,1.8,1.8,.7,{e:0});add(root,'c',0xb56bff,.6,5.3,-1.6,.06,.9,.06,{e:0});add(root,'s',0xb56bff,.6,5.8,-1.6,.18,.18,.18,{e:0xb56bff});
+ }else if(i===3){ /* JUGGERNAUT ASTRO: armored orange, visor helmet, shockwave cannon */
+  const OR=0xff8a1a;
+  arms2({t:1.4,ac:OR,m:.5,hand:(a,s)=>{if(s>0){add(a,'c',0x2a2a32,0,-3.2,.5,.6,1.7,.6,{rx:Math.PI/2,m:.6,e:0});add(a,'s',OR,0,-3.2,1.4,.5,.5,.5,{e:OR})}else add(a,'s',OR,0,-3.1,.2,.8,.8,.8,{m:.5})}});legs2({t:1.5,lc:0x3a3a44,m:.5});
+  add(hd,'s',OR,0,1,0,1.15,1.15,1.15,{m:.5,r:.35});add(hd,'s',0x1a1a22,0,1.02,.78,.78,.46,.4,{e:OR});
+  for(const s of[-1,1])add(root,'s',OR,s*(1.8*bw+.15),3.2,.1,.95,.7,.95,{m:.5});
+ }else{ /* G-MAN 3.0: black suit toilet, gaunt head, yellow glasses, headphones, 6 lasers */
+  arms2({t:.8,ac:0x15151a,m:.3,hc:0xd6d9cf});legs2({t:.9,lc:0x15151a,m:.3});hd.scale.set(.9,1.25,.9);
+  const gM=new T.Group(),pM=new T.Group();hd.add(gM,pM);
+  for(const s of[-1,1])add(gM,'b',0xffe030,s*.34,1.12,.86,.4,.3,.06,{e:0xffe030});add(gM,'b',0x222222,0,1.12,.86,.2,.05,.05,{e:0});
+  add(pM,'r',0x111111,0,.95,0,1.02,1.02,1.02,{e:0});for(const s of[-1,1])add(pM,'c',0x111111,s*1.0,.95,0,.3,.22,.3,{rz:Math.PI/2,e:0});
+  e.__gM=gM;e.__pM=pM;
+  for(let k=0;k<6;k++)add(root,'c',0x222a22,(k-2.5)*.42,5.2,-.4,.11,1.3,.11,{rx:Math.PI/2,e:col});
+  add(root,'b',0x15151a,0,3,1.2,.35,1.5,.1,{e:0});
+ }
+}catch(err){console.error('[skiBoss]',err)}}
+{const _nv=window.NETVS;window.NETVS=function(e,v){if(v&&v[0]==='k'){skiBoss(e,v[1]);return}return _nv&&_nv.apply(this,arguments)}}
+
+function mkBoss(i,fr){const q=BS[i];spawn(4);const b=E[E.length-1];b.bossType=q[2];b.bossName=q[0];b.bossReward=100*(i+1);b.hp=q[1]*(fr||1);b.mh=b.hp;b.bossPhase=0;b.bossColor=q[3];b.dm=(b.dm||1)*[1,1.1,1.2,1.35,1.6][i];for(const m of b.parts){m.material.emissive.setHex(q[3]);m.material.emissiveIntensity=.25}b.vs=['k',i,q[3]];skiBoss(b,i);return b}
 const _nw=nextWave;nextWave=function(){if(!MD.evo5)return _nw.apply(this,arguments);if(NET.guest&&NET.on)return;const w=++P.wave;P.wt=2.5;for(let i=0;i<Math.min(3+w*2,14);i++)spawn();if(w<5)mkBoss(w-1);else{mkBoss(4);for(let i=0;i<4;i++)mkBoss(i,.4)}say(w===5?'FINAL WAVE':'WAVE '+w,'⚠ '+BS[w-1][0]+' · '+BS[w-1][4])};
-const _eg=endGame;endGame=function(w){_eg.apply(this,arguments);if(w&&MD.evo5){G.k+=2;let m='ได้ 🔑 กุญแจอีโว +2';if(Math.random()<.03){G.er++;m+=' · 🌈 คุณได้ดาวรุ้งอีโว!'}save();toast(m)}};
+const _eg=endGame;endGame=function(w){_eg.apply(this,arguments);if(w&&MD.evo5){G.k+=2;let m='ได้ 🔑 กุญแจอีโว +2';if(Math.random()<.10){G.er++;m+=' · 🌈 คุณได้ดาวรุ้งอีโว!'}save();toast(m)}};
 /* ---- gacha ---- */
 const st=document.createElement('style');st.textContent='#eg{position:fixed;inset:0;z-index:100010;background:#07060c;color:#fff;display:none;flex-direction:column;align-items:center;gap:10px;padding:14px;overflow:auto}#eg button,#evp2 button{padding:10px 16px;border-radius:10px;border:1px solid #6a4aa0;background:#1b1230;color:#fff;font-size:15px}#eg .tv{width:74px;height:60px;border:3px solid #444;border-radius:8px;background:#111;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative;box-shadow:0 0 18px var(--c)}#eg .tv.cr{animation:evc .5s}@keyframes evc{50%{transform:scale(1.35) rotate(5deg);filter:brightness(4)}}#eg .tb{display:flex;flex-wrap:wrap;gap:22px 10px;justify-content:center;padding:14px 14px 30px;border-bottom:8px solid #5a3a1c;width:min(94vw,460px)}#evx{position:fixed;inset:0;z-index:100020;background:#000;display:none;align-items:center;justify-content:center;color:#f33;font-size:34px;text-align:center;font-weight:800}.hb{animation:hb .8s infinite;color:#a00;font-size:80px}@keyframes hb{20%{transform:scale(1.5)}40%{transform:scale(1)}60%{transform:scale(1.3)}}';document.head.appendChild(st);
 const eg=document.createElement('div');eg.id='eg';document.body.appendChild(eg);
@@ -3082,14 +3163,14 @@ function seq(done){evx.style.display='flex';evx.style.background='#000';evx.inne
  setTimeout(()=>{evx.innerHTML='<div class="hb">♥</div>';const b=setInterval(()=>beep(60,.25,.6),800);setTimeout(()=>clearInterval(b),3200)},3400);
  setTimeout(()=>{evx.innerHTML='<div style="font-size:90px">🌈</div>';evx.style.background='linear-gradient(135deg,#f0f,#0ff,#ff0,#f80)';beep(1200,.6,.3)},6600);
  setTimeout(()=>{evx.style.display='none';done()},7800)}
-function home(){eg.innerHTML='<b style="font-size:20px">🎰 ตู้สุ่มอีโว</b><div>🔑 กุญแจ: <b>'+G.k+'</b></div><div style="display:flex;gap:8px"><button id="p1">สุ่ม 1 (🔑1)</button><button id="p10">สุ่ม 10 (🔑10)</button></div><div style="font-size:12px;opacity:.8;text-align:center">เกลือ55% · หัวทีวี23% · แจ็คแพ็ค10% · ดาวเทา5% · ดาบ3% · เข็มขัด2.5% · แกนกลาง1% · ดาวรุ้ง0.5%<br>ชนะโหมด EVO 5 เวฟ = 🔑2</div><div style="text-align:center;font-size:14px">📺'+G.h+' 🚀'+G.j+' ⭐'+G.g+' 🗡️'+G.sw+' 🥋'+G.bt+' 🔮'+G.co+' 🌈'+G.rb+'(อัพดาว) 🌈'+G.er+'(อีโว)</div><button id="egx">ปิด</button>';$('p1').onclick=()=>pull(1);$('p10').onclick=()=>pull(10);$('egx').onclick=()=>eg.style.display='none'}
+function home(){eg.innerHTML='<b style="font-size:20px">🎰 ตู้สุ่มอีโว</b><div>🔑 กุญแจ: <b>'+G.k+'</b></div><div style="display:flex;gap:8px"><button id="p1">สุ่ม 1 (🔑1)</button><button id="p10">สุ่ม 10 (🔑10)</button></div><div style="font-size:12px;opacity:.8;text-align:center">เกลือ55% · หัวทีวี23% · แจ็คแพ็ค10% · ดาวเทา5% · ดาบ3% · เข็มขัด2.5% · แกนกลาง1% · ดาวรุ้ง0.5%<br>ชนะโหมด EVO 5 เวฟ = 🔑2 + โอกาส 10% ได้ 🌈ดาวรุ้งอีโว</div><div style="text-align:center;font-size:14px">📺'+G.h+' 🚀'+G.j+' ⭐'+G.g+' 🗡️'+G.sw+' 🥋'+G.bt+' 🔮'+G.co+' 🌈'+G.rb+'(อัพดาว) 🌈'+G.er+'(อีโว)</div><button id="egx">ปิด</button>';const q=s=>eg.querySelector(s);q('#p1').onclick=()=>pull(1);q('#p10').onclick=()=>pull(10);q('#egx').onclick=()=>eg.style.display='none'}
 function pull(n){if(G.k<n){toast('กุญแจไม่พอ');return}G.k-=n;const R=[];for(let i=0;i<n;i++)R.push(roll());R.forEach(r=>{if(r[0]!=='salt')G[r[0]]++});save();
- eg.innerHTML='<div>แตะทีวีเพื่อเปิด</div><div class="tb" id="tb"></div><div style="display:flex;gap:8px"><button id="ra">เปิดทั้งหมด</button><button id="rd">เสร็จ</button></div>';const tb=$('tb'),T=[];
+ eg.innerHTML='<div>แตะทีวีหลายครั้งเพื่อเปิด (ของยิ่งหายาก ยิ่งต้องแตะมาก)</div><div class="tb" id="tb"></div><div style="display:flex;gap:8px"><button id="ra">เปิดทั้งหมด</button><button id="rd">เสร็จ</button></div>';const tb=eg.querySelector('#tb'),T=[];
  const need=r=>r[0]==='salt'?1:['sw','bt','co'].includes(r[0])?5:3;
  const reveal=(d,r)=>{d.dataset.o=1;d.classList.add('cr');setTimeout(()=>{d.innerHTML=r[4]+'<small style="position:absolute;bottom:-20px;font-size:11px;color:'+r[3]+'">'+r[1]+'</small>';d.style.borderColor=r[3];d.style.setProperty('--c',r[3])},250);beep(500,.3)};
  const open=i=>{const d=T[i],r=R[i];if(d.dataset.o||d.dataset.w)return;d.dataset.t=+d.dataset.t+1;beep(200+d.dataset.t*60,.1);if(+d.dataset.t>=need(r)){if(r[0]==='rb'){d.dataset.w=1;seq(()=>reveal(d,r))}else reveal(d,r)}};
  R.forEach((r,i)=>{const d=document.createElement('div');d.className='tv';d.dataset.t=0;d.style.setProperty('--c',r[0]==='rb'?'#888':r[3]);d.textContent='📺';if(r[0]==='rb')setInterval(()=>d.style.setProperty('--c','hsl('+Math.random()*360+',90%,60%)'),90);d.onclick=()=>open(i);tb.appendChild(d);T.push(d)});
- $('ra').onclick=()=>T.forEach((d,i)=>{if(R[i][0]!=='rb'&&!d.dataset.o)reveal(d,R[i])});$('rd').onclick=home}
+ eg.querySelector('#ra').onclick=()=>T.forEach((d,i)=>{if(R[i][0]!=='rb'&&!d.dataset.o)reveal(d,R[i])});eg.querySelector('#rd').onclick=home}
 const fb=document.createElement('button');fb.textContent='🎰 ตู้สุ่มอีโว';fb.style.cssText='position:fixed;left:8px;bottom:8px;z-index:9000;padding:8px 12px;border-radius:10px;border:1px solid #b050ff;background:#1b1230;color:#e0b0ff;font-size:14px';fb.onclick=()=>{home();eg.style.display='flex'};document.body.appendChild(fb);
 setInterval(()=>{const p=$('pauseBtn');fb.style.display=(p&&p.style.display==='block')?'none':'block'},700);
 /* ---- EVO menu panel (replaces the camera buttons + energy slider) ---- */
@@ -3143,7 +3224,7 @@ X.s2=function(f,fx,fz,d){const m=sep.on?MUL[n3()]:1;if(sep.on)beams(f);o.s2.call
 X.s3=function(f,fx,fz,d){const m=sep.on?MUL[n3()]:1;o.s3.call(X,f,fx,fz,d*m);if(sep.on)for(let k=0;k<6;k++)TM.push({t:k*.5,f:()=>beams(P.face)})};
 const _sw=act.swing;act.swing=function(){const r=_sw.apply(this,arguments);if(TI===NI){ring(P.x+Math.sin(P.face)*2.5,P.z+Math.cos(P.face)*2.5,3.5,0xb050ff);if(sep.on)beams(P.face)}return r};
 /* ---- G-Man 3.0: yellow glasses block screen stun until 85% HP; headphones break at 50% HP (+25% damage) ---- */
-const _h=hit;hit=function(e,dmg){if(e&&e.bossName==='G-MAN 3.0'){if(!e.__gl&&e.hp<=e.mh*.85){e.__gl=1;say('GLASSES BROKEN','สกิลจอสตันได้แล้ว!')}if(e.hp<=e.mh*.5){if(!e.__hp){e.__hp=1;say('HEADPHONES BROKEN','ดาเมจใส่ +25%')}dmg*=1.25}}return _h.apply(this,[e,dmg].concat([].slice.call(arguments,2)))};
+const _h=hit;hit=function(e,dmg){if(e&&e.bossName==='G-MAN 3.0'){if(!e.__gl&&e.hp<=e.mh*.85){e.__gl=1;if(e.__gM)e.__gM.visible=false;say('GLASSES BROKEN','สกิลจอสตันได้แล้ว!')}if(e.hp<=e.mh*.5){if(!e.__hp){e.__hp=1;if(e.__pM)e.__pM.visible=false;say('HEADPHONES BROKEN','ดาเมจใส่ +25%')}dmg*=1.25}}return _h.apply(this,[e,dmg].concat([].slice.call(arguments,2)))};
 /* ---- button, key, update loop ---- */
 const b=document.createElement('button');b.style.cssText='position:fixed;right:8px;bottom:150px;z-index:9000;padding:10px 12px;border-radius:12px;border:2px solid #ff2a3a;background:#1b1230;color:#ffd0d6;font-size:14px;display:none';b.onpointerdown=e=>{e.preventDefault();sepOn()};document.body.appendChild(b);
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='c')sepOn()});
