@@ -23,7 +23,7 @@ import java.security.MessageDigest;
 public class MainActivity extends Activity {
     private static final String BASE_URL = "https://godofphonehuawei-dotcom.github.io/mech-smash-updates01/";
     private static final String MANIFEST_URL = "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json";
-    private static final String ASSET_VERSION = "1.5.3.x22";
+    private static final String ASSET_VERSION = "1.5.3.x23";
     private WebView webView;
     private TextView status;
     private Button updateButton;
