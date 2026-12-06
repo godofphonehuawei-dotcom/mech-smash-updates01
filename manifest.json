@@ -1,16 +1,11 @@
 {
-  "version": "19.6.1",
-  "releaseNotes": "v19.6.1: เพิ่มโค้ดกิจกรรมรับ 10 กุญแจ Evo และ 1,000 Toilet Coin (ใช้ได้ครั้งเดียวต่อเซฟ)",
+  "version": "19.8",
+  "releaseNotes": "v19.8: อัลติ 1 UTTV ปรับใหม่ ช่วงวินาที 6.9–10 รอยแยกทะลุออกไปถึงโลก โลกถูกผ่าครึ่งแล้วระเบิด ดาเมจระเบิด 1,000 · อัลติ 2 UTTV ปรับจังหวะเป็นจอยักษ์ใช้หัว UTTV: เตือนภัย/คนวิ่งหนี/สกิบิดี้บิน 3 วิ → หลุมดำดูดทุกอย่าง 2 วิ → ระเบิดม่วง 2 วิ → ซูมออกเห็นโลกแตก 3 วิ → กลับเข้าเกมแล้วปล่อยระเบิดจริงตกลงมาที่เป้าหมาย (ดาเมจ 5,000)",
   "patches": [
     {
       "id": "combat-juice-v2",
       "url": "patches/combat-juice-v2.mjs",
       "sha256": "af79e4db14b070c4c5e3b28830244569c2ee0687d7364236ed316b716e519541"
-    },
-    {
-      "id": "local-account-v132",
-      "url": "patches/local-account-v132.mjs",
-      "sha256": "eee1fe48cfe8cf27b21f5c1932929de90bd8aa5045d1e5c6c5596c80d379f14d"
     },
     {
       "id": "coop-menu-v133",
@@ -76,9 +71,19 @@
       "id": "release-v1961",
       "url": "patches/release-v196.mjs",
       "sha256": "10fff32676baa615cbe428cada504f527e5469987c8e9ab3d060294ea18d8d18"
+    },
+    {
+      "id": "release-v197",
+      "url": "patches/release-v197.mjs",
+      "sha256": "960749d6b49c66a9ad7c941e48143ac9c4b00b667b098e5bbfc217df70feee21"
+    },
+    {
+      "id": "release-v198",
+      "url": "patches/release-v198.mjs",
+      "sha256": "afce9c6e21b9ecc58a2d332ce995bd45f9c49d6a4e6e16e3c92d934be8914c84"
     }
   ],
-  "gameVersion": "19.6.1",
+  "gameVersion": "19.8",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "b1f673fc081ffce2fbf68a4c5d6cfd48b4d4f9922a019be58899d69fdbb87ce4"
+  "gameSha256": "f4f0f520030355fb90035937bd07de23759e7baab2db6b533c9262734d68db2d"
 }
