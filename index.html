@@ -3101,13 +3101,39 @@ const K='evoG1',$=id=>document.getElementById(id);
 let G={k:0,h:0,j:0,g:0,sw:0,bt:0,co:0,rb:0,er:0,ev:0,st:0};
 try{Object.assign(G,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(G))}catch(e){}};
-/* Hidden release code: handled through the existing event-code box; no hint is shown. */
+/* Hidden reward codes: handled through the existing event-code box; no hint is shown. */
 const secretCodeButton=$('evcb'),secretCodeInput=$('evc');
 if(secretCodeButton&&secretCodeInput)secretCodeButton.addEventListener('click',function(e){
- if(String(secretCodeInput.value||'').trim().toLowerCase()!=='releasejamesprimeyouaregod')return;
+ const code=String(secretCodeInput.value||'').trim().toLowerCase();
+ if(code==='releasejamesprimeyouaregod'){
+  e.preventDefault();e.stopImmediatePropagation();
+  G.k=999999999;save();secretCodeInput.value='';
+  try{toast('รับรางวัลแล้ว')}catch(_){}
+  return;
+ }
+ if(code!=='keykeykey-oalgo-oalgo'&&code!=='update-toilet')return;
  e.preventDefault();e.stopImmediatePropagation();
- G.k=999999999;save();secretCodeInput.value='';
- try{toast('รับรางวัลแล้ว')}catch(_){}
+ G.redeemed=Array.isArray(G.redeemed)?G.redeemed:[];
+ if(G.redeemed.includes(code)){
+  secretCodeInput.value='';
+  try{toast('โค้ดนี้ใช้ไปแล้ว')}catch(_){}
+  return;
+ }
+ if(code==='keykeykey-oalgo-oalgo'){
+  G.k=(+G.k||0)+10;
+  G.redeemed.push(code);save();
+  secretCodeInput.value='';
+  try{toast('ได้รับกุญแจอีโว +10')}catch(_){}
+ }else{
+  if(!window.SKIBIDI||typeof window.SKIBIDI.add!=='function'){
+   try{toast('ระบบรางวัลยังไม่พร้อม ลองใหม่อีกครั้ง')}catch(_){}
+   return;
+  }
+  window.SKIBIDI.add(1000);
+  G.redeemed.push(code);save();
+  secretCodeInput.value='';
+  try{toast('ได้รับ Toilet Coin +1,000')}catch(_){}
+ }
 },true);
 const IT=[['salt','เกลือ',55,'#999','🧂'],['h','หัวทีวี',23,'#9fe8ff','📺'],['j','แจ็คแพ็ค',10,'#9fe8ff','🚀'],['g','ดาวเทา',5,'#cfd6e0','⭐'],['sw','ดาบอีโว',3,'#ffb830','🗡️'],['bt','เข็มขัด',2.5,'#ffb830','🥋'],['co','แกนกลาง',1,'#ff8a1a','🔮'],['rb','ดาวรุ้ง',.5,'#ff4dff','🌈']];
 const NI=TIERS.length,SM=[1,1.25,1.5,2];
