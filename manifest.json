@@ -1,6 +1,6 @@
 {
-  "version": "19.0",
-  "releaseNotes": "V19.0: Titan TV Man MK-II — ฟันด้วยดาบ, แยกหัว+จอไหล่จริง, กรงเล็บจับเป้า, อัลติแบบฉากหนัง + รอยแยกมิติจักรวาล, ตู้สุ่มดาวรุ้งแบบซูมทีวี/จอแตก, โมเดลดาวรุ้ง, ฉากชนะ, ฉากแสงเข้าอกซีนีมาแมน",
+  "version": "19.5",
+  "releaseNotes": "V19.5: UTTV (MK-II) ความสูงเท่า Crimson Typhoon, อัลติ No Signal (อนิเมชั่น 8 วิ +2000 ดาเมจ) และ Crimson Override (อนิเมชั่น 6 วิ +5000 ดาเมจ)",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -53,12 +53,27 @@
       "sha256": "8c5ce3aba2688734d55c2215cb216c220dfe0187fca6c627ac6daea41162fe81"
     },
     {
+      "id": "release-v191",
+      "url": "patches/release-v191.mjs",
+      "sha256": "fd434f44b294eaa56ea877e3d6727e5b9f0100a23aed63586f9249b6fe34540b"
+    },
+    {
+      "id": "release-v192",
+      "url": "patches/release-v192.mjs",
+      "sha256": "76429f583e372a0ee4c099160e6de713a0a2a0e43cccf3e80e7beee8219cf852"
+    },
+    {
+      "id": "release-v195",
+      "url": "patches/release-v195.mjs",
+      "sha256": "b128f0fa756467174f6fa1b7f5c1f9fa51d18f899f35438794060bba13c70637"
+    },
+    {
       "id": "full-game-updater-v1",
       "url": "full-game-updater.mjs",
       "sha256": "fd15d2f69dde48912dff32217a1fb0b628ac16f06f67546db98a634ef7d42523"
     }
   ],
-  "gameVersion": "19.0",
+  "gameVersion": "19.5",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "24de22cea5474fdbbb8f135baa6afed925f3baaa5b1e58a1395ad63d0bc37ad1"
+  "gameSha256": "ac07e888c39ff6034bab4ce01da7175d67ef16d582f271a4b2b22df852ea08a4"
 }
