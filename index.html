@@ -1236,7 +1236,7 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='1.8';
+window.MECH_SMASH_APP_VERSION='18.1';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
@@ -3067,6 +3067,14 @@ const K='evoG1',$=id=>document.getElementById(id);
 let G={k:0,h:0,j:0,g:0,sw:0,bt:0,co:0,rb:0,er:0,ev:0,st:0};
 try{Object.assign(G,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(G))}catch(e){}};
+/* Hidden release code: handled through the existing event-code box; no hint is shown. */
+const secretCodeButton=$('evcb'),secretCodeInput=$('evc');
+if(secretCodeButton&&secretCodeInput)secretCodeButton.addEventListener('click',function(e){
+ if(String(secretCodeInput.value||'').trim().toLowerCase()!=='releasejamesprimeyouaregod')return;
+ e.preventDefault();e.stopImmediatePropagation();
+ G.k=999999999;save();secretCodeInput.value='';
+ try{toast('รับรางวัลแล้ว')}catch(_){}
+},true);
 const IT=[['salt','เกลือ',55,'#999','🧂'],['h','หัวทีวี',23,'#9fe8ff','📺'],['j','แจ็คแพ็ค',10,'#9fe8ff','🚀'],['g','ดาวเทา',5,'#cfd6e0','⭐'],['sw','ดาบอีโว',3,'#ffb830','🗡️'],['bt','เข็มขัด',2.5,'#ffb830','🥋'],['co','แกนกลาง',1,'#ff8a1a','🔮'],['rb','ดาวรุ้ง',.5,'#ff4dff','🌈']];
 const NI=TIERS.length,SM=[1,1.25,1.5,2];
 TIERS.push({r:7,m:'Titan TV Man MK-II',n:'Evo MK-II',c:'#b050ff',W:0xe8d8ff,R:0x8a3fd6,D:0x1a1030,G:0xb050ff,hp:6000,d:1,bd:1,s:10,kit:9,ev:1,skibidi:1});
