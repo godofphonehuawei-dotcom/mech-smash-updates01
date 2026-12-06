@@ -1,0 +1,1 @@
+export default function(api){try{console.info('[MECH SMASH] release 1.9.1 marker')}catch(e){}}
