@@ -1236,7 +1236,7 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='18.1';
+window.MECH_SMASH_APP_VERSION='1.8.2';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
@@ -1933,11 +1933,12 @@ function procBase(c){const T=TH(),g=new T.Group(),id=c.id,K=sbKit(T,g),{B,Cy,Sp,
 function addMk(g,T,k){g.updateMatrixWorld(true);const mkr=(par,nm,x,y,z)=>{const o=new T.Group();o.name='rig_'+nm;o.position.set(x,y,z);par.add(o);return o};
  for(const s of[-1,1]){const j=g.getObjectByName('rig_'+(s<0?'armL':'armR'));if(j){const bb=new T.Box3().setFromObject(j),lp=j.worldToLocal(new T.Vector3(0,bb.min.y+.35,bb.max.z));mkr(j,s<0?'muzzleL':'muzzleR',0,lp.y,Math.max(.4,lp.z))}}
  mkr(g,'core',0,2.3,.5);mkr(g,'shL',-1.3,3.15,.1);mkr(g,'shR',1.3,3.15,.1)}
-function proc(c){if(c.g==="SSS"||c.id==="tcam")return procSSS(c);const g=procBase(c);try{addMk(g,TH(),c.k)}catch(e){}return g}
+function proc(c){if(c.id==='xtv'&&window.__evoTVGame){try{const g=window.__evoTVGame();if(g)return g}catch(e){console.warn('[xtv evo model]',e)}}if(c.g==="SSS"||c.id==="tcam")return procSSS(c);const g=procBase(c);try{addMk(g,TH(),c.k)}catch(e){}return g}
 try{window.SKIBIDI.proc=proc}catch(e){}
+window.__skBox=function(o,T){const b=new T.Box3();o.updateMatrixWorld(true);o.traverse(q=>{if(q.isSprite||q.isLine||q.isPoints||!q.isMesh||!q.geometry)return;if(!q.geometry.boundingBox)q.geometry.computeBoundingBox();b.union(q.geometry.boundingBox.clone().applyMatrix4(q.matrixWorld))});return b};
 async function model(c){if(cache[c.id])return cache[c.id];if(pendingModels[c.id])return pendingModels[c.id];pendingModels[c.id]=(async()=>{const T=TH();let o=null;
  o=proc(c);
- const bb=new T.Box3().setFromObject(o),sz=bb.getSize(new T.Vector3()),ct=bb.getCenter(new T.Vector3()),k=3.4/Math.max(sz.y,.01);
+ const bb=window.__skBox(o,T),sz=bb.getSize(new T.Vector3()),ct=bb.getCenter(new T.Vector3()),k=3.4/Math.max(sz.y,.01);
  const w=new T.Group();o.scale.multiplyScalar(k);o.position.set(-ct.x*k,-bb.min.y*k,-ct.z*k);w.add(o);cache[c.id]=w;return w})();try{return await pendingModels[c.id]}finally{delete pendingModels[c.id]}}
 function stage(r){const T=TH();const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x445,.9));const d=new T.DirectionalLight(0xffffff,1);d.position.set(4,8,6);sc.add(d);const cm=new T.PerspectiveCamera(34,r.domElement.width/r.domElement.height,.1,100);cm.position.set(0,2.1,8.2);cm.lookAt(0,1.7,0);return{sc,cm}}
 async function thumb(c){if(thumbs[c.id])return thumbs[c.id];try{const T=TH();if(!TR){TR=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});TR.setSize(220,280);TR.outputEncoding=T.sRGBEncoding;const s=stage(TR);SC=s.sc;CM=s.cm}
@@ -2041,6 +2042,7 @@ window.SKREMOTE=function(r,i){
 // Drive embedded clips and the model rig from gameplay movement and attacks.
 function skAnim(dt){
  const m=mech,v=m&&m.skv;if(!v||paused)return;
+ try{window.__tvFx&&window.__tvFx(v.pivot,performance.now()/1000)}catch(e){}
  const T=TH(),Q=skAnim.q||(skAnim.q=new T.Quaternion());
  const lr=m.legL.rotation.x,mv=v.mv+(Math.min(1,Math.abs(lr)*2.2)-v.mv)*Math.min(1,dt*8);v.mv=mv;v.time+=dt;
  const gait=Math.sin(v.time*9),gaitOn=!v.walk;
@@ -2483,7 +2485,7 @@ const _hk=hk;hk=function(n,dt){_hk(n,dt);try{if(!isS()||paused||over)return;acSt
 const T=window.T||THREE,V=()=>new T.Vector3(),Q=new T.Quaternion(),AD=T.AdditiveBlending;
 let XF=[],XA=[];
 const sk=()=>mech&&mech.skv,SB=()=>window.SKB||{},L=(t,f)=>TM.push({t,f}),R2=(a,b)=>a+Math.random()*(b-a);
-const hgt=()=>{const v=sk();if(!v)return 6;const b=new T.Box3().setFromObject(v.pivot);return Math.max(3,b.max.y-b.min.y)};
+const hgt=()=>{const v=sk();if(!v)return 6;const b=window.__skBox?window.__skBox(v.pivot,T):new T.Box3().setFromObject(v.pivot);return Math.max(3,b.max.y-b.min.y)};
 function bp(role,fy){const v=sk();let o=null;if(v){const b=v.bones.find(b=>b.role===role);o=(b&&b.o)||(v.rig&&v.rig[role])}
  if(o){o.updateWorldMatrix(true,false);return V().setFromMatrixPosition(o.matrixWorld)}return V().set(P.x,fy||3,P.z)}
 const ch=()=>{const r=sk()&&sk().rig,o=r&&r.core;if(o){o.updateWorldMatrix(true,false);const w=V().setFromMatrixPosition(o.matrixWorld);w.x+=Math.sin(P.face)*.7;w.z+=Math.cos(P.face)*.7;return w}return V().set(P.x+Math.sin(P.face)*1.2,hgt()*.62,P.z+Math.cos(P.face)*1.2)};
@@ -2899,8 +2901,19 @@ const T=window.THREE;if(!T)return;
 /* ===== EVO viewer: size standard = SSS grade height 4.8 (SK_GRADE_H.SSS, the largest in Mech Smash) ===== */
 const HS=4.8,H0=8.65,KS=HS/H0; /* H0 = Titan TV Man MK-II native height (tallest shoulder blade tip) */
 /* ---- Titan TV Man Upgraded MK-II: exact port of Titan_TV_Man___Upgraded.html (model + stage + animation) ---- */
-function buildTV(){const K=KS,root=new T.Group();
- const lights=new T.Group();root.add(lights);
+
+/* ---- Titan TV Man lighting settings (shared by EVO viewer + in-game) ---- */
+const LS_KEY='tvLight_v1',LD={on:1,core:2,blade:2,rimP:2.4,rimB:1.5,rng:1};
+const TL=window.__tvLight=Object.assign({},LD);try{Object.assign(TL,JSON.parse(localStorage.getItem(LS_KEY)||'{}'))}catch(e){}
+const saveTL=()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(TL))}catch(e){}};
+window.__tvLightPanel=()=>{const d=document.createElement('details');d.className='tvlp';d.style.cssText='position:relative;z-index:3;width:min(92vw,360px);font-size:12px;color:#ddd;background:#150f24;border:1px solid #6a4aa0;border-radius:12px;padding:6px 10px;text-align:left';
+ const rows=[['core','🔮 ไฟแกนกลาง',0,8,.1],['blade','🗡️ ไฟใบมีด',0,8,.1],['rimP','💜 ไฟขอบม่วง',0,6,.1],['rimB','💙 ไฟขอบฟ้า',0,6,.1],['rng','📏 ระยะไฟ ×',.4,2.5,.05]];
+ d.innerHTML='<summary style="cursor:pointer;font-size:13px;color:#e0b0ff">💡 ปรับไฟ Titan TV Man</summary><label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" data-k="on"> เปิดไฟ</label>'+rows.map(r=>'<label style="display:flex;gap:6px;align-items:center;margin:4px 0"><span style="width:106px">'+r[1]+'</span><input type="range" data-k="'+r[0]+'" min="'+r[2]+'" max="'+r[3]+'" step="'+r[4]+'" style="flex:1;accent-color:#b050ff"><b data-v="'+r[0]+'" style="width:30px;text-align:right"></b></label>').join('')+'<button type="button" data-reset style="margin-top:6px;padding:5px 12px;border-radius:8px;border:1px solid #6a4aa0;background:#1b1230;color:#fff">↺ ค่าเริ่มต้น (เหมือน EVO)</button>';
+ const sync=()=>{d.querySelectorAll('input').forEach(i=>{const k=i.dataset.k;if(i.type==='checkbox')i.checked=!!TL[k];else{i.value=TL[k];const v=d.querySelector('[data-v="'+k+'"]');if(v)v.textContent=(+TL[k]).toFixed(1)}})};
+ d.addEventListener('input',e=>{const i=e.target,k=i.dataset.k;if(!k)return;TL[k]=i.type==='checkbox'?(i.checked?1:0):+i.value;const v=d.querySelector('[data-v="'+k+'"]');if(v)v.textContent=(+TL[k]).toFixed(1);saveTL()});
+ d.querySelector('[data-reset]').onclick=()=>{Object.assign(TL,LD);saveTL();sync()};sync();return d};
+function buildTV(G){const K=G?1:KS,root=new T.Group();root.name='tvx_root';
+ const lights=new T.Group();if(!G)root.add(lights);
  lights.add(new T.HemisphereLight(0x4a3d70,0x050408,.28));
  const key=new T.DirectionalLight(0xffffff,1.0);key.position.set(4*K,10*K,9*K);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-8*K,right:8*K,top:10*K,bottom:-3*K,far:40*K});lights.add(key);
  const rim1=new T.DirectionalLight(0xb050ff,2.4);rim1.position.set(-7*K,5*K,-6*K);lights.add(rim1);
@@ -2932,34 +2945,34 @@ function buildTV(){const K=KS,root=new T.Group();
  /* ---- MODEL (native units, scaled to the SSS standard height) ---- */
  const titan=new T.Group();titan.scale.setScalar(K);root.add(titan);
  const tpg=(rt,rb,h,sz)=>{const g=new T.CylinderGeometry(rt,rb,h,4);g.rotateY(Math.PI/4);g.scale(1,1,sz);return g};const tpz=(rt,rb,h,sz,m,y)=>{const o=new T.Mesh(tpg(rt,rb,h,sz),m);o.position.y=y;o.castShadow=true;titan.add(o);return o};
- for(const s of[-1,1]){const L=new T.Group();L.position.x=s*.6;titan.add(L);
+ for(const s of[-1,1]){const L=new T.Group();if(G){const J=new T.Group();J.name='rig_'+(s<0?'legL':'legR');J.position.set(s*.6,3.0,0);titan.add(J);J.add(L);L.position.set(0,-3.0,0)}else{L.position.x=s*.6;titan.add(L)}
   bx(L,.85,.42,1.35,dk,0,.25,.22);bx(L,.7,.12,.9,pan,0,.52,.36);bx(L,.9,.1,1.4,sil,0,.06,.22);
   cy(L,.34,.28,1.25,blk,0,1.1,0);sp(L,.4,pan,0,1.75,.05);bx(L,.58,.52,.16,pan,0,1.75,.42);bx(L,.05,.4,.04,pur,0,1.75,.51);
   cy(L,.46,.36,1.4,blk,0,2.5,0)}
  tpz(1.25,1.75,2.5,.55,coat,2.15);bx(titan,2.5,.06,.05,pur,0,.95,.7);bx(titan,.07,2.2,.05,pur,0,2.1,.62,-.076);
  bx(titan,2.3,3.4,.12,coat,0,2.6,-.82);bx(titan,2.3,.06,.14,pur,0,.95,-.9);
  bx(titan,1.95,.35,1.05,pan,0,3.3,0);bx(titan,.5,.22,.1,sil,0,3.3,.56);
- const chest=new T.Group();titan.add(chest);chest.position.y=0;
+ const chest=new T.Group();chest.name='tvx_chest';titan.add(chest);chest.position.y=0;
  {const t=new T.Mesh(tpg(1.7,1.3,1.9,.6),blk);t.position.y=4.45;t.castShadow=true;chest.add(t)}
  bx(chest,1.55,1.3,.22,pan,0,4.55,.62);bx(chest,1.45,.06,.05,pur,0,5.12,.74);bx(chest,1.45,.06,.05,pur,0,3.98,.74);
  for(const s of[-1,1])for(let i=0;i<3;i++)bx(chest,.05,.55,.04,pur,s*(.62+i*.1),4.55,.75);bx(chest,.9,.62,.2,dk,0,3.72,.58);bx(chest,.96,.06,.06,sil,0,4.05,.68);scr(chest,.72,.44,0,3.72,.69);
  cy(titan,.35,.4,.5,blk,0,5.5,0);
- const core=new T.Group();core.position.set(0,4.55,.8);titan.add(core);
+ const core=new T.Group();core.name='rig_core';core.position.set(0,4.55,.8);titan.add(core);
  cy(core,.95,.95,.14,dk,0,0,-.12,Math.PI/2);to(core,.62,.07,sil);to(core,.46,.04,pan);
  sp(core,.36,GL(0xd9a8ff));sp(core,.22,GL(0xffffff),0,0,.06);
- const ring=new T.Group();core.add(ring);to(ring,.8,.03,pur);for(let i=0;i<12;i++){const a=i*Math.PI/6;bx(ring,.1,.16,.08,pur,Math.cos(a)*.8,Math.sin(a)*.8,0,0,0,a-Math.PI/2)}
+ const ring=new T.Group();ring.name='tvx_ring';core.add(ring);to(ring,.8,.03,pur);for(let i=0;i<12;i++){const a=i*Math.PI/6;bx(ring,.1,.16,.08,pur,Math.cos(a)*.8,Math.sin(a)*.8,0,0,0,a-Math.PI/2)}
  for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;bx(core,.55,.14,.12,sil,Math.cos(a)*.98,Math.sin(a)*.98,.05,0,0,a)}
  spr(core,PUR,4.4,.95,0,0,.25);spr(core,0xffffff,1.7,.9,0,0,.3);spr(core,0xe3b8ff,8,.8,0,0,.3).scale.set(10,.35,1);
  function blade(p,h,w,x,y,z,rz,line){const s=new T.Shape();s.moveTo(-w/2,0);s.quadraticCurveTo(-w*.45,h*.5,0,h);s.quadraticCurveTo(w*.15,h*.4,w/2,0);s.closePath();
   const g=new T.ExtrudeGeometry(s,{depth:.14,bevelEnabled:true,bevelSize:.02,bevelThickness:.03,bevelSegments:1});g.translate(0,0,-.07);
   const m=add(p,g,blk,x,y,z,0,0,rz);if(line)bx(m,.05,h*.55,.22,pur,0,h*.32,0);return m}
- for(const s of[-1,1]){const sh=new T.Group();sh.position.set(s*1.95,5.1,0);titan.add(sh);
+ for(const s of[-1,1]){const sh=new T.Group();sh.name='rig_'+(s<0?'shL':'shR');sh.position.set(s*1.95,5.1,0);titan.add(sh);
   for(let i=0;i<9;i++)bx(sh,1.45,.1,1.25,i%2?blk:pan,s*.12,-.5+i*.125,0,0,0,s*(-.05+i*.012));
   bx(sh,.1,.9,1.0,pur,s*.85,-.05,0);
   const tv=new T.Group();tv.position.set(s*1.0,.5,.2);tv.rotation.y=s*.7;tv.scale.setScalar(s>0?1.15:.85);sh.add(tv);
   bx(tv,1.0,1.35,.26,blk);bx(tv,1.08,1.43,.1,pan,0,0,-.05);bx(tv,.9,1.22,.05,dk,0,0,.15);scr(tv,.8,1.08,0,0,.18);spr(tv,0xffffff,2.6,.3,0,0,.6);
   [[0,3.0,.62,.08],[.42,2.45,.52,.3],[.8,1.95,.46,.52]].forEach(([x,h,w,r])=>blade(sh,h,w,s*(.05+x),.55,-.25,-s*r,1))}
- const H=new T.Group();H.position.set(0,6.45,.05);titan.add(H);
+ const H=new T.Group();H.name='rig_head';H.position.set(0,6.45,.05);titan.add(H);
  bx(H,2.9,1.75,1.1,blk);bx(H,1.9,1.2,.9,dk,0,0,-.95);bx(H,3.0,1.85,.12,pan,0,0,.58);bx(H,2.62,1.5,.07,dk,0,0,.65);scr(H,2.46,1.36,0,0,.7);
  for(const s of[-1,1]){bx(H,.5,1.5,.9,blk,s*1.75,0,0);for(let i=0;i<3;i++)bx(H,.06,1.2,.05,GL(0xf2f2ff),s*(1.62+i*.14),0,.46);bx(H,1.0,.14,.7,pan,s*1.15,1.0,-.1,0,0,-s*.2)}
  for(let i=-4;i<=4;i++)bx(H,.14,.45+(i%2?0:.15),.55,blk,i*.3,1.1,-.1);
@@ -2967,12 +2980,12 @@ function buildTV(){const K=KS,root=new T.Group();
  cy(H,.2,.12,.5,pur,0,-1.0,0);spr(H,0xffffff,9,.5,0,0,.9);spr(H,0xd9b8ff,5,.35,0,0,.7);
  bx(titan,.18,.28,.08,sil,.75,3.3,.56);bx(titan,.18,.28,.08,sil,-.75,3.3,.56);
  let bladeG;const lines=[];
- for(const s of[-1,1]){const A=new T.Group();A.position.set(s*2.05,4.95,0);A.rotation.z=s*.09;titan.add(A);
+ for(const s of[-1,1]){const A=new T.Group();A.name='rig_'+(s<0?'armL':'armR');A.position.set(s*2.05,4.95,0);A.rotation.z=s*.09;titan.add(A);{const mz=new T.Group();mz.name='rig_'+(s<0?'muzzleL':'muzzleR');mz.position.set(0,-3.8,.4);A.add(mz)}
   sp(A,.45,pan);cy(A,.4,.34,1.3,coat,0,-.8,0);sp(A,.34,pan,0,-1.5,0);cy(A,.34,.38,1.35,coat,0,-2.25,0);
   cy(A,.43,.43,.42,pan,0,-2.5,0);to(A,.44,.03,pur,0,-2.35,0,Math.PI/2);to(A,.44,.03,pur,0,-2.65,0,Math.PI/2);
   bx(A,.6,.78,.55,dk,0,-3.2,.02);bx(A,.66,.12,.6,sil,0,-2.85,.02);for(const x of[-.21,-.07,.07,.21])bx(A,.11,.38,.13,dk,x,-3.7,.12,.15);
   bx(A,.12,.12,.8,sil,0,-1.6,-.5);bx(A,.05,1.3,.04,pur,s*.36,-2.25,.2);bx(A,.05,1.1,.04,pur,s*.4,-.8,.16);bx(A,.12,.4,.12,sil,0,-1.4,-.9,.4);
-  if(s<0){bladeG=new T.Group();bladeG.position.set(-.5,-1.75,.0);bladeG.rotation.z=-.2;bladeG.scale.set(.9,.55,1);A.add(bladeG);
+  if(s<0){bladeG=new T.Group();bladeG.name='tvx_blade';bladeG.position.set(-.5,-1.75,.0);bladeG.rotation.z=-.2;bladeG.scale.set(.9,.55,1);A.add(bladeG);
    const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(.34,-.35);sh.lineTo(.32,-3.0);sh.lineTo(.02,-4.1);sh.lineTo(-.16,-3.0);sh.lineTo(-.18,-.35);sh.closePath();
    const g=new T.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:false});g.translate(0,0,-.03);
    const bl=new T.Mesh(g,GM(0x9b3dff,.8));bladeG.add(bl);const bi=new T.Mesh(g,GM(0xe6ccff,.9));bi.scale.set(.45,.9,1.6);bi.position.set(.07,-.1,0);bladeG.add(bi);
@@ -2980,28 +2993,48 @@ function buildTV(){const K=KS,root=new T.Group();
    for(let i=0;i<5;i++)spr(bladeG,0xb050ff,1.5,.5,.07,-.8-i*.7,0);
    for(let k=0;k<3;k++){const gm=new T.BufferGeometry();gm.setAttribute('position',new T.BufferAttribute(new Float32Array(30),3));const l=new T.Line(gm,new T.LineBasicMaterial({color:0xefdcff,transparent:true,opacity:.9,blending:T.AdditiveBlending}));l.frustumCulled=false;bladeG.add(l);lines.push(l)}}}
  bx(titan,1.4,1.8,.7,blk,0,4.3,-.95);cy(titan,.4,.5,.7,pan,0,3.2,-1.05);bx(titan,.9,.08,.05,pur,0,4.9,-1.32);
- const flame=co(titan,.4,1.5,GM(PUR,.75),0,2.2,-1.05,Math.PI);flame.castShadow=false;spr(titan,PUR,2.2,.7,0,2.4,-1.1);
+ const flame=co(titan,.4,1.5,GM(PUR,.75),0,2.2,-1.05,Math.PI);flame.name='tvx_flame';flame.castShadow=false;spr(titan,PUR,2.2,.7,0,2.4,-1.1);
  for(const s of[-1,1]){bx(titan,.5,.3,.4,pan,s*1.15,5.55,-.9);cy(titan,.13,.17,1.4,blk,s*1.0,5.1,-1.0,0,0,-s*.4);
   for(const x of[-.22,0,.22]){co(titan,.09,1.9,blk,s*1.4+x,6.4,-.5,.95);co(titan,.035,1.95,pur,s*1.4+x,6.4,-.46,.95)}}
  /* ---- stage: floor, rings, grid, particles (scaled with K) ---- */
- const fl=new T.Mesh(new T.CylinderGeometry(7*K,7.2*K,.3*K,64),M(0x0c0b12,.28,.85));fl.position.y=-.15*K;fl.receiveShadow=true;root.add(fl);
- const r1=new T.Mesh(new T.TorusGeometry(3.4*K,.04*K,8,96),pur);r1.rotation.x=Math.PI/2;r1.position.y=.02*K;root.add(r1);
- const r2=new T.Mesh(new T.TorusGeometry(5.2*K,.02*K,8,96),GM(PUR,.5));r2.rotation.x=Math.PI/2;r2.position.y=.02*K;root.add(r2);
- const gr=new T.GridHelper(14*K,28,0x2a1650,0x110a20);gr.position.y=.01*K;root.add(gr);
+ const stg=new T.Group();if(!G)root.add(stg);
+ const fl=new T.Mesh(new T.CylinderGeometry(7*K,7.2*K,.3*K,64),M(0x0c0b12,.28,.85));fl.position.y=-.15*K;fl.receiveShadow=true;stg.add(fl);
+ const r1=new T.Mesh(new T.TorusGeometry(3.4*K,.04*K,8,96),pur);r1.rotation.x=Math.PI/2;r1.position.y=.02*K;stg.add(r1);
+ const r2=new T.Mesh(new T.TorusGeometry(5.2*K,.02*K,8,96),GM(PUR,.5));r2.rotation.x=Math.PI/2;r2.position.y=.02*K;stg.add(r2);
+ const gr=new T.GridHelper(14*K,28,0x2a1650,0x110a20);gr.position.y=.01*K;stg.add(gr);
  const PN=260,pp=new Float32Array(PN*3),pv=[];for(let i=0;i<PN;i++){const a=Math.random()*6.28,r=1+Math.random()*5.5;pp[i*3]=Math.cos(a)*r*K;pp[i*3+1]=Math.random()*9*K;pp[i*3+2]=Math.sin(a)*r*K;pv.push((.2+Math.random()*.5)*K)}
  const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
- const pts=new T.Points(pg,new T.PointsMaterial({color:0xc58cff,size:.07*K,transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false}));root.add(pts);
+ const pts=new T.Points(pg,new T.PointsMaterial({color:0xc58cff,size:.07*K,transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false}));stg.add(pts);
  function update(t,power){
-  const br=Math.sin(t*1.6);chest.scale.y=1+br*.006;H.position.y=6.4+br*.03;H.rotation.y=Math.sin(t*.5)*.05;
+  const br=Math.sin(t*1.6);chest.scale.y=1+br*.006;H.position.y=6.4+br*.03;if(!G)H.rotation.y=Math.sin(t*.5)*.05;
   ring.rotation.z=t*.9;const pu=1+Math.sin(t*3)*.08;core.scale.setScalar(pu);
   noise(t);
   const fk=.85+Math.random()*.3;bladeG.rotation.z=-.2+Math.sin(t*1.3)*.015;flame.scale.set(1,fk,1);
   glows.forEach(g=>g.material.opacity=Math.min(1,g.userData.o*power*(g.userData.o>.6?pu:1)));
-  coreL.intensity=2*power*pu;bladeL.intensity=2*power*fk;rim1.intensity=2.4*(.5+.5*power);
+  {const o=TL.on?1:0;coreL.intensity=o*TL.core*power*pu;bladeL.intensity=o*TL.blade*power*fk;rim1.intensity=o*TL.rimP*(.5+.5*power);rim2.intensity=o*TL.rimB;coreL.distance=9*K*TL.rng;bladeL.distance=8*K*TL.rng}
   r1.material.color.setScalar(.35+.65*Math.min(1,power));
   lines.forEach(l=>{const a=l.geometry.attributes.position;for(let i=0;i<10;i++){const k=i/9;a.setXYZ(i,.07+(i&&i<9?(Math.random()-.5)*.5:0),-.3-k*3.5,.08+(Math.random()-.5)*.1);}a.needsUpdate=true;l.material.opacity=Math.random()<.35?0:.9*Math.min(1,power)});
   const pa=pg.attributes.position;for(let i=0;i<PN;i++){let y=pa.getY(i)+pv[i]*.012;if(y>9*K)y=0;pa.setY(i,y)}pa.needsUpdate=true;pts.material.opacity=.8*Math.min(1,power)}
+ if(G){noise(0);let lt=-9;const WV=new T.Vector3();window.__tvFx=(pv,tt)=>{
+  const pu=1+Math.sin(tt*3)*.08,fk=.85+Math.random()*.3;
+  if(tt-lt>.05){lt=tt;noise(tt);glows.forEach(g=>g.material.opacity=Math.min(1,g.userData.o*(g.userData.o>.6?pu:1)));
+   lines.forEach(l=>{const a=l.geometry.attributes.position;for(let i=0;i<10;i++){const k=i/9;a.setXYZ(i,.07+(i&&i<9?(Math.random()-.5)*.5:0),-.3-k*3.5,.08+(Math.random()-.5)*.1)}a.needsUpdate=true;l.material.opacity=Math.random()<.35?0:.9})}
+  const u=pv.userData;let x=u.tvx;
+  if(x===undefined){const r=pv.getObjectByName('tvx_ring'),rn=pv.getObjectByName('tvx_root');x=u.tvx=r&&rn?{ring:r,core:pv.getObjectByName('rig_core'),flame:pv.getObjectByName('tvx_flame'),blade:pv.getObjectByName('tvx_blade')}:null;
+   if(x){/* legs swing less so they stay under the coat */
+    for(const n of['rig_legL','rig_legR']){const j=pv.getObjectByName(n);if(!j)continue;const e=j.rotation;if(!('_x' in e))continue;let v=0;Object.defineProperty(e,'x',{configurable:true,get(){return v},set(q){v=q;e._x=q*.45;e._onChangeCallback()}})}
+    /* same lights as the EVO stage, attached to the model */
+    x.sc=rn.getWorldScale(WV).x;const mk=(col,px,py,pz)=>{const l=new T.PointLight(col,0,10,1);l.position.set(px,py,pz);rn.add(l);return l};
+    x.L={core:mk(0xb050ff,0,4.6,1.6),blade:mk(0xa040ff,-3.2,1.8,.6),rimP:mk(0xb050ff,-3.5,5,-3),rimB:mk(0x6a8cff,3.5,4,-2.5)}}}
+  if(x){x.ring.rotation.z=tt*.9;if(x.core)x.core.scale.setScalar(pu);if(x.flame)x.flame.scale.set(1,fk,1);if(x.blade)x.blade.rotation.z=-.2+Math.sin(tt*1.3)*.015;
+   const o=TL.on?1:0,sc=x.sc*TL.rng,Q=x.L;Q.core.intensity=o*TL.core*pu;Q.core.distance=9*sc;Q.blade.intensity=o*TL.blade*fk;Q.blade.distance=8*sc;Q.rimP.intensity=o*TL.rimP;Q.rimP.distance=14*sc;Q.rimB.intensity=o*TL.rimB;Q.rimB.distance=14*sc}}}
  return{root,update}}
+window.__evoTVGame=()=>buildTV(true).root;
+/* pause-menu light panel for Titan Cinema Man (index 35) */
+(function(){let pl=null;setInterval(()=>{try{const L=document.getElementById('pauseLayer');if(!L||!window.__tvLightPanel)return;
+ if(!pl){pl=window.__tvLightPanel();pl.style.display='none';L.appendChild(pl)}
+ const show=getComputedStyle(L).display!=='none'&&typeof TI!=='undefined'&&TI===35;pl.style.display=show?'block':'none';if(!show)pl.open=false}catch(e){}},600)})();
+
 /* ---- Speaker / Cameraman upgrade: in-game models normalised to the same SSS height ---- */
 function buildGeneric(i){const root=new T.Group(),K=KS;
  root.add(new T.HemisphereLight(0x8a7ab0,0x0a0810,.95));
@@ -3023,11 +3056,11 @@ function open(){if(V)return;
  const on=(b,v)=>{b.style.background=v?'#b050ff':'#150f24';b.style.color=v?'#12081f':'#ece6f8'};
  const tabs=document.createElement('div');tabs.style.cssText='display:flex;gap:6px;position:relative;z-index:3;width:min(92vw,460px)';if(TABS.length>1)el.appendChild(tabs);
  const nm=document.createElement('div');nm.style.cssText='font-size:14px;font-weight:700;color:#d9b8ff;text-align:center;padding:0 10px';el.appendChild(nm);
- const W=Math.min(innerWidth-16,460),H=Math.max(240,Math.min(innerHeight-250,560));
+ const W=Math.min(innerWidth-16,460),H=Math.max(220,Math.min(innerHeight-300,560));
  r=new T.WebGLRenderer({antialias:true});r.setSize(W,H);r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.outputEncoding=T.sRGBEncoding;
  el.appendChild(r.domElement);r.domElement.style.cssText='position:relative!important;inset:auto!important;display:block;width:'+W+'px;height:'+H+'px;max-width:100%;touch-action:none;animation:none!important;transform:none!important;border-radius:12px';
  const ctl=document.createElement('div');ctl.style.cssText='display:flex;gap:5px;position:relative;z-index:3;width:min(92vw,460px)';/*evo: camera buttons removed*/
- const pw=document.createElement('label');pw.style.cssText='display:flex;align-items:center;gap:10px;font-size:13px;color:#8f86a6;width:min(92vw,460px)';pw.innerHTML='พลังงาน<input type="range" min="35" max="150" value="100" style="flex:1;accent-color:#b050ff">';el.appendChild(window.__evoPanel?window.__evoPanel():pw);
+ const pw=document.createElement('label');pw.style.cssText='display:flex;align-items:center;gap:10px;font-size:13px;color:#8f86a6;width:min(92vw,460px)';pw.innerHTML='พลังงาน<input type="range" min="35" max="150" value="100" style="flex:1;accent-color:#b050ff">';el.appendChild(window.__evoPanel?window.__evoPanel():pw);if(window.__tvLightPanel)el.appendChild(window.__tvLightPanel());
  const cl=document.createElement('button');cl.textContent='ปิด';cl.style.cssText='padding:10px 36px;border-radius:10px;border:1px solid #6a4aa0;background:#1b1230;color:#fff;font-size:15px;position:relative;z-index:3';el.appendChild(cl);const xb=document.createElement('button');xb.textContent='✕';xb.style.cssText='position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:46px;height:46px;border-radius:50%;border:1px solid #6a4aa0;background:#1b1230;color:#fff;font-size:20px;z-index:3';el.appendChild(xb);
  const scene=new T.Scene();scene.background=new T.Color(0x07060c);
  const cam=new T.PerspectiveCamera(34,W/H,.1,120);
