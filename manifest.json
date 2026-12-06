@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3.x22",
-  "releaseNotes": "x22: แก้ระบบสำรองและกู้คืนเซฟผู้เล่น ปรับไฟล์เกมใน APK ให้ตรงกับเวอร์ชันเว็บ และเพิ่มการตรวจความตรงกันก่อนปล่อยอัปเดต",
+  "version": "1.5.3.x23",
+  "releaseNotes": "i-hate-bug-x23: ลบระบบบังคับดรอป/การันตีจากการสุ่ม 10 ครั้ง ให้ผลสุ่มทั้ง 10 ครั้งอิงตามอัตราที่แสดงจริง",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -43,7 +43,7 @@
       "sha256": "fd15d2f69dde48912dff32217a1fb0b628ac16f06f67546db98a634ef7d42523"
     }
   ],
-  "gameVersion": "1.5.3.x22",
+  "gameVersion": "1.5.3.x23",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "7cf0316c31f8aac939f39f5e7caa43bd5ed665bb756c1ccf3ec8c3a54c52771c"
+  "gameSha256": "1e73d02de6aecdcbf6667dfe3d0645238e29a88abfd1fdd534c1fea2ae9ad47b"
 }
