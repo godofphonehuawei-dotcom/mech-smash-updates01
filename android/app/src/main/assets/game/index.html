@@ -534,7 +534,7 @@ function ui(){if(window.DEV){S2.scrap=999999;S2.sand=999999}$('wal').textContent
 $('gc').onpointerdown=e=>{e.preventDefault();if(S2.scrap<COST){$('gr').style.color='#fff';$('gr').textContent='Scrap ไม่พอ ไปเก็บจากเกมก่อน';return}S2.scrap-=COST;let r=Math.random()*100,i=0;for(;i<6&&r>=RATE[i];i++)r-=RATE[i];
  if(S2.own[i]){S2.scrap+=40;$('gr').textContent='ได้ '+TIERS[i].n+' ซ้ำ! คืน 40 Scrap'}else{S2.own[i]=1;selT=i;$('gr').textContent='🎉 ได้ '+TIERS[i].n+' Mech ('+WP[i].w+')!'}$('gr').style.color=TIERS[i].c;sv();ui()};
 $('g10').onpointerdown=e=>{e.preventDefault();const c=COST*9;if(S2.scrap<c){$('gr').style.color='#fff';$('gr').textContent='Scrap ไม่พอ (ต้องใช้ '+c+')';return}S2.scrap-=c;const got=[];let ref=0,hi=-1;
- for(let k=0;k<10;k++){let r=Math.random()*100,i=0;for(;i<6&&r>=RATE[i];i++)r-=RATE[i];if(k===9&&hi<2)i=2;if(S2.own[i]){S2.scrap+=40;ref+=40}else S2.own[i]=1;got.push(i);hi=Math.max(hi,i)}
+ for(let k=0;k<10;k++){let r=Math.random()*100,i=0;for(;i<6&&r>=RATE[i];i++)r-=RATE[i];if(S2.own[i]){S2.scrap+=40;ref+=40}else S2.own[i]=1;got.push(i)}
  selT=hi;$('gr').style.color=TIERS[hi].c;$('gr').textContent='ได้: '+got.map(i=>TIERS[i].n).join(', ')+(ref?' (ซ้ำคืน '+ref+' Scrap)':'');sv();ui()};
 // itch.io Android WebView: launch the round without requesting fullscreen.
 // Fullscreen transitions can background/recreate the WebView and interrupt startup.
