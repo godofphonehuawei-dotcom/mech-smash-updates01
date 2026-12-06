@@ -1,6 +1,6 @@
 {
-  "version": "18.2",
-  "releaseNotes": "V18.2: Titan TV Man MK-II ในเกมใช้โมเดลเดียวกับ EVO, ปรับขาไม่ทะลุเสื้อโค้ทตอนวิ่ง, เพิ่มไฟ (แกนกลาง/ใบมีด/ขอบ) พร้อมเมนูปรับไฟในหน้าหยุดเกม",
+  "version": "18.3",
+  "releaseNotes": "V18.3: คืนโมเดลเดิมให้ Titan Cinema Man, Titan TV Man MK-II ใช้โมเดล Upgraded TV Man จริง, สกิลแยกหัวมีหัวทีวีสำเนา 3 หัวลอยรอบตัว (หัวบนตัวไม่หาย)",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -43,12 +43,17 @@
       "sha256": "f3fb35aff81eb7afc3bf54b04a5dd90ac6f302aa40ccc80c3ac4b0b136dc0cde"
     },
     {
+      "id": "release-v183",
+      "url": "patches/release-v183.mjs",
+      "sha256": "025ef66fcf202b6a10e1e043423aa15bd24b5d56e47031ce2647a51e12ddfd29"
+    },
+    {
       "id": "full-game-updater-v1",
       "url": "full-game-updater.mjs",
       "sha256": "fd15d2f69dde48912dff32217a1fb0b628ac16f06f67546db98a634ef7d42523"
     }
   ],
-  "gameVersion": "18.2",
+  "gameVersion": "18.3",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "ded4d0adac2f790eaa2bbd7037d8588ca2af912fbec7a0936c7273f32fb135bb"
+  "gameSha256": "9fb5cae4e1704a1db0b1712048b1064cccb3caa331a41f6604fcc894c2dedcc2"
 }

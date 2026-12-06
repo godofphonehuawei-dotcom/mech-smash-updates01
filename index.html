@@ -1236,7 +1236,7 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='18.2';
+window.MECH_SMASH_APP_VERSION='18.3';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
@@ -1933,7 +1933,7 @@ function procBase(c){const T=TH(),g=new T.Group(),id=c.id,K=sbKit(T,g),{B,Cy,Sp,
 function addMk(g,T,k){g.updateMatrixWorld(true);const mkr=(par,nm,x,y,z)=>{const o=new T.Group();o.name='rig_'+nm;o.position.set(x,y,z);par.add(o);return o};
  for(const s of[-1,1]){const j=g.getObjectByName('rig_'+(s<0?'armL':'armR'));if(j){const bb=new T.Box3().setFromObject(j),lp=j.worldToLocal(new T.Vector3(0,bb.min.y+.35,bb.max.z));mkr(j,s<0?'muzzleL':'muzzleR',0,lp.y,Math.max(.4,lp.z))}}
  mkr(g,'core',0,2.3,.5);mkr(g,'shL',-1.3,3.15,.1);mkr(g,'shR',1.3,3.15,.1)}
-function proc(c){if(c.id==='xtv'&&window.__evoTVGame){try{const g=window.__evoTVGame();if(g)return g}catch(e){console.warn('[xtv evo model]',e)}}if(c.g==="SSS"||c.id==="tcam")return procSSS(c);const g=procBase(c);try{addMk(g,TH(),c.k)}catch(e){}return g}
+function proc(c){if(c.id==='xmk2'&&window.__evoTVGame){try{const g=window.__evoTVGame();if(g)return g}catch(e){console.warn('[xtv evo model]',e)}}if(c.g==="SSS"||c.id==="tcam")return procSSS(c);const g=procBase(c);try{addMk(g,TH(),c.k)}catch(e){}return g}
 try{window.SKIBIDI.proc=proc}catch(e){}
 window.__skBox=function(o,T){const b=new T.Box3();o.updateMatrixWorld(true);o.traverse(q=>{if(q.isSprite||q.isLine||q.isPoints||!q.isMesh||!q.geometry)return;if(!q.geometry.boundingBox)q.geometry.computeBoundingBox();b.union(q.geometry.boundingBox.clone().applyMatrix4(q.matrixWorld))});return b};
 async function model(c){if(cache[c.id])return cache[c.id];if(pendingModels[c.id])return pendingModels[c.id];pendingModels[c.id]=(async()=>{const T=TH();let o=null;
@@ -1944,7 +1944,8 @@ function stage(r){const T=TH();const sc=new T.Scene();sc.add(new T.HemisphereLig
 async function thumb(c){if(thumbs[c.id])return thumbs[c.id];try{const T=TH();if(!TR){TR=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});TR.setSize(220,280);TR.outputEncoding=T.sRGBEncoding;const s=stage(TR);SC=s.sc;CM=s.cm}
  const m=await model(c);m.rotation.y=-.5;SC.add(m);TR.render(SC,CM);SC.remove(m);m.rotation.y=0;return thumbs[c.id]=TR.domElement.toDataURL()}catch(e){return''}}
 // Render the actual Skibidi GLB in the playable scene, not only in the event preview.
-const SK_MAIN_IDS=['cam','spk','tvm','lsp','lcg','tcam','tspk','ttv','xspk','xcam','xtv'];
+const SK_MAIN_IDS=['cam','spk','tvm','lsp','lcg','tcam','tspk','ttv','xspk','xcam','xtv','xmk2'];/* index 11 -> tier 36 = Titan TV Man MK-II (EVO) */
+BY.xmk2={id:'xmk2',g:'SSS',th:'Titan TV Man MK-II',rt:0,k:'tv',s:2.8};
 let mainVisualToken=0;
 // Height in world units per character: SK_BASE_H * (.75 + .3*s). Tweak here.
 // ความสูงตัวละครในเกม (หน่วย world) แยกตามเกรด แก้เลขตรงนี้ถ้าอยากให้เล็ก/ใหญ่ขึ้น
@@ -3030,10 +3031,10 @@ function buildTV(G){const K=G?1:KS,root=new T.Group();root.name='tvx_root';
    const o=TL.on?1:0,sc=x.sc*TL.rng,Q=x.L;Q.core.intensity=o*TL.core*pu;Q.core.distance=9*sc;Q.blade.intensity=o*TL.blade*fk;Q.blade.distance=8*sc;Q.rimP.intensity=o*TL.rimP;Q.rimP.distance=14*sc;Q.rimB.intensity=o*TL.rimB;Q.rimB.distance=14*sc}}}
  return{root,update}}
 window.__evoTVGame=()=>buildTV(true).root;
-/* pause-menu light panel for Titan Cinema Man (index 35) */
+/* pause-menu light panel for Titan TV Man MK-II (tier 36) */
 (function(){let pl=null;setInterval(()=>{try{const L=document.getElementById('pauseLayer');if(!L||!window.__tvLightPanel)return;
  if(!pl){pl=window.__tvLightPanel();pl.style.display='none';L.appendChild(pl)}
- const show=getComputedStyle(L).display!=='none'&&typeof TI!=='undefined'&&TI===35;pl.style.display=show?'block':'none';if(!show)pl.open=false}catch(e){}},600)})();
+ const show=getComputedStyle(L).display!=='none'&&typeof TI!=='undefined'&&TI===36;pl.style.display=show?'block':'none';if(!show)pl.open=false}catch(e){}},600)})();
 
 /* ---- Speaker / Cameraman upgrade: in-game models normalised to the same SSS height ---- */
 function buildGeneric(i){const root=new T.Group(),K=KS;
@@ -3043,7 +3044,7 @@ function buildGeneric(i){const root=new T.Group(),K=KS;
  const pl=new T.PointLight(0xb050ff,2,10*K);pl.position.set(0,4.6*K,2*K);root.add(pl);
  const m=getModel(i);const bb=new T.Box3().setFromObject(m),sz=bb.getSize(new T.Vector3()),c=bb.getCenter(new T.Vector3());const s=HS/sz.y;m.scale.setScalar(s);m.position.set(-c.x*s,-bb.min.y*s,-c.z*s);root.add(m);
  return{root,update(){}}}
-const NAMES=['Titan Cinema Man (Titan TV Man Upgraded MK-II)'],TABS=['📺 TV Man'];/* EVO = Upgrade Titan TV Man only for now */
+const NAMES=['Titan TV Man Upgraded MK-II'],TABS=['📺 TV Man'];/* EVO = Upgrade Titan TV Man only for now */
 function getModel(i){const K=window.SKIBIDI,c=K&&K.chars&&K.chars.find(x=>x.id===(i===1?'xspk':'xcam'));if(!K||!K.proc||!c)throw new Error('model unavailable');return K.proc(c)}
 let V=null;
 function open(){if(V)return;
@@ -3252,9 +3253,14 @@ const _mm=mkMech;mkMech=function(i){const m=_mm.apply(this,arguments);if(i===NI)
  const bl=new T.Mesh(new T.BoxGeometry(.22,3.4,.5),M(0xff7aff));bl.position.set(0,-1.4,.3);(m.armR||g).add(bl);m.__core=core;addBones(m)}catch(e){console.error(e)}}return m};
 /* ---- head separation: 3 heads x 700 HP, 25s cooldown, damage x1.6/x1.3/x0.8 by heads left ---- */
 const sep={on:0,hp:[0,0,0],cd:25,ms:[]},MUL=[0,.8,1.3,1.6],n3=()=>sep.hp.filter(h=>h>0).length;
-const clr=()=>{sep.ms.forEach(x=>S.remove(x));sep.ms=[];sep.on=0};
+const clr=()=>{sep.ms.forEach(x=>S.remove(x));sep.ms=[];sep.on=0;if(sep.hd){sep.hd.visible=true;sep.hd=null}};
+/* real head separation: detach the model's own rig_head (CRT screen, headphones...) and orbit it; 2 smaller copies */
+const realHead=i=>{const hd=mech&&mech.skv&&mech.skv.rig&&mech.skv.rig.head;
+ if(!hd){const g=new T.Group();g.add(new T.Mesh(new T.BoxGeometry(i?1.1:1.8,i?.9:1.4,.5),new T.MeshBasicMaterial({color:0x201030})));const sc=new T.Mesh(new T.PlaneGeometry(i?.9:1.5,i?.7:1.1),new T.MeshBasicMaterial({color:0xff2a3a}));sc.position.z=.27;g.add(sc);S.add(g);return g}
+ const ws=hd.getWorldScale(new T.Vector3()).x,c=hd.clone(true);c.position.set(0,0,0);c.quaternion.identity();c.scale.setScalar(ws*.5);c.visible=true;hd.visible=true;/* body keeps its own head; 3 small TV-head copies orbit */
+ const g=new T.Group();g.add(c);S.add(g);return g};
 function sepOn(){if(!inG())return;if(sep.on){sepOff();return}if(sep.cd>0){toast('แยกหัวได้ใน '+Math.ceil(sep.cd)+' วิ');return}
- clr();sep.on=1;sep.hp=[700,700,700];for(let i=0;i<3;i++){const g=new T.Group();g.add(new T.Mesh(new T.BoxGeometry(i?1.1:1.8,i?.9:1.4,.5),new T.MeshBasicMaterial({color:0x201030})));const sc=new T.Mesh(new T.PlaneGeometry(i?.9:1.5,i?.7:1.1),new T.MeshBasicMaterial({color:0xff2a3a}));sc.position.z=.27;g.add(sc);S.add(g);sep.ms.push(g)}sfx(900,.5,.18,'square');say('HEAD SEPARATION','หัวทั้ง 3 ลอยแยกตัว (700 HP ต่อหัว)')}
+ clr();sep.on=1;sep.hp=[700,700,700];for(let i=0;i<3;i++)sep.ms.push(realHead(i));sfx(900,.5,.18,'square');say('HEAD SEPARATION','หัวทั้ง 3 ลอยแยกตัว (700 HP ต่อหัว)')}
 function sepOff(){clr();sep.cd=25;sfx(400,.4,.18,'square');say('HEADS RETURN','กลับเข้าร่าง · คูลดาวน์ 25 วิ')}
 const _st=start;start=function(){clr();sep.cd=25;return _st.apply(this,arguments)};
 const _hu=hurt;hurt=function(d){if(sep.on&&TI===NI){const al=[0,1,2].filter(i=>sep.hp[i]>0);if(al.length){const s=d*.5/al.length;al.forEach(i=>{sep.hp[i]-=s;if(sep.hp[i]<=0){sep.hp[i]=0;sep.ms[i].visible=false}});d*=.5;if(!n3())sepOff()}}return _hu.apply(this,[d].concat([].slice.call(arguments,1)))};
