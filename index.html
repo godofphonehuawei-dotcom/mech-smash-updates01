@@ -1219,7 +1219,7 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='1.6.2';
+window.MECH_SMASH_APP_VERSION='1.7';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
@@ -1537,7 +1537,7 @@ setInterval(fill,1500);setTimeout(fill,800);
  }
  function paint(){
   const on=navigator.onLine!==false;
-  $q('msVerT').textContent='Version: '+curVer();
+  $q('msVerT').textContent='Version: '+(/^\d/.test(curVer())?'V':'')+curVer();
   $q('msNetT').textContent=on?'Online':'Offline';
   $q('msVer').classList.toggle('off',!on);
  }
@@ -1572,7 +1572,7 @@ setInterval(fill,1500);setTimeout(fill,800);
   }catch(e){say('ตรวจสอบอัปเดตไม่สำเร็จ')}
   busy=false;
  });
- btn('msAbt',()=>{$q('msAbV').textContent='Version '+curVer();$q('msAbN').textContent=navigator.onLine!==false?'สถานะ: Online':'สถานะ: Offline';$q('msAbout').classList.add('on')});
+ btn('msAbt',()=>{$q('msAbV').textContent='Version '+(/^\d/.test(curVer())?'V':'')+curVer();$q('msAbN').textContent=navigator.onLine!==false?'สถานะ: Online':'สถานะ: Offline';$q('msAbout').classList.add('on')});
 
  /* after login / logout the page reloads: skip the title tap */
  try{if(localStorage.getItem('ms_skip_splash')){localStorage.removeItem('ms_skip_splash');addEventListener('load',()=>enter())}}catch(e){}
