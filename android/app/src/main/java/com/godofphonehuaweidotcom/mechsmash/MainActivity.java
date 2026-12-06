@@ -23,7 +23,7 @@ import java.security.MessageDigest;
 public class MainActivity extends Activity {
     private static final String BASE_URL = "https://godofphonehuawei-dotcom.github.io/mech-smash-updates01/";
     private static final String MANIFEST_URL = "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json";
-    private static final String ASSET_VERSION = "1.5.3.x23";
+    private static final String ASSET_VERSION = "1.5.3.x24";
     private WebView webView;
     private TextView status;
     private Button updateButton;
@@ -74,8 +74,6 @@ public class MainActivity extends Activity {
         gameFile = new File(getFilesDir(), "game/index.html");
         try {
             if (!gameFile.exists()) copyBundledGame();
-            // Read the actual version embedded in the installed HTML.
-            // A hard-coded x19 fallback can incorrectly hide updates on older installs.
             installedVersion = detectGameVersion(readGame());
             getPreferences(MODE_PRIVATE).edit().putString("game_version", installedVersion).apply();
             loadInstalledGame();
@@ -179,7 +177,6 @@ public class MainActivity extends Activity {
         if (backup.exists()) backup.delete();
     }
 
-    // Compare each numeric token separately: x18.9 is older than x19, not 189.
     private int compareVersion(String a, String b) {
         java.util.regex.Matcher mx = java.util.regex.Pattern.compile("\\d+").matcher(a == null ? "" : a);
         java.util.regex.Matcher my = java.util.regex.Pattern.compile("\\d+").matcher(b == null ? "" : b);
@@ -208,8 +205,6 @@ public class MainActivity extends Activity {
                 String hash = m.optString("gameSha256", "");
                 if (remote.isEmpty() || url.isEmpty() || hash.isEmpty())
                     throw new IOException("Manifest ยังไม่มีข้อมูลไฟล์เกมครบ");
-                // Check the installed HTML itself as well as its version.
-                // This catches changed game files even when gameVersion was not bumped.
                 installedVersion = detectGameVersion(readGame());
                 boolean newerVersion = compareVersion(remote, installedVersion) > 0;
                 boolean sameVersion = compareVersion(remote, installedVersion) == 0;
