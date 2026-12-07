@@ -367,7 +367,7 @@ SKIBIDI_ROSTER.forEach((a,k)=>{
  TIERS.push(tier);WP.push(Object.assign({},WP[kit]));
 });
 // SSS basic attack damage multipliers: Speaker 4, Cameraman 3, Cinema 2.5.
-WP[33].dmg=4;WP[34].dmg=3;WP[35].dmg=2.5;
+WP[33].dmg=4;WP[34].dmg=2.3275;WP[35].dmg=2.7176; /* v19.9.4: basic attack kept in the same 1 : 1.6 : 2.24 ratio (d x dmg) */
 
 const tor=(p,r,t,c,x,y,z)=>{const m=new T.Mesh(new T.TorusGeometry(r,t,8,20),M(c,c));m.position.set(x,y,z);p.add(m);return m};
 const rz=(m,a)=>{m.rotation.z=a;return m},rx=(m,a)=>{m.rotation.x=a;return m};
@@ -1236,11 +1236,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='19.9.3';
+window.MECH_SMASH_APP_VERSION='19.9.5';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='19.9.3';
+ const BASE_VERSION='19.9.4';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -2719,7 +2719,8 @@ SX[29]={
 const fz=sec=>{L(0,()=>{window.SKFZ=1});for(let k=0;k*.25<sec;k++)L(k*.25,()=>{for(const e of alive())e.stun=Math.max(e.stun||0,.5)});L(sec+.15,()=>{window.SKFZ=0})};
 const FZ={33:{u1:3.6,u2:3.8},34:{u1:4.6,u2:4.4},35:{u1:4.2,u2:4.2}};
 for(const i in FZ)for(const k in FZ[i]){const o=SX[i][k],dur=FZ[i][k];SX[i][k]=function(){const r=o.apply(this,arguments);fz(dur);return r}}
-for(const i of[33,34,35]){TIERS[i].d=TIERS[i].bd=4.3}
+/* v19.9.4 SSS rework: total skill damage (skills1-3 + ults1-2, one cast each) -> Speaker 1.0x, Cameraman 1.6x Speaker, Cinema 1.4x Cameraman */
+{const SSS_D={33:4.3,34:11.824,35:14.177};for(const i of[33,34,35]){TIERS[i].d=TIERS[i].bd=SSS_D[i]}}
 /* ---- SSS skin v1: emissive paint, ground rings, embers, core glow, cast burst ---- */
 let AU=null,sa=0,cg=0;
 function cast(id,k){const c=({33:0xe81e2e,34:0x1a7dff,35:0xc4002e})[id],p=ch(),u=k[0]==='u';flare(p.x,p.y,p.z,u?26:16,c,.3);flare(p.x,p.y,p.z,u?12:7,CCs(),.2);wave(p.x,p.y,p.z,u?14:9,c,.5,true);wave(P.x,.3,P.z,u?16:10,c,.5);spark(P.x,p.y,P.z,c,u?18:10,u?20:12);if(u)for(let i=1;i<4;i++)L(i*.25,()=>{const q=ch();flare(q.x,q.y,q.z,18,c,.25);wave(P.x,.3,P.z,12+i*4,c,.5)})}
@@ -2899,8 +2900,8 @@ doAtk=function(){
 /* EVO preview: separate model viewer only (no gameplay hooks, nothing else touched) */
 (function(){
 const T=window.THREE;if(!T)return;
-/* ===== EVO viewer: size standard = SSS grade height 4.8 (SK_GRADE_H.SSS, the largest in Mech Smash) ===== */
-const HS=4.8,H0=8.65,KS=HS/H0; /* H0 = UTTV native height (tallest shoulder blade tip) */
+/* ===== EVO viewer: ULTIMATE height 6.8 (v19.9.4; the largest playable in Mech Smash) ===== */
+const HS=6.8,H0=8.65,KS=HS/H0; /* H0 = UTTV native height (tallest shoulder blade tip) */
 /* ---- UTTV: exact port of Titan_TV_Man___Upgraded.html (model + stage + animation) ---- */
 
 /* ---- Titan TV Man lighting settings (shared by EVO viewer + in-game) ---- */
@@ -3071,7 +3072,7 @@ function open(){if(V)return;
  const ab=mkb('หมุนเอง',()=>{auto=!auto;on(ab,auto)});ctl.appendChild(ab);on(vb[0],1);on(ab,1);
  pw.querySelector('input').oninput=e=>power=e.target.value/100;
  const btns=TABS.map((t,i)=>{const b=mkb(t,()=>show(i));tabs.appendChild(b);return b});
- function show(i){btns.forEach((b,n)=>on(b,n===i));nm.textContent=NAMES[i]+' · ขนาด '+HS+' (SSS)';if(cur){scene.remove(cur.root);cur=null}
+ function show(i){btns.forEach((b,n)=>on(b,n===i));nm.textContent=NAMES[i]+' · ขนาด '+HS+' (ULTIMATE)';if(cur){scene.remove(cur.root);cur=null}
   try{cur=i===0?buildTV():buildGeneric(i);scene.add(cur.root);scene.fog=new T.FogExp2(0x07060c,.03/KS)}
   catch(e){console.error('[EVO model]',e);nm.textContent=NAMES[i]+' — โหลดโมเดลไม่ได้'}}
  show(0);
@@ -3136,10 +3137,10 @@ if(secretCodeButton&&secretCodeInput)secretCodeButton.addEventListener('click',f
  }
 },true);
 const IT=[['salt','เกลือ',55,'#999','🧂'],['h','หัวทีวี',23,'#9fe8ff','📺'],['j','แจ็คแพ็ค',10,'#9fe8ff','🚀'],['g','ดาวเทา',5,'#cfd6e0','⭐'],['sw','ดาบอีโว',3,'#ffb830','🗡️'],['bt','เข็มขัด',2.5,'#ffb830','🥋'],['co','แกนกลาง',1,'#ff8a1a','🔮'],['rb','ดาวรุ้ง',.5,'#ff4dff','🌈']];
-const NI=TIERS.length,SM=[1,1.25,1.5,2];
-TIERS.push({r:7,m:'UTTV',n:'Evo UTTV',c:'#b050ff',W:0xe8d8ff,R:0x8a3fd6,D:0x1a1030,G:0xb050ff,hp:6000,d:1,bd:1,s:10,kit:9,ev:1,skibidi:1,swordL:1});
+const NI=TIERS.length,SM=[1,1.25,1.5,2],UK=5/16; /* v19.9.5: UTTV all damage x5/16 so ult2 total (skill hits + real bomb, normal form, 3 stars) = 5,000; head-split multipliers still stack on top */
+TIERS.push({r:7,m:'UTTV',n:'Skibidi ULTIMATE',c:'#b050ff',W:0xe8d8ff,R:0x8a3fd6,D:0x1a1030,G:0xb050ff,hp:6000,d:1,bd:1,s:10,kit:9,ev:1,skibidi:1,swordL:1});
 WP.push(Object.assign({},WP[9],{w:'Purple Blade',sk:'Red Screen',cd:10,s2:'Warp Slash',cd2:7,cd3:15,u:'No Signal',dmg:6,r:5.5,col:0xb050ff}));
-const applyStar=()=>{const m=SM[Math.min(3,G.st)],q=TIERS[NI];q.hp=6000*m;q.d=m;q.bd=m};applyStar();
+const applyStar=()=>{const m=SM[Math.min(3,G.st)],q=TIERS[NI];q.hp=6000*m;q.d=m*UK;q.bd=m*UK};applyStar();
 const own=()=>{const v=G.ev?1:0;if((S2.own[NI]?1:0)!==v){S2.own[NI]=v;if(!v&&selT===NI)selT=0;try{sv()}catch(e){}}};own();setInterval(own,1500);
 /* ---- skills (damage excludes multipliers; d = star multiplier) ---- */
 const alive=()=>E.filter(e=>!e.dead&&!e.thrown);
@@ -3442,7 +3443,7 @@ const rift=(x,z,t0)=>{const mk=()=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),
 const U2r=X.u2;X.u2=function(d){const t=big(),r=U2r.apply(this,arguments);if(!sep.on&&t)rift(t.g.position.x,t.g.position.z,2.9);return r};
 /* v19.1: fix ult error, left-hand sword slash, all-purple skills, damage x3 */
 GD[NI]=[3.8,3.6];GT[NI]=[['NO SIGNAL','สัญญาณดับสูญ'],['CRIMSON OVERRIDE','ยึดครองคลื่นสีเลือด']];
-WP[NI].dmg=14;
+WP[NI].dmg=14*11/5; /* keeps basic attack unchanged after d x5/11 */
 {const _ba=beamAt;beamAt=function(x,y,z,a,len,c){if(TI!==NI)return _ba.apply(this,arguments);if(c===0xffffff)c=0xd9b0ff;
  for(const w of[[.6,c,.22],[.26,c,.9],[.09,0xe6ccff,1]]){const m=new T.Mesh(geo(w[0],w[0],len),new T.MeshBasicMaterial({color:w[1],transparent:true,opacity:w[2],blending:AD2,depthWrite:false}));m.position.set(x+Math.sin(a)*len/2,y,z+Math.cos(a)*len/2);m.rotation.y=a;S.add(m);FX.push({m,beam:1,l:.18,L:.18})}}}
 try{const _fl=flash;flash=function(c,a){if(TI===NI&&/^#f{3}(f{3})?$/i.test(c))c='#c8a0ff';return _fl.call(this,c,a)}}catch(e){}
@@ -3459,7 +3460,7 @@ const fxs=k=>{dark(1.5);try{HS=Math.max(HS,.14)}catch(e){}shake=Math.max(shake,1
 ['u1','u2'].forEach(k=>{const f0=X[k];X[k]=function(d){bolts(16,.3,.18,34);try{HS=Math.max(HS,.2)}catch(e){}return f0.call(X,d)}});
 /* ===== UTTV v1.0 (v19.8: ult1 = rift pierces Earth, 10s / ult2 = giant TV, 10s + real bomb) ult cinematics in a separate black scene + flat bonus damage + height fit ===== */
 {
-const BON={u1:1000,u2:5000},DUR={u1:10,u2:10.6},HIT={u1:9.2,u2:10};
+const BON={u1:1000*5/16,u2:5000*5/16},DUR={u1:10,u2:10.6},HIT={u1:9.2,u2:10};
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sg=(t,a,b)=>cl((t-a)/(b-a),0,1),es=u=>u*u*(3-2*u),rn=(a,b)=>a+Math.random()*(b-a);
 const cv=document.createElement('canvas');cv.id='uttvCine';cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483000;pointer-events:none;display:none';document.body.appendChild(cv);
 const c=cv.getContext('2d');
@@ -3560,7 +3561,7 @@ function d2(t){
   if(fa>0){c.fillStyle='rgba(255,230,230,'+(fa*.9)+')';c.fillRect(0,0,W,H)}
   for(const s of[-1,1]){const L=Rr*1.3*e1;for(const b of[[22*(1-u),'rgba(255,32,48,'+(1-u)+')'],[5,'rgba(255,255,255,'+(1-u)+')']]){c.strokeStyle=b[1];c.lineWidth=Math.max(1,b[0]);c.beginPath();c.moveTo(m-Math.cos(s*.6)*L,n+Math.sin(s*.6)*L);c.lineTo(m+Math.cos(s*.6)*L,n-Math.sin(s*.6)*L);c.stroke()}}
   for(let i=0;i<3;i++){const r=e1*Rr*(1.1-i*.25),a2=(1-u)*(1-i*.2);if(r<=0||a2<=0)continue;c.strokeStyle=(i%2?'rgba(176,80,255,':'rgba(255,32,48,')+a2+')';c.lineWidth=Math.max(1,40*(1-u));c.beginPath();c.arc(m,n,r,0,6.2832);c.stroke()}
-  c.globalCompositeOperation='source-over';txt('+5,000',m,n-H*.2-e1*20,H*.08,'#ff8090',1-sg(t,5.8,6))}
+  c.globalCompositeOperation='source-over';txt('+1,563',m,n-H*.2-e1*20,H*.08,'#ff8090',1-sg(t,5.8,6))}
  c.restore()}
 
 
@@ -3665,7 +3666,7 @@ function e1scene(t){
   for(let i=0;i<3;i++){const r1=re*(eb*9-i*1.2);if(r1>0){c.strokeStyle=i%2?'rgba(255,255,255,.85)':'rgba(176,80,255,.9)';c.lineWidth=Math.max(2,14-i*4);c.beginPath();c.arc(m,n,r1,0,6.2832);c.stroke()}}
  }
  c.restore();
- if(t>=9.2){c.fillStyle='rgba(255,245,255,'+(sg(t,9.2,9.32)*(1-sg(t,9.55,10)))+')';c.fillRect(0,0,W,H);txt('+1,000',m,n-H*.2,H*.08,'#8a3fff',1-sg(t,9.6,10))}
+ if(t>=9.2){c.fillStyle='rgba(255,245,255,'+(sg(t,9.2,9.32)*(1-sg(t,9.55,10)))+')';c.fillRect(0,0,W,H);txt('+313',m,n-H*.2,H*.08,'#8a3fff',1-sg(t,9.6,10))}
 }
 
 /* ---------- ULT 2 (new): giant TV head broadcast -> black hole -> purple blast -> Earth shatters (11s) ---------- */
@@ -3821,10 +3822,10 @@ function start(k,force){if(R)return;if(!force&&!alv().length)return;
 ['u1','u2'].forEach(k=>{const f0=X[k];X[k]=function(){const r=f0.apply(this,arguments);try{if(TI===NI)start(k,k==='u1')}catch(e){console.error('[UTTV ult]',e)}return r}});
 window.UTTV_CINE={play:k=>start(k,true)};
 
-/* ---------- height: match Crimson Typhoon ---------- */
+/* ---------- height: ULTIMATE = 6.8 units (v19.9.4; was 5 = Crimson Typhoon) ---------- */
 {let ch=0;const ho=o=>{o.updateMatrixWorld(true);const b=new T.Box3(),tb=new T.Box3();o.traverseVisible(q=>{if(q.isMesh&&q.geometry){if(!q.geometry.boundingBox)q.geometry.computeBoundingBox();tb.copy(q.geometry.boundingBox).applyMatrix4(q.matrixWorld);b.union(tb)}});return b.max.y-b.min.y};
  setInterval(()=>{try{if(TI!==NI||!mech||!mech.g||mech.__uttvH||!mech.skv||!mech.skv.pivot)return;
-  if(!ch)ch=5;
+  if(!ch)ch=6.8;
   const hp=ho(mech.skv.pivot);if(!(hp>0)||!(ch>0))return;mech.skv.pivot.scale.multiplyScalar(ch/hp);mech.__uttvH=1}catch(e){console.warn('[UTTV height]',e)}},250)}
 }
 
