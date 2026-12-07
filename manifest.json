@@ -150,7 +150,7 @@
     {
       "id": "release-v2004",
       "url": "patches/release-v2004.mjs",
-      "sha256": "bfe6e25e0c6dd66adeab666cb5cb4664bde3396cd3a94edf182dc668df409526"
+      "sha256": "ca77d9f628896b5e7011084e5d25254dc28ea01ffff5d11db3e23573f71568b3"
     }
   ],
   "gameVersion": "20.0.3",
