@@ -1,6 +1,6 @@
 {
-  "version": "20.0.3",
-  "releaseNotes": "ปรับสมดุลดาเมจ Titan Camera Man: Saw = 0.8× SSS อ่อนสุด · Toxic = 1.2× SSS อันดับ 2 · Astro = 1.2× ตัวที่แรงสุดในเกม (ทุกท่า · ไม่นับดาว/โรงซ่อม)",
+  "version": "20.0.4",
+  "releaseNotes": "แก้บัคเมนูเลือกโหมด: ปรับค่าแนะนำตัวละครที่อ้างอิง TIERS เกินขอบเขต (EVO และ ASTRO) พร้อมตรวจสอบค่า rec ของทุกโหมด",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -146,6 +146,11 @@
       "id": "release-v2003",
       "url": "patches/release-v2003.mjs",
       "sha256": "edd64eb03cb62251320a0841839f99402f2686d4c2d7193138e9a8680cadc083"
+    },
+    {
+      "id": "release-v2004",
+      "url": "patches/release-v2004.mjs",
+      "sha256": "bfe6e25e0c6dd66adeab666cb5cb4664bde3396cd3a94edf182dc668df409526"
     }
   ],
   "gameVersion": "20.0.3",
