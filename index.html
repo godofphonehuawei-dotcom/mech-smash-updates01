@@ -539,7 +539,7 @@ function togglePause(force){if(over)return;paused=force===undefined?!paused:!!fo
 function start(i){try{clr()}catch(e){console.warn(e)}$('over').style.display='none';paused=false;$('pauseLayer').style.display='none';$('pauseBtn').style.display='block';for(const e of E)S.remove(e.g);for(const d of D)S.remove(d.m);E=[];D=[];setMech(i);const q=TIERS[i],upg=S2.upgrades[i]||{},maxHp=Math.round(q.hp*Math.pow(1.22,upg.hp||0));Object.assign(P,{x:0,z:0,hp:maxHp,max:maxHp,lives:3,scrap:0,wave:0,wt:1,inv:2,skcd:0,od:0,sh:0,spin:0,dash:0,sk2:0,sk3:0,ult:0,rage:0,leap:0,ulc:0,orb:0,thorn:0,storm:0,brt:0,swarm:0,ult2:0,form:0});MET=[];GW=null;gw.visible=false;TM=[];for(const q of PR)S.remove(q.m);PR=[];LK=null;lockOn=false;bL.classList.remove('on');orbM.visible=false;over=false;$('over').style.display='none';const n=$('nm');n.textContent=q.m+' Mech ('+q.n+')';n.style.color=q.c}
 const COST=100,RATE=[44.5,28,14,8.2,3,1,.8,.5];
 function ui(){if(window.DEV){S2.scrap=999999;S2.sand=999999}$('wal').textContent=(S2.name?'👤 '+S2.name+' · ':'')+'Scrap: '+S2.scrap+' · ⏳ ทราย: '+S2.sand;$('md').innerHTML='';
- MODES.forEach((m,i)=>{const b=document.createElement('button');b.className='tb'+(i===selM?' on':'');b.innerHTML=m.n+'<small>แนะนำ '+TIERS[m.rec].n+'</small>';b.onpointerdown=e=>{e.preventDefault();selM=i;ui()};$('md').appendChild(b)});
+ MODES.forEach((m,i)=>{const b=document.createElement('button');b.className='tb'+(i===selM?' on':'');b.innerHTML=m.n+'<small>แนะนำ '+(TIERS[m.rec]||TIERS[0]).n+'</small>';b.onpointerdown=e=>{e.preventDefault();selM=i;ui()};$('md').appendChild(b)});
  $('gm').innerHTML='';[{id:'classic',label:'⚔️ ปกติ',sub:'เล่นตามเวฟ'},{id:'boss',label:'👑 Boss Battle',sub:'10 เวฟ บอสทุกเวฟ · 4000 Scrap'},{id:'endless',mix:0,label:'♾️ Endless',sub:'บอสล้วนทุกเวฟ · +100/เวฟ'},{id:'endless',mix:1,label:'♾️ Endless Mix',sub:'มอน+บอส (บอส 0.7×) · +100/เวฟ'}].forEach(m=>{const b=document.createElement('button');b.className='tb'+(GAME_MODE===m.id&&(m.id!=='endless'||!!window.ENDLESS_MIX===!!m.mix)?' on':'');b.style.borderColor=m.id==='boss'?'#ff704d':m.id==='endless'?'#b58cff':'#7bd45a';b.style.color=m.id==='boss'?'#ff9b80':m.id==='endless'?'#c9a8ff':'#a5f58a';b.innerHTML=m.label+'<small>'+m.sub+'</small>';b.onpointerdown=e=>{e.preventDefault();GAME_MODE=m.id;window.ENDLESS_MIX=m.mix?1:0;ui()};$('gm').appendChild(b)});
  $('pk').innerHTML='';(()=>{
  const GR=[{k:'std',n:'มาตรฐาน',c:'#7dd3ff',f:i=>!TIERS[i].ev},{k:'jg',n:'Jaeger · อีเวนต์',c:'#ff7ad9',f:i=>TIERS[i].ev&&!TIERS[i].skibidi},{k:'sk',n:'🚽 สกิบิดี้',c:'#ffd24d',f:i=>!!TIERS[i].skibidi}];
@@ -704,7 +704,7 @@ $('md').addEventListener('pointerdown',()=>setTimeout(()=>pg('home'),120));
 function clr(){if(DRN)for(const q of DRN)q.g.visible=false;for(const q of TUR)S.remove(q.m);TUR=[];for(const q of FLM)S.remove(q.s);FLM=[];if(DR){S.remove(DR.m);DR=null}for(const q of ZN)S.remove(q.m);ZN=[];LK=null;lockOn=false;rt.style.display='none';lkr.visible=false;bL.classList.remove('on');for(const e of E)S.remove(e.g);E=[];for(const d of D)S.remove(d.m);D=[];for(const q of PR)S.remove(q.m);PR=[];TM=[];MET=[];GW=null;orbM.visible=false;gw.visible=false;shield.visible=false}
 function pg(n){PG=n;paused=false;$('pauseLayer').style.display='none';$('pauseBtn').style.display='none';ov.style.display='flex';ui();if(n==='home'){clr();setMech(selT)}mech.g.visible=true;mech.g.position.set(0,0,0);mech.g.rotation.y=.5;{const ls=innerWidth>innerHeight&&n==='home';C.position.set(8,5,10);C.lookAt(ls?2.7:0,2.5,ls?-2.2:0)}
  ov.dataset.pg=n;for(const el of ov.querySelectorAll('[data-p]'))el.style.display=el.dataset.p.split(' ').includes(n)?'':'none';
- if(n==='home'){go.innerHTML='เริ่มเกม<small>'+MODES[selM].n+' · '+MODES[selM].win+' เวฟ · '+TIERS[selT].n+'</small>';bM.lastChild.textContent=MODES[selM].n+' (แนะนำ '+TIERS[MODES[selM].rec].n+') · รางวัล '+MODES[selM].pay+' Scrap';bI.lastChild.textContent=TIERS[selT].n+' · '+WP[selT].w}
+ if(n==='home'){go.innerHTML='เริ่มเกม<small>'+MODES[selM].n+' · '+MODES[selM].win+' เวฟ · '+TIERS[selT].n+'</small>';bM.lastChild.textContent=MODES[selM].n+' (แนะนำ '+(TIERS[MODES[selM].rec]||TIERS[0]).n+') · รางวัล '+MODES[selM].pay+' Scrap';bI.lastChild.textContent=TIERS[selT].n+' · '+WP[selT].w}
  if(n==='shop')bnr();try{window.__tp&&window.__tp(n)}catch(e){console.error('[topup]',e)}if(n==='ev'){evUI();evStars()}if(n==='save')svUI()}
 function bnr(){const g=$('bg');g.innerHTML='';TIERS.forEach((q,i)=>{if(q.ev)return;const s=q.r>=6,d=document.createElement('div');d.className='cd'+(s?' sec':'');d.style.borderColor=q.c;d.innerHTML=`<img src='${(s?PS[i]:PO[i])||''}'>`+(s?'<b class="q">?</b>':'')+`<div style='color:${q.c}'>${s?'???':q.m}</div><small>${s?'?':q.n+' '+RATE[q.r]+'%'}</small>`;g.appendChild(d)})}
 function showRes(res,fl,rf){const r=$('rs');r.innerHTML='';const w=document.createElement('div');w.id='rg';res.forEach((i,k)=>{const q=TIERS[i],d=document.createElement('div');d.className='cd pop'+(res.length===1?' big':'');d.style.borderColor=q.c;d.style.animationDelay=k*.12+'s';d.innerHTML=`<img src='${PO[i]||''}'><div style='color:${q.c}'>${q.m}</div><small>${fl[k]?'✨ NEW!':'ซ้ำ +40'}</small>`;w.appendChild(d)});r.appendChild(w);if(rf){const p=document.createElement('p');p.textContent='คืน Scrap จากตัวซ้ำ +'+rf;r.appendChild(p)}}
@@ -1236,11 +1236,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='20.0.3';
+window.MECH_SMASH_APP_VERSION='20.0.5';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='20.0.3';
+ const BASE_VERSION='20.0.5';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -3166,7 +3166,7 @@ SX[NI]={
  u2(d){const t=alive().sort((a,b)=>b.mh-a.mh)[0];if(!t)return;const p=t.g.position;cin(3,2.2,'#b050ff','CRIMSON OVERRIDE',[10,2.4,18,6]);P.x=p.x;P.z=p.z+4;TM.push({t:.8,f:()=>{beamAt(p.x,2.8,p.z,0,40,0xb050ff);hit(t,300*d,0,0,2);flash('#b050ff',.6)}});TM.push({t:2,f:()=>{flash('#fff',.9);shake=2;if(!t.dead)hit(t,700*d,0,1,12);aoe(p.x,p.z,12,300*d,25,0xb050ff,1)}})},
  u2n:'CRIMSON OVERRIDE'};
 /* ---- new mode: 5 waves, a boss every wave, wave 5 = all bosses ---- */
-MODES.push({n:'EVO 5 เวฟ 🔥',hp:2.2,sp:1.4,dmg:2.5,k:1.5,r:7,rec:35,win:5,pay:6000,evo5:1});
+MODES.push({n:'EVO 5 เวฟ 🔥',hp:2.2,sp:1.4,dmg:2.5,k:1.5,r:7,rec:13,win:5,pay:6000,evo5:1});
 const BS=[['BERSERKER MUTANT',1000,0,0xff3030,'คลั่งทุบพื้น!'],['CHIEF SCIENTIST MECH',1500,1,0x4ae6ff,'กรงเล็บ 6 อัน + เลเซอร์'],['DETAINER ASTRO',2000,2,0xb56bff,'กรงเล็บจับตัว!'],['JUGGERNAUT ASTRO',2400,0,0xff8a1a,'Shockwave cannon!'],['G-MAN 3.0',2800,1,0x7bd45a,'เลเซอร์ 6 กระบอก!']];
 /* ---- Skibidi-style EVO bosses: toilet body + human head (replaces the plain kaiju look) ---- */
 const SKG={s:new T.SphereGeometry(1,14,10),b:new T.BoxGeometry(1,1,1),c:new T.CylinderGeometry(1,1,1,12),k:new T.ConeGeometry(1,1,8),t:new T.TorusGeometry(1,.2,8,20),r:new T.TorusGeometry(1,.07,8,24),w:new T.SphereGeometry(1,16,10,0,Math.PI*2,Math.PI/2,Math.PI/2)};
@@ -3271,7 +3271,7 @@ function abModel(e,kd){try{
  }catch(er){console.error('[abModel]',er)}}
 
 const AB=[{n:'TITAN SPEAKER MAN INFECTED',hp:2900,i:0,c:0xff2a2a,m:'sp'},{n:'G-MAN 4.0',hp:3300,i:4,c:0xffd21a,m:'gm'},{n:'SCIENTIST TOILET',hp:4200,i:1,c:0x4ae6ff,m:'sc'},{n:'MUTANT SKIBIDI DETAINER',hp:4600,i:2,c:0xb56bff}],ABW={3:0,5:1,7:2,9:3};
-MODES.push({n:'ASTRO 10 เวฟ ⭐',hp:2.4,sp:1.35,dmg:2.6,k:1.5,r:8,rec:40,win:10,pay:0,astro:1});
+MODES.push({n:'ASTRO 10 เวฟ ⭐',hp:2.4,sp:1.35,dmg:2.6,k:1.5,r:8,rec:13,win:10,pay:0,astro:1});
 function mkAB(q,fr){spawn(4);const b=E[E.length-1],B=BS[q.i];b.bossType=B[2];b.bossName=q.n;b.bossReward=0;b.hp=q.hp*(fr||1);b.mh=b.hp;b.bossPhase=0;b.bossColor=q.c;b.dm=(b.dm||1)*[1,1.1,1.2,1.35,1.6][q.i];for(const m of b.parts){m.material.emissive.setHex(q.c);m.material.emissiveIntensity=.25}b.vs=['k',q.i,q.c];q.m?abModel(b,q.m):skiBoss(b,q.i);return b}
 const _nwA=nextWave;nextWave=function(){if(!MD.astro)return _nwA.apply(this,arguments);if(NET.guest&&NET.on)return;const w=++P.wave;P.wt=2.5;
  for(let i=0;i<Math.min(4+w*2,16);i++){spawn(w>=6&&Math.random()<.3?2:w>=3&&Math.random()<.5?1:0);const e=E[E.length-1],c=i%2?0xff8a2a:0x35e0ff;for(const m of e.parts){m.material.emissive.setHex(c);m.material.emissiveIntensity=.3}}
