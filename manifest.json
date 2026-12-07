@@ -1,6 +1,6 @@
 {
-  "version": "19.9.7",
-  "releaseNotes": "ปรับปรุงระบบภายใน",
+  "version": "20.0.3",
+  "releaseNotes": "ปรับสมดุลดาเมจ Titan Camera Man: Saw = 0.8× SSS อ่อนสุด · Toxic = 1.2× SSS อันดับ 2 · Astro = 1.2× ตัวที่แรงสุดในเกม (ทุกท่า · ไม่นับดาว/โรงซ่อม)",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -116,9 +116,39 @@
       "id": "release-v1997",
       "url": "patches/release-v1997.mjs",
       "sha256": "2a3f7c5c3e6715209b436489da890f687f2712e29dd0b842ddaeedb577ec21bd"
+    },
+    {
+      "id": "release-v1998",
+      "url": "patches/release-v1998.mjs",
+      "sha256": "dac7fa1656553de3fd580547610cc1e3437b394fcce532cdbcdb119e4d33f370"
+    },
+    {
+      "id": "release-v1999",
+      "url": "patches/release-v1999.mjs",
+      "sha256": "2751396426225188a2a80f575911916c9191aa7392441b75ccf65fed8ffc0366"
+    },
+    {
+      "id": "release-v20",
+      "url": "patches/release-v20.mjs",
+      "sha256": "51bfb7d51021b0d961a4741e8e2a45fe1ccf2d450c2534e68f6616d11bfb6f57"
+    },
+    {
+      "id": "release-v2001",
+      "url": "patches/release-v2001.mjs",
+      "sha256": "fb092a54e017642cba8853250c3ade609f234e0c4eac806b7b677c4fb17405f5"
+    },
+    {
+      "id": "release-v2002",
+      "url": "patches/release-v2002.mjs",
+      "sha256": "a5041b9c465d76e049c44b4da48bb308b57202edfbbd3fdce15bb0e1287fad5d"
+    },
+    {
+      "id": "release-v2003",
+      "url": "patches/release-v2003.mjs",
+      "sha256": "edd64eb03cb62251320a0841839f99402f2686d4c2d7193138e9a8680cadc083"
     }
   ],
-  "gameVersion": "19.9.7",
+  "gameVersion": "20.0.3",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "bbbdc76c368d217c08f71a6dd026cf328a2522a5d07ae3ccac3931ff4d72adf7"
+  "gameSha256": "149c6a393983cd2c23ee6abcb30241f1b2423e939c5964cd5d6ecd7ae00939b4"
 }
