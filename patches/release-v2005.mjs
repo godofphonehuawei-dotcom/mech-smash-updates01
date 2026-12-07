@@ -1,0 +1,1 @@
+export default function(api){try{console.info('【MECH SMASH】 เวอร์ชัน 20.0.5')}catch(e){}}
