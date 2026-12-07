@@ -1,5 +1,5 @@
 {
-  "version": "19.9.6",
+  "version": "19.9.7",
   "releaseNotes": "ปรับปรุงระบบภายใน",
   "patches": [
     {
@@ -113,7 +113,7 @@
       "sha256": "ee46ccccdda4e8bdec98fa7bb8e81c040c552b4c88419f7bcb811fec4dca8b12"
     }
   ],
-  "gameVersion": "19.9.6",
+  "gameVersion": "19.9.7",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "3f151134f989e0c3a111039c7ed6bd53e845b38e8119a91076a79747dc5b61d5"
+  "gameSha256": "bbbdc76c368d217c08f71a6dd026cf328a2522a5d07ae3ccac3931ff4d72adf7"
 }
