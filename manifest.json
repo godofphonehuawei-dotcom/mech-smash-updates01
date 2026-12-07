@@ -1,6 +1,6 @@
 {
-  "version": "19.8",
-  "releaseNotes": "v19.8: อัลติ 1 UTTV ปรับใหม่ ช่วงวินาที 6.9–10 รอยแยกทะลุออกไปถึงโลก โลกถูกผ่าครึ่งแล้วระเบิด ดาเมจระเบิด 1,000 · อัลติ 2 UTTV ปรับจังหวะเป็นจอยักษ์ใช้หัว UTTV: เตือนภัย/คนวิ่งหนี/สกิบิดี้บิน 3 วิ → หลุมดำดูดทุกอย่าง 2 วิ → ระเบิดม่วง 2 วิ → ซูมออกเห็นโลกแตก 3 วิ → กลับเข้าเกมแล้วปล่อยระเบิดจริงตกลงมาที่เป้าหมาย (ดาเมจ 5,000)",
+  "version": "19.9.3",
+  "releaseNotes": "v19.9.3: Evo UTTV ได้จากอีโวของบัญชีนั้นเท่านั้น บัญชีที่ได้มาฟรีจะถูกริบคืน · รหัสโหมดผู้สร้างผูกกับบัญชี บัญชีที่ไม่ได้ใส่รหัสจะไม่ได้ทรายไม่จำกัด และทรายที่ได้ฟรีถูกริบคืน · (v19.9.2: ความคืบหน้าอีโวผูกกับบัญชี · v19.9.1: โมเดล 3D Astro ในร้านค้าเติม)",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -81,9 +81,29 @@
       "id": "release-v198",
       "url": "patches/release-v198.mjs",
       "sha256": "afce9c6e21b9ecc58a2d332ce995bd45f9c49d6a4e6e16e3c92d934be8914c84"
+    },
+    {
+      "id": "release-v199",
+      "url": "patches/release-v199.mjs",
+      "sha256": "eac991b2b759ab87d8cbbb96c44ae565f15bdd1a0ebcdb9f4c2b589127a3993b"
+    },
+    {
+      "id": "release-v1991",
+      "url": "patches/release-v1991.mjs",
+      "sha256": "52c9665ae00ea63eb7acf9c3414f8bed5a2e9cb67f8f2d08684d1592893fd563"
+    },
+    {
+      "id": "release-v1992",
+      "url": "patches/release-v1992.mjs",
+      "sha256": "f82bae15dc4bd52cf2c95c13c0e674d598527f07fcc05185e40e294ba2c10dcf"
+    },
+    {
+      "id": "release-v1993",
+      "url": "patches/release-v1993.mjs",
+      "sha256": "be0b3a30c65a7b71a42a1e9f8597bf02a7786c64cf8e809212a3264471ab55e4"
     }
   ],
-  "gameVersion": "19.8",
+  "gameVersion": "19.9.3",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "f4f0f520030355fb90035937bd07de23759e7baab2db6b533c9262734d68db2d"
+  "gameSha256": "6deeddea143de78966befd6d4a7e29dcb310dc55060798335eb0fda4d2f76487"
 }
