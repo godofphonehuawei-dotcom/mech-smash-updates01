@@ -1,6 +1,6 @@
 {
-  "version": "20.0.6",
-  "releaseNotes": "แก้คลังไอเทม: ย้ายแท็บไอเทมให้ติดอยู่ในแผงคลังโดยตรง และเรียกแสดงผลทุกครั้งที่เปิดคลัง แก้ปัญหาแท็บโชค x2 ไม่ปรากฏหลังซื้อ",
+  "version": "21.0.1",
+  "releaseNotes": "อัปเดต 21.0.1: โมเดลมินิบอสสร้างใหม่ทั้ง 3 ตัว (G-Man 4.0 / Infected Titan Speakerman / Scientist Toilet) เลิกใช้รูปครอป, Saw/Toxic มีกระดูกขยับจริง, อัลติ Saw ท่ามวย+วิ่ง+ชก, Toxic สกิล 3 ต่อยแล้วเตะ, ท่าเดินขาแกว่งเกินจริง",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -161,6 +161,16 @@
       "id": "release-v2006",
       "url": "patches/release-v2006.mjs",
       "sha256": "8d609ccaeab7a46960faf8b5b8ebc57bd38da24f654a9ec4c7b227c2048ae32d"
+    },
+    {
+      "id": "release-v2100",
+      "url": "patches/release-v2100.mjs",
+      "sha256": "1191337b76b65be35d30c3ca955aaf3bccebca2e3c6bbc4016076bacd50518a4"
+    },
+    {
+      "id": "release-v2101",
+      "url": "patches/release-v2101.mjs",
+      "sha256": "4585aa0db80bacba2c00f699c45272259f451b7dc1e2e1084bc14a7b6c48a8c4"
     }
   ],
   "gameVersion": "20.0.6",
