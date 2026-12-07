@@ -1236,7 +1236,7 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='19.9.5';
+window.MECH_SMASH_APP_VERSION='19.9.6';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
@@ -3112,7 +3112,7 @@ if(secretCodeButton&&secretCodeInput)secretCodeButton.addEventListener('click',f
   try{toast('รับรางวัลแล้ว')}catch(_){}
   return;
  }
- if(code!=='keykeykey-oalgo-oalgo'&&code!=='update-toilet')return;
+ if(code!=='keykeykey-oalgo-oalgo'&&code!=='update-toilet'&&code!=='youaregodjamesyouhandsome')return;
  e.preventDefault();e.stopImmediatePropagation();
  G.redeemed=Array.isArray(G.redeemed)?G.redeemed:[];
  if(G.redeemed.includes(code)){
@@ -3120,7 +3120,16 @@ if(secretCodeButton&&secretCodeInput)secretCodeButton.addEventListener('click',f
   try{toast('โค้ดนี้ใช้ไปแล้ว')}catch(_){}
   return;
  }
- if(code==='keykeykey-oalgo-oalgo'){
+ if(code==='youaregodjamesyouhandsome'){
+  if(!window.SKIBIDI||typeof window.SKIBIDI.add!=='function'){
+   try{toast('ระบบรางวัลยังไม่พร้อม ลองใหม่อีกครั้ง')}catch(_){}
+   return;
+  }
+  window.SKIBIDI.add(300000);
+  G.redeemed.push(code);save();
+  secretCodeInput.value='';
+  try{toast('รับรางวัลแล้ว')}catch(_){}
+ }else if(code==='keykeykey-oalgo-oalgo'){
   G.k=(+G.k||0)+10;
   G.redeemed.push(code);save();
   secretCodeInput.value='';
