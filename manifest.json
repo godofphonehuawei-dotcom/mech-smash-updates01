@@ -1,6 +1,6 @@
 {
-  "version": "21.0.1",
-  "releaseNotes": "อัปเดต 21.0.1: โมเดลมินิบอสสร้างใหม่ทั้ง 3 ตัว (G-Man 4.0 / Infected Titan Speakerman / Scientist Toilet) เลิกใช้รูปครอป, Saw/Toxic มีกระดูกขยับจริง, อัลติ Saw ท่ามวย+วิ่ง+ชก, Toxic สกิล 3 ต่อยแล้วเตะ, ท่าเดินขาแกว่งเกินจริง",
+  "version": "21.0.2",
+  "releaseNotes": "อัปเดต 21.0.2: ตัวหุ่นหมุนหันหาเป้าหมายตลอดตอนใช้สกิล/ยิง และ Saw/Toxic เอนตัวตอนวิ่ง/พุ่ง/ชก",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -171,6 +171,11 @@
       "id": "release-v2101",
       "url": "patches/release-v2101.mjs",
       "sha256": "4585aa0db80bacba2c00f699c45272259f451b7dc1e2e1084bc14a7b6c48a8c4"
+    },
+    {
+      "id": "release-v2102",
+      "url": "patches/release-v2102.mjs",
+      "sha256": "5c97b786771e3f8f543abdd70badd5b824cf019bf9deff5e6d0b3614ff58c9a9"
     }
   ],
   "gameVersion": "20.0.6",

@@ -1236,11 +1236,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='21.0.1';
+window.MECH_SMASH_APP_VERSION='21.0.2';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='21.0.1';
+ const BASE_VERSION='21.0.2';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -4013,7 +4013,7 @@ function make(V){
  /* sparks update */
  spark(g,1.15,4.9,.2,6,0xffb040);
  upd.push((dt)=>{for(const s of SP){s.t+=dt;if(s.t>.6){s.t=0;s.v=[(R()-.5)*2.4,R()*2.2+.6,(R()-.5)*2.4]}const t=s.t;s.m.position.set(s.o[0]+s.v[0]*t,s.o[1]+s.v[1]*t-4*t*t,s.o[2]+s.v[2]*t);s.m.visible=t<.5}});
- {const rs=b=>{b.userData.rest=[b.rotation.x,b.rotation.y,b.rotation.z];return b};g.userData.B={UpLeg_L:rs(LG[0]),UpLeg_R:rs(LG[1]),Arm_R:rs(AU),Arm_L:rs(W.u),ForeArm_R:rs(AF),ForeArm_L:rs(W.f)}}
+ {const rs=b=>{b.userData.rest=[b.rotation.x,b.rotation.y,b.rotation.z];return b};g.userData.B={UpLeg_L:rs(LG[0]),UpLeg_R:rs(LG[1]),Arm_R:rs(AU),Arm_L:rs(W.u),ForeArm_R:rs(AF),ForeArm_L:rs(W.f),Spine:rs(g)}}
  g.userData.upd=(dt,tt)=>upd.forEach(f=>f(dt,tt));return g}
 
 /* ----- Astro Upgraded Titan Cameraman (3D, display only) ----- */
@@ -4676,7 +4676,7 @@ function boomAll(col,dmg,big){const x=P.x,z=P.z;flash('#ffffff',1);pillar(x,z,co
  for(const e of alive())hit(e,dmg*dd(),e.g.position.x-x,e.g.position.z-z,30)}
 /* ---------------- ท่าโจมตีปกติ ---------------- */
 
-/* ===== v21.0.1 rework: bone animation for Titan Cameraman ===== */
+/* ===== v21.0.2 rework: bone animation for Titan Cameraman ===== */
 const A21={m:null,atk:0,dur:1,kind:'',ph:0,lp:null,
  bn(g){const t=g&&g.userData&&g.userData.m;return t&&t.userData&&t.userData.B},
  wp(g,n){try{const B=A21.bn(g),b=B&&B[n];if(!b)return null;g.updateMatrixWorld(true);return b.getWorldPosition(new T.Vector3())}catch(e){return null}},
@@ -4700,6 +4700,7 @@ const A21={m:null,atk:0,dur:1,kind:'',ph:0,lp:null,
   if(B.Hips)B.Hips.position.y=(B.Hips.userData.y0||(B.Hips.userData.y0=B.Hips.position.y))+BOB},
  pose(m,dt){A21.m=m;const B=A21.bn(m.tw);if(!B)return;const p=m.g.position,l=A21.lp;let sp=0;if(l)sp=Math.min(1,Math.hypot(p.x-l.x,p.z-l.z)/Math.max(dt,.001)/9);A21.lp={x:p.x,z:p.z};A21.ph+=dt*(4+sp*8);
   const a=A21.atk>0?Math.min(1,A21.atk*4):0,pg=A21.dur?1-A21.atk/A21.dur:0;A21.atk=Math.max(0,A21.atk-dt);
+  if(a>0&&A21.kind!=='nova'){try{const t=tgt();if(t){const f=angTo({x:P.x,z:P.z},t.g.position);P.face=f;m.g.rotation.y=f}}catch(e){}}
   A21.drive(B,a>0?A21.kind:'walk',a>0?a:1,Math.sin(A21.ph)*.7*sp,sp,dt,A21.ph,pg)},
  cin(g,t,dt,k,pg){const B=A21.bn(g);if(B)A21.drive(B,k||'walk',k&&k!=='idle'?1:0,0,0,dt||.016,t*4,pg)}};
 window.__A21=A21;
