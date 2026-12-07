@@ -1,6 +1,6 @@
 {
-  "version": "20.0.4",
-  "releaseNotes": "แก้บัคเมนูเลือกโหมด: ปรับค่าแนะนำตัวละครที่อ้างอิง TIERS เกินขอบเขต (EVO และ ASTRO) พร้อมตรวจสอบค่า rec ของทุกโหมด",
+  "version": "20.0.5",
+  "releaseNotes": "แก้บัคแนะนำตัวละครในเมนูโหมด EVO และ ASTRO: ปรับ rec ให้ชี้ไปยัง TIERS ที่มีจริง พร้อม fallback ป้องกันเมนูพัง",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -150,10 +150,15 @@
     {
       "id": "release-v2004",
       "url": "patches/release-v2004.mjs",
-      "sha256": "ca77d9f628896b5e7011084e5d25254dc28ea01ffff5d11db3e23573f71568b3"
+      "sha256": "f31e9ec68590a7147dfdb65be4c99c4244fe8820cc8163ce331e948191c8110c"
+    },
+    {
+      "id": "release-v2005",
+      "url": "patches/release-v2005.mjs",
+      "sha256": "cb97bda3bb71660ee5b21e698bdc1fa71bb6dd8208232e323aca152d0e0c8c6c"
     }
   ],
-  "gameVersion": "20.0.3",
+  "gameVersion": "20.0.5",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
-  "gameSha256": "149c6a393983cd2c23ee6abcb30241f1b2423e939c5964cd5d6ecd7ae00939b4"
+  "gameSha256": "1fd225dc7b636c51747c87a2bc6d8f6e1e4d0b1863ff822007b2a2d50c92b4ca"
 }
