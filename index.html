@@ -1236,11 +1236,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='21.3.0';
+window.MECH_SMASH_APP_VERSION='21.3.1';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='21.3.0';
+ const BASE_VERSION='21.3.1';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -4309,7 +4309,7 @@ function invRender(){if(!pk)return;if(iv.parentNode!==pk)pk.prepend(iv);const b0
 window.__msRenderAstroInventory=invRender;
 async function doUp(k){if(busy)return;if(!G.own[k]){tst('ต้องมีตัวนี้ก่อน (สุ่มได้ที่ร้านค้าเติม)');return}if(G.star[k]>=MAX[k]){tst('ดาวเต็มแล้ว');return}if(G.sti[k]<1){tst('ไม่มีดาวสำรอง — ไปสุ่มดาวที่ร้านค้าเติม');return}busy=1;G.sti[k]--;G.star[k]++;save();try{await upAnim(k)}catch(e){console.error(e);document.querySelectorAll('.agv').forEach(x=>x.remove())}busy=0;invRender();refresh()}
 function useLuck(){if(G.lk>0){tst('กำลังใช้โชค x2 อยู่ (เหลือ '+G.lk+' ครั้ง)');return}if(G.itm.luck<1){tst('ไม่มีโชค x2 — ซื้อได้ที่ร้านค้าเติม');return}G.itm.luck--;G.lk=LK;save();refresh();invRender();tst('🍀 ใช้โชค x2 แล้ว! สุ่มได้อีก '+LK+' ครั้ง')}
-iv.onclick=e=>{const b=e.target.closest('button');if(!b||performance.now()-ent<600)return;const a=b.dataset.a;if(a==='tab'){tab2=+b.dataset.t;invRender()}else if(a==='up')doUp(b.dataset.k);else if(a==='luck')useLuck()};
+iv.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.a;if(a==='tab'){tab2=+b.dataset.t;invRender()}else if(a==='up'){doUp(b.dataset.k)}else if(a==='luck'){useLuck()}},true);
 
 /* ---------- สรุปผล / สุ่ม ---------- */
 const summary=(title,cards,foot)=>new Promise(ok=>{const w=document.createElement('div');w.className='agv';w.innerHTML='<h2 style="margin:0">'+title+'</h2><div class="cds">'+cards.join('')+'</div>'+(foot?'<p style="margin:0">'+foot+'</p>':'')+'<button class="nb" id="agx" style="border-color:#aaa;color:#aaa">ปิด</button>';document.body.appendChild(w);$g('agx').onclick=()=>{w.remove();ok()}});
