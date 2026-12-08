@@ -1,6 +1,6 @@
 {
-  "version": "21.3.2",
-  "releaseNotes": "เวอร์ชัน 21.3.2: ซิงก์เลขเวอร์ชันหน้าเริ่มเกมและระบบอัปเดตให้ตรงกัน พร้อมย้ายตัวแสดงเพชรไปมุมซ้ายบน ไม่บังปุ่ม CO-OP",
+  "version": "21.3.3",
+  "releaseNotes": "เวอร์ชัน 21.3.3: แก้ระบบตรวจอัปเดตให้รายงานผลจริง แก้ปุ่มกลับล็อบบี้ไม่ให้รีโหลดเกมซ้ำ และลดการเรียกคำสั่งแตะซ้ำบนมือถือ",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -196,9 +196,14 @@
       "id": "release-v2132",
       "url": "patches/release-v2132.mjs",
       "sha256": "fc7d264e01ce54045118d48f3ae85ba345d35b3fca615221bd76166f286925af"
+    },
+    {
+      "id": "release-v2133",
+      "url": "patches/release-v2133.mjs",
+      "sha256": "24b4a37972fa9963cdf22dab7da91074152a9bb0a516ad135d57b89270e2aa87"
     }
   ],
-  "gameVersion": "21.3.2",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.2-r3",
-  "gameSha256": "771aceb15ba4056234c6b4bd13a3765b55242bc970ee6025e647289bbd1d3dd1"
+  "gameVersion": "21.3.3",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.3-r2",
+  "gameSha256": "8910099ecc67775cc811c4cd014f74c4175cc7aa45379c8f4dbc9b5f22cbf334"
 }
