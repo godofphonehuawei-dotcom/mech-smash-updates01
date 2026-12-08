@@ -1,6 +1,6 @@
 {
-  "version": "21.7.0",
-  "releaseNotes": "เวอร์ชัน 21.7.0: ตู้อีโว Hyper UTS · อีโวและอัปดาวพร้อมอนิเมชั่น · ดันเจี้ยน UTS · แก้จอโล่ง",
+  "version": "21.7.1",
+  "releaseNotes": "เวอร์ชัน 21.7.1: ตู้อีโวแบบแบนเนอร์ มีปุ่ม > ด้านข้าง",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -218,7 +218,7 @@
       "sha256": "f8a0c7b355dd924b1342da8e27056431b54f31544070599acae17374ab01098f"
     }
   ],
-  "gameVersion": "21.7.0",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.7.0-r1",
-  "gameSha256": "8d9d5300de89dd7152803c5b3ae8230a8b55a6b261b8ff6b2341ca8c381a4b7b"
+  "gameVersion": "21.7.1",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.7.1-r1",
+  "gameSha256": "072a254d24e7bf1b722294656aaa148a51dad28dab2622a518d928c49c384f90"
 }

@@ -1239,11 +1239,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='21.7.0';
+window.MECH_SMASH_APP_VERSION='21.7.1';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='21.7.0';
+ const BASE_VERSION='21.7.1';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.4.0-r1',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -3456,7 +3456,7 @@ function open(){if(V)return;
   evp.style.display=i===1?'none':'';if(!hp&&window.__hutsPanel&&evp.parentNode){hp=window.__hutsPanel();evp.parentNode.insertBefore(hp,evp)}if(hp){hp.style.display=i===1?'':'none';if(i===1)hp.draw()}if(lpn)lpn.style.display=i===1?'none':'';
   try{cur=i===0?buildTV():i===1?buildHUTS():buildGeneric(i);scene.add(cur.root);scene.fog=new T.FogExp2(0x07060c,.03/KS);if(i===1){scene.fog=null;scene.background=makeCityBG(W,H)}else scene.background=new T.Color(0x07060c)}
   catch(e){console.error('[EVO model]',e);nm.textContent=NAMES[i]+' — โหลดโมเดลไม่ได้'}}
- show(0);tabs.appendChild(mkb('>',()=>show((vi+1)%TABS.length)));
+ show(0);{const nx=mkb('>',()=>show((vi+1)%TABS.length));nx.style.cssText='position:absolute;right:4px;top:30%;height:30%;width:42px;z-index:4;border:3px solid #7a5200;border-radius:10px;background:linear-gradient(90deg,#c8951f,#f0c850,#b07d12);color:#fff;font:900 32px sans-serif';el.appendChild(nx)}
  const cv=r.domElement,ptr=new Map();let pd=0;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size==2){const[a,b]=[...ptr.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
  cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);
@@ -3749,10 +3749,21 @@ const n0=k=>+G[k]||0,HN=[['hg','🔫 ปืนแขนอีโว',2],['oc','�
 const xs=()=>{const k=window.SKIBIDI;return k&&k.get().own.xspk?(k.get().star.xspk||0):0},hs=()=>Math.min(3,+localStorage.getItem('ms_huts_star')||0),ho=()=>localStorage.getItem('ms_huts_own')==='1';
 const bag=()=>HN.map(n=>n[1]+' '+n0(n[0])+'/'+n[2]).join(' · ')+'<br>⭐ ดาวเทา '+n0('sg')+' · 🌈 ดาวรุ้ง UTS '+n0('hr');
 function hroll(){const x=Math.random()*100;return x<54.5?['salt','🧂 เกลือ']:x<84.5?['sp','🔊 ลำโพง']:x<94.5?['sg','⭐ ดาวเทา']:x<99.5?['hg','🔫 ปืนแขนอีโว']:['hr','🌈 ดาวรุ้ง UTS']}
-function home2(msg){eg.innerHTML='<b style="font-size:20px">🎰 ตู้อีโว Hyper UTS</b><div>🔑 กุญแจ: <b>'+G.k+'</b></div><div style="display:flex;gap:8px"><button id="h0">&lt;</button><button id="h1">สุ่ม 1 (🔑1)</button><button id="h10">สุ่ม 10 (🔑10)</button></div><div style="font-size:12px;text-align:center">เกลือ 54.5% · ลำโพง 30% · ดาวเทา 10% · ปืนแขน 5% · ดาวรุ้ง 0.5%</div><div style="text-align:center">'+(msg||'')+'</div><div style="text-align:center;font-size:14px">'+bag()+'</div><button id="hx">ปิด</button>';
- const q=i=>eg.querySelector('#'+i),go=n=>{if(G.k<n){toast('กุญแจไม่พอ');return}G.k-=n;const out=[];for(let i=0;i<n;i++){const r=hroll();if(r[0]!=='salt')G[r[0]]=n0(r[0])+1;out.push(r[1])}save();home2(out.join(' , '))};
- q('h0').onclick=()=>home();q('h1').onclick=()=>go(1);q('h10').onclick=()=>go(10);q('hx').onclick=()=>eg.style.display='none'}
-const _home=home;home=function(){_home.apply(this,arguments);const b=document.createElement('button');b.textContent='ตู้ถัดไป >';b.onclick=()=>home2();eg.appendChild(b)};
+function banner(i,msg){const huts=i===1,ti=TIERS.findIndex(t=>huts?t.huts:t.m==='UTTV'),img=(typeof PO!=='undefined'&&PO[ti])||'';
+ const info=huts?'เกลือ 54.5% · ลำโพง 30% · ดาวเทา 10% · ปืนแขน 5% · ดาวรุ้ง 0.5%':'เกลือ55% · หัวทีวี23% · แจ็คแพ็ค10% · ดาวเทา5% · ดาบ3% · เข็มขัด2.5% · แกนกลาง1% · ดาวรุ้ง0.5%';
+ const inv=huts?bag():'📺'+n0('h')+' 🚀'+n0('j')+' ⭐'+n0('g')+' 🗡️'+n0('sw')+' 🥋'+n0('bt')+' 🔮'+n0('co')+' 🌈'+n0('rb')+' · ดาวรุ้งอีโว '+n0('er');
+ const btn='flex:1;padding:10px;border-radius:14px;border:3px solid #fff8;color:#fff;font:700 17px sans-serif;';
+ eg.innerHTML='<div style="width:min(94vw,520px);display:flex;flex-direction:column;gap:6px;text-align:center;color:#fff">'
+ +'<div style="display:flex;justify-content:space-between;align-items:center"><b>🔑 '+G.k+'</b><button id="bx">ปิด ✕</button></div>'
+ +'<div style="display:flex;height:min(40vh,240px);border:5px solid #e0a92e;border-radius:14px;overflow:hidden;box-shadow:0 0 22px '+(huts?'#ff2810':'#b050ff')+'">'
+ +'<div style="flex:1;position:relative;background:radial-gradient(circle at 50% 40%,'+(huts?'#ff4a20,#3a0508':'#9a4aff,#120828')+' 75%)">'+(img?'<img src="'+img+'" style="height:100%;max-width:100%;object-fit:contain">':'')
+ +'<b style="position:absolute;left:0;right:0;bottom:4px;font-size:24px;color:#ffe27a;text-shadow:0 2px 0 #000,0 0 10px #000">'+(huts?'HYPER UTS':'UTTV EVO')+'</b></div>'
+ +'<button id="bn" aria-label="ตู้ถัดไป" style="width:46px;flex:none;border:0;border-left:3px solid #7a5200;background:linear-gradient(90deg,#c8951f,#f0c850,#b07d12);color:#fff;font:900 34px sans-serif">&gt;</button></div>'
+ +'<div style="display:flex;gap:10px"><button id="b1" style="'+btn+'background:#e8a800">สุ่ม 1<br>🔑 x1</button><button id="b10" style="'+btn+'background:linear-gradient(90deg,#9a3cff,#ff3c5a)">สุ่ม 10<br>🔑 x10</button></div>'
+ +'<div style="font-size:12px">'+info+'</div><div>'+(msg||'')+'</div><div style="font-size:13px">'+inv+'</div></div>';
+ const q=k=>eg.querySelector('#'+k),go=n=>{if(!huts){pull(n);return}if(G.k<n){toast('กุญแจไม่พอ');return}G.k-=n;const out=[];for(let k=0;k<n;k++){const r=hroll();if(r[0]!=='salt')G[r[0]]=n0(r[0])+1;out.push(r[1])}save();banner(1,out.join(' , '))};
+ q('bn').onclick=()=>banner(1-i);q('b1').onclick=()=>go(1);q('b10').onclick=()=>go(10);q('bx').onclick=()=>eg.style.display='none'}
+home=function(){banner(0)};
 window.__hutsPanel=()=>{const p=document.createElement('div');p.style.cssText='position:relative;z-index:3;width:min(92vw,460px);font-size:13px;color:#ddd;background:#1f0f14;border:1px solid #ff2810;border-radius:12px;padding:8px;text-align:center';
  p.draw=()=>{p.innerHTML=ho()?'<b>✅ Hyper UTS</b> '+'★'.repeat(hs())+'☆'.repeat(3-hs())+'<br><button id="hu">🌈 อัปดาว ('+n0('hr')+')</button>':'<div>Titan Speaker Man Upgrade ★'+xs()+'/5</div>'+bag()+'<br><button id="hg5">⭐ ใช้ดาวเทา</button> <button id="he">🔥 อีโว Hyper UTS</button>';
   const q=i=>p.querySelector('#'+i);
