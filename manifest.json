@@ -1,6 +1,6 @@
 {
-  "version": "21.3.0",
-  "releaseNotes": "อัปเดต 21.3.0: ล็อกเป้า G-Man 2.5 วิ เห็นชัด, กรดระเบิดตอนต่อย/เตะในอัลติ Toxic, ใบเลื่อย Saw อลังการ, Astro ฟ้าผ่าทุกท่า",
+  "version": "21.3.1",
+  "releaseNotes": "อัปเดต 21.3.1: แก้การกดใช้ไอเทมโชค x2 และการอัปเกรดดาวในคลังบน Android/WebView",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -186,9 +186,14 @@
       "id": "release-v2130",
       "url": "patches/release-v2130.mjs",
       "sha256": "8ab1b0fecaf9a97ed26b44ca54a1a48a798c73b4add8b856ba89627c87c449fb"
+    },
+    {
+      "id": "astro-inventory-pointer-fix-v2131",
+      "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/release-v2131.mjs",
+      "sha256": "e4b2a020d89561ff3fbe3706e761fb38298d6716f30175a3ca8066cecb772d5b"
     }
   ],
-  "gameVersion": "21.3.0",
+  "gameVersion": "21.3.1",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html",
   "gameSha256": "90042bfa45ec438f957f8f2f4bfd24b86cefd12c27283e4321c6ff27e391a82a"
 }
