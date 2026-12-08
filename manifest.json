@@ -191,6 +191,11 @@
       "id": "astro-inventory-pointer-fix-v2131",
       "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/release-v2131.mjs",
       "sha256": "e4b2a020d89561ff3fbe3706e761fb38298d6716f30175a3ca8066cecb772d5b"
+    },
+    {
+      "id": "release-v2132",
+      "url": "patches/release-v2132.mjs",
+      "sha256": "fc7d264e01ce54045118d48f3ae85ba345d35b3fca615221bd76166f286925af"
     }
   ],
   "gameVersion": "21.3.2",
