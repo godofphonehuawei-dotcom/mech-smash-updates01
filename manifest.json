@@ -1,6 +1,6 @@
 {
-  "version": "21.7.2",
-  "releaseNotes": "เวอร์ชัน 21.7.2: โค้ดทดสอบอีโว · ปรับปุ่มกลับล็อบบี้",
+  "version": "21.7.3",
+  "releaseNotes": "เวอร์ชัน 21.7.3: Hyper UTS ลอยเจ็ทแพ็คตอนเคลื่อนที่ · อัลติ 1 ตึกถล่ม หายตัว ระเบิดพลัง บินขึ้น",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -216,9 +216,14 @@
       "id": "release-v2170",
       "url": "patches/release-v2170.mjs",
       "sha256": "f8a0c7b355dd924b1342da8e27056431b54f31544070599acae17374ab01098f"
+    },
+    {
+      "id": "release-v2173",
+      "url": "patches/release-v2173.mjs",
+      "sha256": "2b22346d32b7e76e0fc9f67d4bb23ece80ca8287978085a23b9fcea561fa2579"
     }
   ],
-  "gameVersion": "21.7.2",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.7.2-r1",
-  "gameSha256": "def5820b523e47a6260e469b06f77b1fe595be3665e2f03b13b769232bf6ec3f"
+  "gameVersion": "21.7.3",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.7.3-r1",
+  "gameSha256": "6da5968f4b9436822a93e511c9378489fbe1c9df94afb4e558bd3401fd17434e"
 }

@@ -633,7 +633,7 @@ function update(dt){
  P.swing-=dt;P.kick-=dt;P.kcd-=dt;P.gcd-=dt;P.inv-=dt;
  // mech anim
  const g=mech.g,tt=performance.now()/1000,wk=Math.min(1,l)*(P.y<.1?1:.2);
- g.position.set(P.x,P.y+Math.abs(Math.sin(tt*9))*.12*wk,P.z);g.rotation.y=P.face;g.visible=!(NET.on&&(NET.hostDead||NET.gSpec))&&(P.inv<=0||Math.floor(tt*12)%2===0);
+ g.position.set(P.x,P.y+Math.abs(Math.sin(tt*9))*.12*wk*(TIERS[TI]&&TIERS[TI].huts?0:1),P.z);g.rotation.y=P.face;g.visible=!(NET.on&&(NET.hostDead||NET.gSpec))&&(P.inv<=0||Math.floor(tt*12)%2===0);
  mech.legL.rotation.x=Math.sin(tt*9)*.7*wk;mech.legR.rotation.x=-Math.sin(tt*9)*.7*wk;mech.armL.rotation.x=-.3-Math.sin(tt*9)*.4*wk;
  let ar=-.6+Math.sin(tt*2)*.04;
  if(P.swing>0){const k=1-P.swing/P.swd,W=WP[TI];ar=W.a==='t'?-1.3-.35*Math.sin(k*Math.PI):(k<.35?-.6-2.2*(k/.35):-2.8+2.6*Math.pow((k-.35)/.65,.6));mech.torso.rotation.x=W.a==='t'?-.1:(k>.35?.25:-.15);if(W.a==='o')g.rotation.y=P.face+k*6.28;
@@ -1239,11 +1239,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='21.7.2';
+window.MECH_SMASH_APP_VERSION='21.7.3';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='21.7.2';
+ const BASE_VERSION='21.7.3';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.4.0-r1',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -5465,11 +5465,24 @@ const hSync=()=>{try{const v=hOwn()?1:0;if((S2.own[HI]?1:0)!==v){S2.own[HI]=v;if
 
 /* ---------- ตัวขับท่าทางโมเดลจริง (กระดูก: แขน/ไหล่/ปืน/ขา/ลำตัว/หัว) ---------- */
 function hPose(H,W,st,dt,tt){
- H.update(tt,st.power===undefined?1:st.power);
+ const live=st===hP;let fw=0,sdv=0,spd=0;
+ if(live){const g=W.parent;if(g){const px=g.position.x,pz=g.position.z;if(st.lx===undefined){st.lx=px;st.lz=pz}
+  const d=Math.max(dt,.001),vx=(px-st.lx)/d,vz=(pz-st.lz)/d;st.lx=px;st.lz=pz;
+  const f=g.rotation.y,sn=Math.sin(f),cs=Math.cos(f),k=Math.min(1,dt*6),cm=v=>Math.max(-1,Math.min(1,v/9));
+  st.sp=(st.sp||0)+(Math.min(1,Math.hypot(vx,vz)/9)-(st.sp||0))*k;st.fw=(st.fw||0)+(cm(vx*sn+vz*cs)-(st.fw||0))*k;st.sd=(st.sd||0)+(cm(vx*cs-vz*sn)-(st.sd||0))*k}
+  spd=st.sp||0;fw=st.fw||0;sdv=st.sd||0}
+ H.update(tt,st.power===undefined?1+.7*spd:st.power);
+ H.head.rotation.x=0;H.body.rotation.x=0;H.body.rotation.z=0;
  const cn=st.k==='cin';let e=1,u=0;
  if(!cn){if(st.k==='idle'||!(st.d>0))e=0;else{st.t+=dt;u=Math.min(1,st.t/st.d);e=Math.min(1,st.t/.14)*Math.min(1,Math.max(0,(st.d-st.t)/.22));if(st.t>=st.d){st.k='idle';e=0;u=0}}}
  const A=H.arms,Lg=H.legs,set=(o,ax,v)=>{o.rotation[ax]+=(v-o.rotation[ax])*e};
  let lift=0,spin=0;
+ /* เดินปกติ = ลอยด้วยเจ็ทแพ็ค: โน้มตัวไปทางที่บิน ขาลากไปด้านหลัง แขนแกว่งเบาๆ เอียงเวลาเลี้ยว */
+ if(live&&!cn){const w=1-e,s=spd*w,f=fw*w,sd=sdv*w,fa=Math.max(0,f);
+  H.body.rotation.x=.52*f;H.body.rotation.z=-.24*sd;H.torso.rotation.x+=.14*f;H.head.rotation.x=-.4*f;
+  for(const l of Lg){l.hp.rotation.x+=.8*fa+.1*s*Math.sin(tt*6+l.sg*1.7);l.k.rotation.x+=.55*fa+.08*s*Math.sin(tt*6.5+l.sg*1.7+1);l.hp.rotation.z+=l.sg*.1*s}
+  for(const a of A){a.sh.rotation.x+=.5*fa+.06*s*Math.sin(tt*3.1+a.sg);a.sh.rotation.z+=a.sg*.2*s;a.el.rotation.x-=.15*s}
+  lift+=(.32+.12*Math.sin(tt*4.2))*s+.12*s*s}
  if(e>0)switch(st.k){
   case'gun':for(const a of A){set(a.sh,'x',-1.45);set(a.sh,'z',a.sg*.2);set(a.el,'x',-.2);set(a.cn,'x',-.15*Math.sin(u*16))}set(H.torso,'x',.04);break;
   case's1':set(H.torso,'x',-.3);set(H.head,'x',-.34);for(const a of A){set(a.sh,'z',a.sg*1.05);set(a.sh,'x',-.2);set(a.el,'x',-.5);set(a.cn,'x',-.2)}break;
@@ -5535,34 +5548,45 @@ function hDebStep(L,t,dt,k,up){for(const m of L){const u=m.userData;u.a+=u.sp*dt
 const hWp=(H,i)=>{const a=H.arms[i];a.cn.updateWorldMatrix(true,false);return a.cn.localToWorld(V3(0,-1.5,0))};
 const hRingG=new T.TorusGeometry(1,.06,8,48),hBallG=new T.SphereGeometry(1,14,10);
 
-/* ULT 1 : SONIC HELLFIRE (20 วินาที) */
+/* ULT 1 : SONIC HELLFIRE (28.5 วินาที: ยิง → ตึกถล่ม → หายตัว → ระเบิดพลัง → บินขึ้น) */
 const hSc1=ctx=>{const{sc,cam}=ctx,F=hFl(ctx);
  sky(sc,0x1a0b2e,0x5a1228,0x1a0508);sc.fog=new T.FogExp2(0x2a0a14,.011);ctx.hemi.color.set(0xb06a8a);ctx.hemi.intensity=.55;
  const cy=city(sc,34);cy.g.visible=true;
- const M=hModel(sc,HH),H=M.H,st=M.st,deb=hDeb(sc,46),rings=[],waves=[],exp=[];
+ const M=hModel(sc,HH),H=M.H,st=M.st,deb=hDeb(sc,46),rings=[],waves=[],exp=[],tV=19.8,tH=21.3,tB=23.3,bx=[],vps=[],
+  bl=cy.bs.map(b=>{const d=Math.hypot(b.position.x,b.position.z+10);return{b,h:b.geometry.parameters.height,x0:b.position.x,z0:b.position.z,t0:16+cl((d-24)/46,0,1)*1.5+R(0,.5),dur:R(1.5,2.2),tx:R(-.45,.45),tz:R(-.45,.45),p:0,p2:0}});
  const l1=beamM(0xff3a20,.55),l2=beamM(0xff3a20,.55);sc.add(l1,l2);
+ const orb=new T.Mesh(hBallG,bmat(0xfff0d0,.95)),orb2=new T.Mesh(hBallG,bmat(0xff5a20,.4));orb.visible=orb2.visible=false;sc.add(orb,orb2);
+ const gdir=[];for(let i=0;i<54;i++){const m=new T.Mesh(new T.BoxGeometry(.18,.18,1.1),bmat(i%3?0xff8a30:0xffe0a0,.9));m.visible=false;sc.add(m);gdir.push({m,d:V3(R(-1,1),R(-.35,1),R(-1,1)).normalize(),r:R(7,17),dl:R(0,.45)})}
  const cracks=[];for(let i=0;i<9;i++){const m=new T.Mesh(new T.BoxGeometry(.5,.12,1),bmat(0xff5a20,.9));m.rotation.y=i/9*6.283+R(-.2,.2);m.position.y=.08;m.visible=false;m.userData.len=R(24,60);sc.add(m);cracks.push(m)}
  const emb=[];for(let i=0;i<70;i++){const m=new T.Mesh(new T.BoxGeometry(.12,.12,.12),bmat(0xffa040,.9));m.position.set(R(-22,22),R(0,4),R(-6,40));m.userData.v=R(1.5,5);m.visible=false;sc.add(m);emb.push(m)}
- let nr=0,ne=0,rel=0,af=0,capS='',cp=V3(0,3.8*HK,0);
+ let nr=0,ne=0,rel=0,af=0,van=0,bur=0,lr=0,camY=3.5,capS='',cp=V3(0,3.8*HK,0);
  const setCap=s=>{if(s!==capS){capS=s;ctx.cap(s)}};
  const boom=(x,y,z,mx,life,flat)=>{const m=new T.Mesh(hBallG,bmat(flat?0xff5a20:0xff8a30,.85));m.position.set(x,y,z);m.scale.setScalar(.1);sc.add(m);exp.push({m,t0:T0,mx,life,flat});if(!flat){const c=new T.Mesh(hBallG,bmat(0xffffff,.8));c.position.copy(m.position);c.scale.setScalar(.1);sc.add(c);exp.push({m:c,t0:T0,mx:mx*.55,life:life*.6})}};
  let T0=0;
+ const puff=(x,z,mx)=>{const m=new T.Mesh(hBallG,bmat(0x7a5238,.7));m.position.set(x,.8,z);m.scale.setScalar(.1);sc.add(m);exp.push({m,t0:T0,mx,life:3,flat:true})};
  return(t,dt)=>{T0=t;F.step(dt);M.W.updateMatrixWorld(true);
   const p0=t<4,p1=t>=4&&t<9,p2=t>=9&&t<16,p3=t>=16;
-  st.power=p0?.6+.1*t/4:p1?.8+.5*cl(t,4,9):p2?1.6:1.6-.9*cl(t,16,20);
+  st.power=p0?.6+.1*t/4:p1?.8+.5*cl(t,4,9):p2?1.6:t<tB?1.6-.9*cl(t,16,19.8):2.6;
+  st.lift=0;
   if(p0){st.sx=0;st.sz=0;st.lean=0;st.cn=0;st.jit=.012+.012*t;st.hx=0}
   else if(p1){const u=cl(t,4,9);st.sx=-.25*u;st.sz=1.05*u;st.lean=-.14*u;st.cn=-.3*u;st.jit=.03;st.hx=-.3*u}
   else if(p2){st.sx=-1.55;st.sz=0;st.lean=.06;st.cn=Math.sin(t*50)*.1;st.jit=.03;st.hx=0}
-  else{const u=cl(t,16,20);st.sx=-1.55*(1-u);st.sz=0;st.lean=.06*(1-u);st.cn=0;st.jit=.01;st.hx=0}
+  else if(t<tB){const u=cl(t,16,19);st.sx=-1.55*(1-u*.75);st.sz=0;st.lean=.06*(1-u)+.1*u;st.cn=0;st.jit=.02*(1-cl(t,19,19.8));st.hx=.25*u}
+  else{const w=t-tB,u=cl(w,0,.8);st.sx=-1.55-1.5*u;st.sz=-.38*u;st.lean=-.02;st.cn=0;st.jit=.02;st.hx=-.25*u;st.lift=3*w+2.2*w*w}
   hPose(H,M.W,st,dt,t);H.coreL.getWorldPosition(cp);
-  setCap(t<1.6?'⚡ SONIC HELLFIRE':t<3.4?'ราชันคลื่นเสียงผ่าพิภพ':'');
+  if(t>=tB)for(const l of H.legs){l.hp.rotation.x=.08;l.hp.rotation.z=l.sg*.04;l.k.rotation.x=.12}
+  if(t<tV)M.W.visible=true;else if(t<tH){const g=cl((t-tV)/(tH-tV),0,1);M.W.visible=Math.random()>g*.85;M.W.position.x=R(-.4,.4)*g}else if(t<tB)M.W.visible=false;else{M.W.visible=true;M.W.position.x=0}
+  setCap(t<1.6?'⚡ SONIC HELLFIRE':t<3.4?'ราชันคลื่นเสียงผ่าพิภพ':t>=tB+.5&&t<tB+3.5?'🚀 HYPER UTS':'');
   /* กล้อง */
   if(p0){cam.position.set(-6+t*.8,.7+t*.3,15-t*.6);cam.lookAt(0,.4+t*1.15,0)}
   else if(p1){const u=t-4,an=-.5+u*.18,r=16-u*.8;cam.position.set(Math.sin(an)*r,4+u*.3,Math.cos(an)*r);cam.lookAt(0,4,0)}
   else if(p2){if(t<12.5){cam.position.set(-9,4.5,-10+(t-9)*.5);cam.lookAt(0,5,26)}else{cam.position.set(14,5,6+(t-12.5)*.7);cam.lookAt(0,5,12)}}
-  else{const u=cl(t,16,20);cam.position.set(14+10*u,5+4*u,6-22*u);cam.lookAt(0,3,6);cam.rotateZ(.05*u)}
+  else if(t<tV){const u=t-16;cam.position.set(-3+u*.5,5+u*.35,-15+u*.6);cam.lookAt(0,5+u*.2,20)}
+  else if(t<tB){const u=t-tV;cam.position.set(4-u*.5,3.4-u*.15,14.5-u*1.1);cam.lookAt(0,3.4,0)}
+  else{const w=t-tB,ry=3*w+2.2*w*w,ty=Math.max(3.4,ry+.5);camY+=(ty-camY)*Math.min(1,dt*4);cam.position.set(9,camY+3,25+w*.8);cam.lookAt(0,camY+2.5,0)}
   /* ซากตึก + ฟ้าร้อง */
-  hDebStep(deb,t,dt,p1?2.5:1,(p1?cl(t,4,9)*4:0)+(p2?cl(t,9,12)*8:0));
+  if(t<16)hDebStep(deb,t,dt,p1?2.5:1,(p1?cl(t,4,9)*4:0)+(p2?cl(t,9,12)*8:0));
+  else for(const m of deb){const u=m.userData;if(u.bv){u.bv.y-=18*dt;m.position.addScaledVector(u.bv,dt);m.rotation.x+=dt*3;if(m.position.y<.4){m.position.y=.4;u.bv.set(0,0,0)}}else{u.vy=(u.vy||0)-20*dt;m.position.y=Math.max(.4,m.position.y+u.vy*dt);m.rotation.x+=u.rs.x*dt}}
   if(p0&&Math.random()<dt/1.3)cbolt(ctx,R(-45,45),R(-50,-12),0xaa3050);
   if(p1&&Math.random()<dt*4)cbolt(ctx,R(-26,26),R(-26,26),Math.random()<.5?RED:0xa040ff);
   if(p1)ctx.sk=Math.max(ctx.sk,.05+.12*cl(t,4,9));
@@ -5580,6 +5604,23 @@ const hSc1=ctx=>{const{sc,cam}=ctx,F=hFl(ctx);
   if(p3&&t<19){ne-=dt;if(ne<=0){ne=.3;boom(R(-14,14),.6,R(2,45),R(5,9),R(2,2.8),true)}}
   if(t>=16&&!af){af=1;F.hit(1)}
   for(let i=exp.length-1;i>=0;i--){const e=exp[i],a=(t-e.t0)/e.life;if(a>=1){sc.remove(e.m);exp.splice(i,1);continue}const s=Math.max(.1,e.mx*Math.min(1,a*3.2));e.m.scale.set(s,e.flat?s*.45:s,s);e.m.material.opacity=.85*(1-a*a);e.m.position.y+=dt*(e.flat?.3:1.2)}
+  /* ตึกถล่ม */
+  if(t>=16){for(const q of bl){const u=cl((t-q.t0)/q.dur,0,1);if(u>0){if(!q.p){q.p=1;puff(q.x0,q.z0,R(12,20))}if(u>.65&&!q.p2){q.p2=1;puff(q.x0+R(-3,3),q.z0+R(-3,3),R(14,24))}const e2=u*u,sy=1-.88*e2;q.b.scale.y=sy;q.b.position.set(q.x0+R(-.25,.25)*(1-u),q.h*sy/2,q.z0+R(-.25,.25)*(1-u));q.b.rotation.x=q.tx*Math.sin(u*1.57);q.b.rotation.z=q.tz*Math.sin(u*1.57)}}if(t<tV)ctx.sk=Math.max(ctx.sk,.28)}
+  /* หายตัว */
+  if(t>=tH&&!van){van=1;F.hit(.9);ctx.sk=Math.max(ctx.sk,.5);for(let i=0;i<70;i++){const m=new T.Mesh(hBallG,bmat(i%2?0xff6a30:0xffe0b0,.9));m.scale.setScalar(R(.08,.22));m.position.set(R(-1.6,1.6),R(.2,6),R(-1.2,1.2));sc.add(m);vps.push({m,v:V3(R(-3,3),R(3,11),R(-3,3)),t0:t})}}
+  for(let i=vps.length-1;i>=0;i--){const q=vps[i],a=(t-q.t0)/1.8;if(a>=1){sc.remove(q.m);vps.splice(i,1);continue}q.m.position.addScaledVector(q.v,dt);q.m.material.opacity=.9*(1-a)}
+  /* รวมพลังตอนไม่เห็นตัว */
+  if(t>=tH&&t<tB){const u=cl((t-tH)/(tB-tH),0,1),c=V3(0,3.3,0);orb.visible=orb2.visible=true;const s=.25+2.2*u*u+.12*Math.sin(t*45)*u;orb.scale.setScalar(s);orb2.scale.setScalar(s*1.9);orb.position.copy(c);orb2.position.copy(c);
+   for(const g of gdir){const v=cl(u*1.5-g.dl,0,1);g.m.visible=v>0&&v<1;if(g.m.visible){const r=g.r*(1-v*v);g.m.position.set(g.d.x*r,3.3+g.d.y*r,g.d.z*r);g.m.lookAt(c.x,c.y,c.z);g.m.scale.z=1+3*(1-v)}}ctx.sk=Math.max(ctx.sk,.04+.1*u)}
+  /* ระเบิดพลัง แล้วบินขึ้น */
+  if(t>=tB&&!bur){bur=1;F.hit(2);ctx.sk=1.8;orb.visible=orb2.visible=false;for(const g of gdir)g.m.visible=false;
+   const add=(m,mx,life,k)=>{sc.add(m);bx.push({m,t0:T0,mx,life,k})};
+   for(let i=0;i<3;i++){const m=new T.Mesh(hRingG,bmat(i%2?0xff7a30:0xffe0b0,.95));m.position.set(0,.6+i*.3,0);m.rotation.x=Math.PI/2;add(m,70+i*30,1.4+i*.25,'r')}
+   const pl=new T.Mesh(new T.CylinderGeometry(2.2,2.2,180,16,1,true),bmat(0xffe8c0,.9));pl.position.y=90;add(pl,0,2.6,'p');
+   const bb=new T.Mesh(hBallG,bmat(0xffffff,.95));bb.position.set(0,3.3,0);add(bb,26,1.1,'b');
+   for(const m of deb){const u=m.userData,a=Math.atan2(m.position.z+4,m.position.x);u.bv=V3(Math.cos(a)*R(8,26),R(12,28),Math.sin(a)*R(8,26))}}
+  if(t>=tB+.4&&t<tB+5.5){lr-=dt;if(lr<=0){lr=.45;const w=t-tB,m=new T.Mesh(hRingG,bmat(0xffb060,.8));m.position.set(0,3*w+2.2*w*w,0);m.rotation.x=Math.PI/2;sc.add(m);bx.push({m,t0:t,mx:9,life:1.2,k:'t'})}}
+  for(let i=bx.length-1;i>=0;i--){const q=bx[i],a=(t-q.t0)/q.life;if(a>=1){sc.remove(q.m);bx.splice(i,1);continue}if(q.k==='b')q.m.scale.setScalar(q.mx*Math.min(1,a*3));else if(q.k==='p')q.m.scale.x=q.m.scale.z=1+a*1.4;else q.m.scale.setScalar(1+a*q.mx);q.m.material.opacity=.95*(1-a)*(q.k==='b'?1-a:1)}
   if(t>=9)for(const m of emb){m.visible=true;m.position.y+=m.userData.v*dt;if(m.position.y>25)m.position.y=0}}};
 
 /* ULT 2 : RESONANT GENESIS (25 วินาที) */
@@ -5660,7 +5701,7 @@ const hSc2=ctx=>{const{sc,cam}=ctx,F=hFl(ctx),A=new T.Group(),B=new T.Group();sc
    const u=cl(t,21,25);cam.position.set(3-3*u,3+.5*u,14-4*u);cam.lookAt(0,3.5,0);
    for(const m of pcs)m.position.addScaledVector(m.userData.n,m.userData.sp*dt)}
  }};
-const HSC={u1:{fn:hSc1,dur:20,col:'#ff2810'},u2:{fn:hSc2,dur:25,col:'#ff7a30'}};
+const HSC={u1:{fn:hSc1,dur:28.5,col:'#ff2810'},u2:{fn:hSc2,dur:25,col:'#ff7a30'}};
 function hAfter(k){const x=P.x,z=P.z;P.inv=Math.max(P.inv,1.4);
  try{storm(x,z,RED,k==='u2'?30:20,28,1.6);skyBurst(x,z,RED);veins(x,z,RED);dome(x,z,RED,40,.9);dome(x,z,0xffffff,24,.6);shake=3}catch(e){}
  if(k==='u1')boomAll(RED,hB.u1*hD(),0);else{flash('#fff4e0',1);boomAll(RED,hB.u2*hD(),1)}}
