@@ -1,6 +1,6 @@
 {
-  "version": "21.4.0",
-  "releaseNotes": "เวอร์ชัน 21.4.0: เพิ่มแท็บ 🔊🔥 Hyper UTS ในหน้า EVO (โมเดล Hyper Upgraded Titan Speakerman ลำโพง 4 อัน พร้อมฉากท้องฟ้าและเมือง)",
+  "version": "21.7.0",
+  "releaseNotes": "เวอร์ชัน 21.7.0: ตู้อีโว Hyper UTS · อีโวและอัปดาวพร้อมอนิเมชั่น · ดันเจี้ยน UTS · แก้จอโล่ง",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -206,9 +206,19 @@
       "id": "hyper-uts-evo-tab-v2140",
       "url": "patches/release-v2140.mjs",
       "sha256": "87d4f03719c4953b2675c04a34531a4a2f4969e34507c27d7ee838ad0ba7d21a"
+    },
+    {
+      "id": "hyper-uts-playable-v2150",
+      "url": "patches/release-v2150.mjs",
+      "sha256": "7b7cf14072b2dd3babe9d5c7f9eff88314dcaa4e7a7a1aad466f8ad553204f7f"
+    },
+    {
+      "id": "release-v2170",
+      "url": "patches/release-v2170.mjs",
+      "sha256": "42f27b8c7e5e35be85f4243241a887b971b7dd4d471db69283fd95e246e61631"
     }
   ],
-  "gameVersion": "21.4.0",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.4.0-r1",
-  "gameSha256": "95e992300470bfd3bee1d4438ddc00e38aac0aa21f18bfb666867b85ca7055e2"
+  "gameVersion": "21.7.0",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.7.0-r1",
+  "gameSha256": "8d9d5300de89dd7152803c5b3ae8230a8b55a6b261b8ff6b2341ca8c381a4b7b"
 }
