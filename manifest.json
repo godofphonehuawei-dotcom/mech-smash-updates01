@@ -220,7 +220,7 @@
     {
       "id": "release-v2173",
       "url": "patches/release-v2173.mjs",
-      "sha256": "2b22346d32b7e76e0fc9f67d4bb23ece80ca8287978085a23b9fcea561fa2579"
+      "sha256": "5acb3e436141ee50f4e4e4fa4b99ae00b1293d7b59382d29e83942c41283ff7d"
     }
   ],
   "gameVersion": "21.7.3",
