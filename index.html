@@ -1242,7 +1242,7 @@ window.MECH_SMASH_APP_VERSION='21.3.2';
  'use strict';
  const BASE_VERSION='21.3.2';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
- const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.1-r2',checkOnStart:true};
+ const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.3-r1',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
  const frameHooks=[],hitHooks=[],basicAttackHooks=[];let currentVersion=BASE_VERSION;
  const api={
@@ -1286,7 +1286,7 @@ window.MECH_SMASH_APP_VERSION='21.3.2';
  let pending=null;
  async function getManifest(){if(!CONFIG.manifestUrl||!/^https:\/\//i.test(CONFIG.manifestUrl)){console.info('[MECH SMASH] ยังไม่ได้ตั้งค่า manifestUrl สำหรับระบบอัปเดตออนไลน์');return null}const res=await fetch(CONFIG.manifestUrl,{cache:'no-store'});if(!res.ok)throw Error('โหลดข้อมูลเวอร์ชันไม่สำเร็จ ('+res.status+')');const m=await res.json();if(!m||typeof m.version!=='string'||!Array.isArray(m.patches))throw Error('รูปแบบ manifest ไม่ถูกต้อง');return m}
  async function activatePatches(manifest){for(const patch of manifest.patches){if(patch&&patch.id==='local-account-v132')continue;const cached=await dbGet(patch.id,patch.sha256);if(!cached||cached.sha256!==patch.sha256)continue;const blob=new Blob([cached.code+'\n//# sourceURL=mech-smash-patch-'+encodeURIComponent(patch.id)+'.mjs'],{type:'text/javascript'});const mod=await import(URL.createObjectURL(blob));if(typeof mod.default!=='function')throw Error('แพตช์ '+patch.id+' ต้อง export default function(api)');await mod.default(api)}}
- async function check(){try{const m=await getManifest();if(!m)return;const meta=await dbGet('__meta__');currentVersion=(meta&&meta.version)||localStorage.getItem('ms_update_version')||BASE_VERSION;const needed=[];for(const p of m.patches){if(p&&p.id==='local-account-v132')continue;if(!p||typeof p.id!=='string'||typeof p.url!=='string'||typeof p.sha256!=='string')throw Error('ข้อมูลแพตช์ไม่ครบ');const cached=await dbGet(p.id,p.sha256);if(!cached||cached.sha256!==p.sha256)needed.push(p)}if(needed.length){pending={manifest:m,needed};showUpdate(m,needed);return}await activatePatches(m);currentVersion=m.version;localStorage.setItem('ms_update_version',m.version);await dbPut({id:'__meta__',version:m.version,sha256:'meta'});console.info('[MECH SMASH] เปิดใช้แพตช์ครบแล้ว:',m.version)}catch(e){console.warn('[MECH SMASH] ตรวจสอบ/เปิดใช้แพตช์ไม่สำเร็จ:',e);try{api.notify('เปิดใช้แพตช์ไม่สำเร็จ: '+e.message)}catch(_){}}}
+ async function check(){try{const m=await getManifest();if(!m)return{ok:false,error:'ไม่ได้รับข้อมูล Manifest'};const meta=await dbGet('__meta__');currentVersion=(meta&&meta.version)||localStorage.getItem('ms_update_version')||BASE_VERSION;const needed=[];for(const p of m.patches){if(p&&p.id==='local-account-v132')continue;if(!p||typeof p.id!=='string'||typeof p.url!=='string'||typeof p.sha256!=='string')throw Error('ข้อมูลแพตช์ไม่ครบ');const cached=await dbGet(p.id,p.sha256);if(!cached||cached.sha256!==p.sha256)needed.push(p)}if(needed.length){pending={manifest:m,needed};showUpdate(m,needed);return{ok:true,updateAvailable:true,version:m.version,needed:needed.length}}await activatePatches(m);currentVersion=m.version;localStorage.setItem('ms_update_version',m.version);await dbPut({id:'__meta__',version:m.version,sha256:'meta'});console.info('[MECH SMASH] เปิดใช้แพตช์ครบแล้ว:',m.version);return{ok:true,updateAvailable:false,version:m.version}}catch(e){console.warn('[MECH SMASH] ตรวจสอบ/เปิดใช้แพตช์ไม่สำเร็จ:',e);try{api.notify('เปิดใช้แพตช์ไม่สำเร็จ: '+e.message)}catch(_){}return{ok:false,error:e&&e.message?e.message:String(e)}}}
  async function installUpdates(){if(!pending)return;const btn=$id('ms-update-now');btn.disabled=true;$id('ms-update-later').disabled=true;const {manifest,needed}=pending;try{let done=0;for(const patch of needed){$id('ms-update-status').textContent='กำลังดาวน์โหลด: '+patch.id;const patchUrl=new URL(patch.url,CONFIG.manifestUrl).href;const response=await fetch(patchUrl,{cache:'no-store'});if(!response.ok)throw Error('ดาวน์โหลด '+patch.id+' ไม่สำเร็จ');const code=await response.text();const actual=await sha256(code);if(actual.toLowerCase()!==patch.sha256.toLowerCase())throw Error('ตรวจสอบความถูกต้องของแพตช์ '+patch.id+' ไม่ผ่าน');await dbPut({id:patch.id,sha256:patch.sha256,code,version:manifest.version});done++;$id('ms-update-bar').style.width=Math.round(done/Math.max(1,needed.length)*100)+'%'}
    // Patch code is activated on the next clean launch, after all files are cached.
    localStorage.setItem('ms_update_version',manifest.version);await dbPut({id:'__meta__',version:manifest.version,sha256:'meta'});currentVersion=manifest.version;$id('ms-update-status').textContent='อัปเดตสำเร็จ! กำลังรีโหลดเกม…';$id('ms-update-bar').style.width='100%';setTimeout(()=>location.reload(),650)
@@ -1585,7 +1585,7 @@ setInterval(fill,1500);setTimeout(fill,800);
    const api=window.MechSmashUpdateAPI;
    if(navigator.onLine===false){say('ออฟไลน์ — ตรวจสอบอัปเดตไม่ได้')}
    else if(!api||typeof api.checkForUpdates!=='function'){say('ระบบอัปเดตยังไม่พร้อม')}
-   else{say('กำลังตรวจสอบอัปเดต…');await api.checkForUpdates();paint();say('ตรวจสอบแล้ว · เวอร์ชัน '+curVer())}
+   else{say('กำลังตรวจสอบอัปเดต…');const result=await api.checkForUpdates();paint();if(result&&result.ok){say(result.updateAvailable?'มีอัปเดตใหม่ '+result.version+' · เปิดหน้าต่างดาวน์โหลดแล้ว':'ตรวจสอบสำเร็จ · เวอร์ชัน '+curVer())}else{say('ตรวจสอบอัปเดตไม่ได้ · '+((result&&result.error)||'ลองใหม่อีกครั้ง'))}}
   }catch(e){say('ตรวจสอบอัปเดตไม่สำเร็จ')}
   busy=false;
  });
@@ -4404,13 +4404,13 @@ const o=window.__tp;window.__tp=n=>{if(o)o(n);if(n==='topup'){ent=performance.no
   lose.style.display='none';
   try{if(!over)endGame(0)}catch(e){}
   try{pg('home')}catch(e){console.warn('[backToLobby]',e);forceLobby()}
-  /* safety net: if the lobby still isn't visible, reload (progress is already saved) */
+  /* safety net: restore the lobby UI without reloading the whole game */
   setTimeout(()=>{
    try{
     const o=$q('over');
     if(!o||getComputedStyle(o).display==='none'||over===false)forceLobby();
-    if(!o||getComputedStyle(o).display==='none')location.reload();
-   }catch(e){try{location.reload()}catch(_){}}
+    lose.style.display='none';lose.style.pointerEvents='none';
+   }catch(e){console.warn('[backToLobby recovery]',e)}
   },600);
  }
 
@@ -4422,9 +4422,8 @@ const o=window.__tp;window.__tp=n=>{if(o)o(n);if(n==='topup'){ent=performance.no
   nb.addEventListener('click',e=>{e.preventDefault();if(!over&&!leaving&&lose.style.display!=='flex')leaveBattle()});
  }
  const bb=$q('loseBack');
- bb.addEventListener('pointerup',backToLobby);
+ /* One activation path only: mobile browsers synthesize click after pointer/touch. */
  bb.addEventListener('click',backToLobby);
- bb.addEventListener('touchend',backToLobby,{passive:false});
  lose.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape')backToLobby(e)});
 })();
 </script>
