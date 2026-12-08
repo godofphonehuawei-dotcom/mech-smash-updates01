@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="th">
-<!-- MECH SMASH v21.3.8 · ASTRO STAR SUMMON RELEASE --><head>
+<!-- MECH SMASH v21.3.9 · ASTRO STAR SUMMON RELEASE --><head>
 <script>/* online update: manifest.json beside this page when hosted over https; set manifestUrl by hand to override */
-window.MECH_SMASH_UPDATE_CONFIG={manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.8-r1',checkOnStart:true};
+window.MECH_SMASH_UPDATE_CONFIG={manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.9-r1',checkOnStart:true};
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -215,10 +215,10 @@ html body #bU.rdy,html body #bV.rdy{animation:rdyp .8s ease-in-out infinite alte
  <button class="pauseAction" id="menuBtn" type="button">⌂ กลับหน้าเมนู</button>
 </div>
 <div id="over" style="display:flex"><h1>MECH SMASH</h1><p id="ov">เลือกหุ่นก่อนลุย</p><div id="wal"></div><div id="md"></div><div id="gm" aria-label="เลือกโหมดเกม"></div><div id="pk"></div><button class="tb" id="gc" style="border-color:#ffd24d;color:#ffd24d"></button><button class="tb" id="g10" style="border-color:#ffd24d;color:#ffd24d">สุ่ม 10 ครั้ง (900 Scrap)</button><p id="gr"></p><button class="tb" id="go" style="border-color:#7bd45a;color:#7bd45a;font-size:20px">เริ่มเกม</button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
 <script>if(typeof THREE==='undefined'){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';s.onerror=function(){var s2=document.createElement('script');s2.src='https://unpkg.com/three@0.128.0/build/three.min.js';document.head.appendChild(s2)};document.head.appendChild(s)}</script>
 <script>
-if(typeof THREE==='undefined'){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#900;color:#fff;font:14px monospace;padding:10px';d.textContent='THREE.js โหลดไม่ขึ้น - เช็คเน็ต / แอปนี้บล็อก CDN (cdnjs) ลองเปิดใน Chrome แทน';document.body.appendChild(d)}window.onerror=(m,s,l)=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;background:#900;color:#fff;font:12px monospace;padding:6px;white-space:pre-wrap';d.textContent='ERR: '+m+' @'+l;document.body.appendChild(d)};
+if(typeof THREE==='undefined'){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#900;color:#fff;font:14px monospace;padding:10px';d.textContent='THREE.js โหลดไม่ขึ้น - เช็คเน็ต / แอปนี้บล็อก CDN (cdnjs) ลองเปิดใน Chrome แทน';document.body.appendChild(d)}let lastTap='-';addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[id]');if(b)lastTap=(b.id||'')+' '+(b.textContent||'').trim().slice(0,30)},true);window.onerror=(m,s,l,c,er)=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;background:#900;color:#fff;font:12px monospace;padding:6px;white-space:pre-wrap';d.textContent='ERR: '+m+' @'+l+':'+c+'\nไฟล์: '+String(s||'-').slice(-60)+'\nกดล่าสุด: '+lastTap+'\n'+String(er&&er.stack||'').slice(0,400);d.style.paddingTop='40px';d.onclick=()=>d.remove();document.body.appendChild(d)};
 const MOB=matchMedia('(pointer:coarse)').matches,T=window.T=THREE,$=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a);
 const R=new T.WebGLRenderer({antialias:!MOB,powerPreference:'high-performance'});const PRM=Math.min(devicePixelRatio,MOB?1.25:2);let DPR=PRM;R.setPixelRatio(DPR);R.shadowMap.enabled=true;R.shadowMap.type=MOB?T.PCFShadowMap:T.PCFSoftShadowMap;R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;document.body.prepend(R.domElement);
 const S=new T.Scene();S.background=new T.Color(0xdcecf8).convertSRGBToLinear();S.fog=new T.Fog(new T.Color(0xdcecf8).convertSRGBToLinear(),50,140);
@@ -1237,13 +1237,13 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='21.3.8';
+window.MECH_SMASH_APP_VERSION='21.3.9';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='21.3.8';
+ const BASE_VERSION='21.3.9';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
- const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.8-r1',checkOnStart:true};
+ const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.9-r1',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
  const frameHooks=[],hitHooks=[],basicAttackHooks=[];let currentVersion=BASE_VERSION;
  const api={
@@ -4236,7 +4236,7 @@ function crack(S,x,y){const c=S.kc.getContext('2d');c.lineCap='round';for(let k=
 function shatter(S){S.kc.getContext('2d').clearRect(0,0,S.kc.width,S.kc.height);fl(S);for(let i=0;i<48;i++){const s=document.createElement('div'),a=Math.random()*6.28,d=300+Math.random()*500,cl=Math.random();s.className='sh';s.style.cssText+=`left:${(i%8)*12.5}%;top:${((i/8)|0)*16.7}%;width:13%;height:17.5%;background:linear-gradient(135deg,#fff9,#9cf5);border:1px solid #fff;clip-path:polygon(${cl*30}% 0,100% ${cl*40}%,${70+cl*30}% 100%,0 ${70+cl*30}%);transition:transform .9s cubic-bezier(.3,0,.8,1),opacity .9s`;S.v.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+350}px) rotate(${Math.random()*720-360}deg)`;s.style.opacity=0}));setTimeout(()=>s.remove(),1000)}}
 const tapN=(S,n,msg,f)=>new Promise(ok=>{let k=0;S.t.innerHTML='<p class="tp">'+msg+' <b id="agn">0</b>/'+n+'</p>';S.v.onpointerdown=e=>{k++;$g('agn').textContent=k;f&&f(e,k);if(k>=n){S.v.onpointerdown=null;S.t.innerHTML='';ok()}}});
 const typeTo=async(el,ls)=>{let s='';for(const l of ls){for(const ch of l){s+=ch;el.textContent=s;await wait(32)}s+='\n';await wait(280)}};
-/* v21.3.8 : merged Astro summon scenes */
+/* v21.3.9 : merged Astro summon scenes */
 const gm=(c,o)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
 const rr=(a,b)=>a+Math.random()*(b-a);
 const say=(S,s)=>S.t.innerHTML='<h1 class="warn">'+s+'</h1>';
@@ -4373,7 +4373,7 @@ if(eb&&ei)eb.addEventListener('click',e=>{const c=String(ei.value||'').trim().to
 const o=window.__tp;window.__tp=n=>{if(o)o(n);if(n==='topup'){ent=performance.now();refresh();startSV()}else{if(SVoff)SVoff();if(n==='inv'){ent=performance.now();invRender()}}};
 }catch(e){console.error('[v19.9.9 gacha]',e)}})();
 </script>
-<script>/* v21.3.8 : summon banner */
+<script>/* v21.3.9 : summon banner */
 (()=>{let tries=0;(function init(){const tp=document.getElementById('tp'),T=window.THREE,M=window.__tpMk;if(!tp||!T||!M||!window.__tpSet){if(++tries<60)setTimeout(init,300);return}
 const st=document.createElement('style');st.textContent='#tpc,#tpk{display:none!important}#bn{width:100%;flex:none;color:#fff}#bnv{display:block;margin:0 0 6px auto;padding:9px 14px;border:2px solid #ddd;border-radius:10px;background:#333a;color:#fff;font-weight:900}#bnf{position:relative;height:300px;border:6px solid #e8b43a;border-radius:14px;overflow:hidden;box-shadow:0 0 24px #ffb13c}#bnf i{position:absolute;inset:-60%;background:repeating-conic-gradient(#7b3cff88 0 4deg,#12062c 9deg 15deg,#1fd8ff66 18deg,#12062c 24deg 31deg);animation:bnS 7s linear infinite}@keyframes bnS{to{transform:rotate(360deg)}}#bnc{position:absolute;inset:0;width:100%;height:100%}#bnn{position:absolute;left:8px;right:48px;bottom:8px;text-align:center;font:900 italic 28px sans-serif;color:#ffd24d;text-shadow:0 0 12px #f40,2px 3px 0 #300}#bng{position:absolute;right:0;top:0;bottom:0;width:40px;border:0;background:#c99a22;color:#fff;font:900 28px sans-serif}#bnm{position:fixed;inset:0;z-index:100100;background:#000d;display:none;align-items:center;justify-content:center;color:#fff}';document.head.appendChild(st);
 const el=document.createElement('div');el.id='bn';el.innerHTML='<button id="bnv">View Characters</button><div id="bnf"><i></i><canvas id="bnc"></canvas><div id="bnn"></div><button id="bng" aria-label="สลับตู้">&gt;</button></div>';tp.insertBefore(el,tp.children[2]);
@@ -4936,7 +4936,7 @@ function astro2Scene(ctx){const{sc,cam,hemi}=ctx;hemi.intensity=.6;const m=mdl('
   else if(t<5.8){SKY.visible=false;st.visible=true;orbM.visible=false;m.visible=t<4;ea.visible=true;const u=ease(cl(t,3.6,5.8));cam.position.set(0,6+u*10,14+u*60);cam.lookAt(0,-6,-60);ea.rotation.y+=dt*.4;ctx.cap(u>.5?'EARTH':'')}
   else if(t<7.4){if(ph<2){ph=2;ctx.fl(1)}ctx.cap('');const u=cl(t,5.8,7.4);ea.scale.setScalar(1+u*.5);ea.material.emissive.setHex(0x6ad8ff);ea.material.emissiveIntensity=u*2;wave.visible=true;wave.position.copy(ea.position);wave.scale.setScalar(8+u*70);wave.material.opacity=.7*(1-u*.4);if(u>.35)ea.visible=false;ctx.sk=.8*(1-u);ctx.fl(Math.max(0,1-(t-5.8)*2.4))}
   else{const u=cl(t,7.4,9.4);wave.position.copy(ea.position);wave.scale.setScalar(70+u*600);wave.material.opacity=.5;ctx.fl(u*.9);st.scale.setScalar(1+u*3);ctx.cap('UNIVERSE BLAST')}}}
-/* v21.3.8 : Astro ultimates, 30s */
+/* v21.3.9 : Astro ultimates, 30s */
 const warp=(K,t)=>{for(let i=1;i<K.length;i++)if(t<=K[i][0]){const[a,x]=K[i-1],[b,y]=K[i];return x+(y-x)*(t-a)/(b-a)}return K[K.length-1][1]};
 let EAC;function tone(f,d,v,type,f2){try{EAC=EAC||new(window.AudioContext||window.webkitAudioContext)();EAC.resume();const t=EAC.currentTime,o=EAC.createOscillator(),g=EAC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(EAC.destination);o.start();o.stop(t+d)}catch(e){}}
 const bell=()=>[110,220,277,415].forEach((f,i)=>tone(f,3,.14/(i+1)));
@@ -4973,12 +4973,12 @@ function astro2Epic(ctx){const{sc,cam}=ctx,base=astro2Scene(ctx),K=[[0,0],[5,0],
   if(t>15&&t<17){ctx.sk=0;ctx.cap('…')}
   if(t>25.5){const u=Math.min(1,(t-25.5)/3);hero.visible=true;hero.position.copy(cam.position);hero.position.z-=26-u*5;hero.position.y-=4;hero.rotation.y=Math.PI*(1-ease(u));ru.position.copy(hero.position);ru.position.y+=4;ru.position.z-=3;spin(ru,dt,u*.9);upd0(hero,t,dt,t<28.5?'idle':'core');
    ctx.fl(t>28.5?Math.max(0,1-(t-28.5)*1.2):0);ctx.cap(t>27.5?'UNIVERSE BLAST':'')}}}
-/* v21.3.8 : orbital strikes + shockwaves */
+/* v21.3.9 : orbital strikes + shockwaves */
 const moreFx=(base,times,col)=>ctx=>{const up=base(ctx),{sc}=ctx,live=[];let n=0;
  const hit=()=>{for(let i=0;i<5;i++){const x=R(-22,22),z=R(-45,-6),b=new T.Mesh(new T.CylinderGeometry(.7,.7,90,10,1,true),bmat(i%2?col:0xffffff,.8));b.position.set(x,45,z);const w=new T.Mesh(new T.RingGeometry(.8,1,40),bmat(col,.9));w.rotation.x=-Math.PI/2;w.position.set(x,.3,z);sc.add(b,w);live.push({b,w,l:0});sparksAt(ctx,V3(x,1,z),14,col)}ctx.sk=.6;boom()};
  return(t,dt)=>{up(t,dt);while(n<times.length&&t>=times[n]){n++;hit()}
   for(let i=live.length-1;i>=0;i--){const q=live[i];q.l+=dt;q.b.scale.x=q.b.scale.z=Math.max(.01,1-q.l);q.w.scale.setScalar(1+q.l*18);q.b.material.opacity=q.w.material.opacity=Math.max(0,1-q.l);if(q.l>=1){sc.remove(q.b,q.w);live.splice(i,1)}}}};
-/* v21.3.8 : Saw / Toxic ultimates */
+/* v21.3.9 : Saw / Toxic ultimates */
 function sawEpic(ctx){const base=sawScene(ctx),{sc}=ctx,K=[[0,0],[3,3],[4.5,3.8],[10,5.8],[12.5,7],[15,8.6]];let prev=0,half=null,l=0;
  return(t,dt)=>{const o=warp(K,t),od=Math.max(0,o-prev);prev=o;base(o,od);
   if(o>3.8&&o<5.8){sparksAt(ctx,V3(R(-1,1),R(3,6),-15),8,0xffb040);ctx.cap('เลื่อยผ่าเกราะ')}
