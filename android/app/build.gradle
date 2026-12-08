@@ -10,8 +10,8 @@ android {
         applicationId 'com.godofphonehuaweidotcom.mechsmash'
         minSdk 23
         targetSdk 35
-        versionCode 12
-        versionName '1.5.3.x24'
+        versionCode 13
+        versionName '21.3.3'
     }
 
     signingConfigs {

@@ -1,6 +1,6 @@
 {
   "version": "21.3.3",
-  "releaseNotes": "เวอร์ชัน 21.3.3: แก้ระบบตรวจอัปเดตให้รายงานผลจริง แก้ปุ่มกลับล็อบบี้ไม่ให้รีโหลดเกมซ้ำ และลดการเรียกคำสั่งแตะซ้ำบนมือถือ",
+  "releaseNotes": "เวอร์ชัน 21.3.3: ซ่อมระบบตรวจอัปเดต Android, ซิงก์ไฟล์เกมใน APK กับเว็บ, และแก้การสัมผัสปุ่มในหน้าคลัง",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -65,7 +65,7 @@
     {
       "id": "full-game-updater-v1",
       "url": "full-game-updater.mjs",
-      "sha256": "899647e78b9e0ff3457584c34de0b4d9ec86368b2e66564f183e177ac161188c"
+      "sha256": "4e2ae890b7c6b5446d0bd11f6ae64e23b4c6123d4f83d2e02800b94427ba0674"
     },
     {
       "id": "release-v1961",
@@ -189,8 +189,8 @@
     },
     {
       "id": "astro-inventory-pointer-fix-v2131",
-      "url": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/release-v2131.mjs",
-      "sha256": "e4b2a020d89561ff3fbe3706e761fb38298d6716f30175a3ca8066cecb772d5b"
+      "url": "release-v2131.mjs",
+      "sha256": "628f1e306a1ad263b441beb527b0223f3c98cea0ede2db54ad20bcb0cba59172"
     },
     {
       "id": "release-v2133",
@@ -199,6 +199,6 @@
     }
   ],
   "gameVersion": "21.3.3",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.3-r2",
-  "gameSha256": "8910099ecc67775cc811c4cd014f74c4175cc7aa45379c8f4dbc9b5f22cbf334"
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.3-r4",
+  "gameSha256": "c1cc8e2407f9fe499b9344f970f6f49fd57385872b8c1a8cba79f7234ccd233c"
 }

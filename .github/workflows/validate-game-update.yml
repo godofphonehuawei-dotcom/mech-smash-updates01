@@ -7,6 +7,8 @@ on:
     paths:
       - 'index.html'
       - 'manifest.json'
+      - 'full-game-updater.mjs'
+      - 'release-v2131.mjs'
       - 'patches/**'
       - 'android/**'
       - '.github/workflows/validate-game-update.yml'
@@ -26,7 +28,7 @@ jobs:
           node-version: '20'
       - name: Check patch JavaScript syntax
         run: |
-          for file in patches/*.mjs; do
+          for file in patches/*.mjs full-game-updater.mjs release-v2131.mjs; do
             [ -f "$file" ] || continue
             node --check "$file"
           done

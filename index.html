@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head>
 <script>/* online update: manifest.json beside this page when hosted over https; set manifestUrl by hand to override */
-window.MECH_SMASH_UPDATE_CONFIG={manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.3-r3',checkOnStart:true};
+window.MECH_SMASH_UPDATE_CONFIG={manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.3-r4',checkOnStart:true};
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1583,9 +1583,8 @@ setInterval(fill,1500);setTimeout(fill,800);
   if(busy)return;busy=true;
   try{
    const api=window.MechSmashUpdateAPI;
-   if(navigator.onLine===false){say('ออฟไลน์ — ตรวจสอบอัปเดตไม่ได้')}
-   else if(!api||typeof api.checkForUpdates!=='function'){say('ระบบอัปเดตยังไม่พร้อม')}
-   else{say('กำลังตรวจสอบอัปเดต…');const result=await api.checkForUpdates();paint();if(result&&result.ok){say(result.updateAvailable?'มีอัปเดตใหม่ '+result.version+' · เปิดหน้าต่างดาวน์โหลดแล้ว':'ตรวจสอบสำเร็จ · เวอร์ชัน '+curVer())}else{say('ตรวจสอบอัปเดตไม่ได้ · '+((result&&result.error)||'ลองใหม่อีกครั้ง'))}}
+   if(!api||typeof api.checkForUpdates!=='function'){say('ระบบอัปเดตยังไม่พร้อม')}
+   else{say('กำลังเชื่อมต่อเพื่อตรวจสอบอัปเดต…');const result=await api.checkForUpdates();paint();if(result&&result.ok){say(result.updateAvailable?'มีอัปเดตใหม่ '+result.version+' · เปิดหน้าต่างดาวน์โหลดแล้ว':'ตรวจสอบสำเร็จ · เวอร์ชัน '+(result.version||curVer()))}else{say('ตรวจสอบอัปเดตไม่สำเร็จ · '+((result&&result.error)||'เชื่อมต่อ GitHub ไม่ได้'))}}
   }catch(e){say('ตรวจสอบอัปเดตไม่สำเร็จ')}
   busy=false;
  });
@@ -4309,7 +4308,30 @@ function invRender(){if(!pk)return;if(iv.parentNode!==pk)pk.prepend(iv);const b0
 window.__msRenderAstroInventory=invRender;
 async function doUp(k){if(busy)return;if(!G.own[k]){tst('ต้องมีตัวนี้ก่อน (สุ่มได้ที่ร้านค้าเติม)');return}if(G.star[k]>=MAX[k]){tst('ดาวเต็มแล้ว');return}if(G.sti[k]<1){tst('ไม่มีดาวสำรอง — ไปสุ่มดาวที่ร้านค้าเติม');return}busy=1;G.sti[k]--;G.star[k]++;save();try{await upAnim(k)}catch(e){console.error(e);document.querySelectorAll('.agv').forEach(x=>x.remove())}busy=0;invRender();refresh()}
 function useLuck(){if(G.lk>0){tst('กำลังใช้โชค x2 อยู่ (เหลือ '+G.lk+' ครั้ง)');return}if(G.itm.luck<1){tst('ไม่มีโชค x2 — ซื้อได้ที่ร้านค้าเติม');return}G.itm.luck--;G.lk=LK;save();refresh();invRender();tst('🍀 ใช้โชค x2 แล้ว! สุ่มได้อีก '+LK+' ครั้ง')}
-iv.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.a;if(a==='tab'){tab2=+b.dataset.t;invRender()}else if(a==='up'){doUp(b.dataset.k)}else if(a==='luck'){useLuck()}},true);
+let msInvBridgeButton=null,msInvBridgeAt=0;
+iv.addEventListener('click',e=>{
+ const b=e.target&&e.target.closest&&e.target.closest('button[data-a]');
+ if(!b)return;
+ if(e.isTrusted&&b===msInvBridgeButton&&performance.now()-msInvBridgeAt<800){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();msInvBridgeButton=null;return}
+ e.preventDefault();e.stopPropagation();
+ const a=b.dataset.a;
+ if(a==='tab'){tab2=+b.dataset.t;invRender()}
+ else if(a==='up'){doUp(b.dataset.k)}
+ else if(a==='luck'){useLuck()}
+},true);
+iv.addEventListener('pointerup',e=>{
+ const b=e.target&&e.target.closest&&e.target.closest('button[data-a]');
+ if(!b||!iv.contains(b))return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ msInvBridgeButton=b;msInvBridgeAt=performance.now();
+ b.click();
+},true);
+iv.dataset.msPointerBridge='1';
+document.addEventListener('click',e=>{
+ if(!e.isTrusted||!msInvBridgeButton)return;
+ const b=e.target&&e.target.closest&&e.target.closest('button[data-a]');
+ if(b===msInvBridgeButton&&performance.now()-msInvBridgeAt<800){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();msInvBridgeButton=null}
+},true);
 
 /* ---------- สรุปผล / สุ่ม ---------- */
 const summary=(title,cards,foot)=>new Promise(ok=>{const w=document.createElement('div');w.className='agv';w.innerHTML='<h2 style="margin:0">'+title+'</h2><div class="cds">'+cards.join('')+'</div>'+(foot?'<p style="margin:0">'+foot+'</p>':'')+'<button class="nb" id="agx" style="border-color:#aaa;color:#aaa">ปิด</button>';document.body.appendChild(w);$g('agx').onclick=()=>{w.remove();ok()}});

@@ -22,8 +22,8 @@ import java.security.MessageDigest;
 
 public class MainActivity extends Activity {
     private static final String BASE_URL = "https://godofphonehuawei-dotcom.github.io/mech-smash-updates01/";
-    private static final String MANIFEST_URL = "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json";
-    private static final String ASSET_VERSION = "1.5.3.x24";
+    private static final String MANIFEST_URL = "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.3-r4";
+    private static final String ASSET_VERSION = "21.3.3";
     private WebView webView;
     private TextView status;
     private Button updateButton;
@@ -127,6 +127,8 @@ public class MainActivity extends Activity {
     private String requestText(String address) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(address).openConnection();
         c.setConnectTimeout(12000); c.setReadTimeout(20000);
+        c.setUseCaches(false);
+        c.setInstanceFollowRedirects(true);
         c.setRequestProperty("Cache-Control", "no-cache");
         try {
             int code = c.getResponseCode();
@@ -221,7 +223,10 @@ public class MainActivity extends Activity {
                     main.post(() -> status.setText("MECH SMASH " + installedVersion + " • ล่าสุดแล้ว"));
                 }
             } catch (Exception e) {
-                main.post(() -> status.setText("ออฟไลน์/ตรวจอัปเดตไม่ได้ • ใช้เกมในเครื่อง"));
+                String detail = e.getMessage();
+                if (detail == null || detail.trim().isEmpty()) detail = e.getClass().getSimpleName();
+                final String reason = detail;
+                main.post(() -> status.setText("ตรวจอัปเดตไม่สำเร็จ: " + reason + " • ใช้เกมในเครื่อง"));
             } finally {
                 checking = false;
                 main.post(() -> updateButton.setEnabled(true));
