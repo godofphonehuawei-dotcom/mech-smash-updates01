@@ -1,6 +1,6 @@
 {
   "version": "21.3.2",
-  "releaseNotes": "Hotfix 21.3.2: แก้ค่า SHA-256 ของแพตช์คลังไอเทมให้ตรงกับไฟล์จริง เพื่อให้ติดตั้งแพตช์แก้ปุ่มใช้โชค x2 และอัปเกรดดาวได้",
+  "releaseNotes": "เวอร์ชัน 21.3.2: ซิงก์เลขเวอร์ชันหน้าเริ่มเกมและระบบอัปเดตให้ตรงกัน พร้อมย้ายตัวแสดงเพชรไปมุมซ้ายบน ไม่บังปุ่ม CO-OP",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -193,7 +193,7 @@
       "sha256": "e4b2a020d89561ff3fbe3706e761fb38298d6716f30175a3ca8066cecb772d5b"
     }
   ],
-  "gameVersion": "21.3.1",
+  "gameVersion": "21.3.2",
   "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.1-r2",
   "gameSha256": "798fd2c84e2d6ded7c3f688358e8b0c1c71970da711a74bfc2744fa7d2f82ff2"
 }
