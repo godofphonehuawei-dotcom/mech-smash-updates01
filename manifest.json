@@ -1,6 +1,6 @@
 {
-  "version": "21.3.3",
-  "releaseNotes": "เวอร์ชัน 21.3.3: ซ่อมระบบตรวจอัปเดต Android, ซิงก์ไฟล์เกมใน APK กับเว็บ, และแก้การสัมผัสปุ่มในหน้าคลัง",
+  "version": "21.3.4",
+  "releaseNotes": "เวอร์ชัน 21.3.4: หน้าตู้สุ่มดาวแบบ 3D ใช้โมเดลหุ่นจริง, View Characters, สลับตัวอย่างตู้ และเพิ่มฉากเปิดกล่อง Astro เดิมพร้อมออร่า/วงแหวนพลังงาน",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -65,7 +65,7 @@
     {
       "id": "full-game-updater-v1",
       "url": "full-game-updater.mjs",
-      "sha256": "4e2ae890b7c6b5446d0bd11f6ae64e23b4c6123d4f83d2e02800b94427ba0674"
+      "sha256": "2538e3931ad1728a79c219c7ac48d074817fe5cf3adc5ecb3ecd9a865f3a1f4c"
     },
     {
       "id": "release-v1961",
@@ -196,9 +196,14 @@
       "id": "release-v2133",
       "url": "patches/release-v2133.mjs",
       "sha256": "24b4a37972fa9963cdf22dab7da91074152a9bb0a516ad135d57b89270e2aa87"
+    },
+    {
+      "id": "star-summon-showcase-v2134",
+      "url": "patches/release-v2134.mjs",
+      "sha256": "1945c6e2b8af4be275809e82cb81f67ad80e6b6c4b1fcf72419aa70021688272"
     }
   ],
-  "gameVersion": "21.3.3",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.3-r4",
-  "gameSha256": "c1cc8e2407f9fe499b9344f970f6f49fd57385872b8c1a8cba79f7234ccd233c"
+  "gameVersion": "21.3.4",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.4-r1",
+  "gameSha256": "b1f89af9ec6b7d7288ba1b6b79cd963f5d33c889f964ec6987c66f92eac14597"
 }
