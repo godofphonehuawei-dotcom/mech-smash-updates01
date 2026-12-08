@@ -193,11 +193,6 @@
       "sha256": "e4b2a020d89561ff3fbe3706e761fb38298d6716f30175a3ca8066cecb772d5b"
     },
     {
-      "id": "release-v2132",
-      "url": "patches/release-v2132.mjs",
-      "sha256": "5987804cb7ef9273fda04665cd79c63fb542b8e3851c0118d95fa47fedd7e936"
-    },
-    {
       "id": "release-v2133",
       "url": "patches/release-v2133.mjs",
       "sha256": "24b4a37972fa9963cdf22dab7da91074152a9bb0a516ad135d57b89270e2aa87"
