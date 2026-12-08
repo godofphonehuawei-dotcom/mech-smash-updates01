@@ -1,6 +1,6 @@
 {
-  "version": "21.3.9",
-  "releaseNotes": "เวอร์ชัน 21.3.9: แสดงรายละเอียด error",
+  "version": "21.4.0",
+  "releaseNotes": "เวอร์ชัน 21.4.0: เพิ่มแท็บ 🔊🔥 Hyper UTS ในหน้า EVO (โมเดล Hyper Upgraded Titan Speakerman ลำโพง 4 อัน พร้อมฉากท้องฟ้าและเมือง)",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -201,9 +201,14 @@
       "id": "star-summon-showcase-v2134",
       "url": "patches/release-v2134.mjs",
       "sha256": "7ff14c3f2e2b6013b1544663890a6a2968a2eca86fb10e357ddba121ccf323e0"
+    },
+    {
+      "id": "hyper-uts-evo-tab-v2140",
+      "url": "patches/release-v2140.mjs",
+      "sha256": "87d4f03719c4953b2675c04a34531a4a2f4969e34507c27d7ee838ad0ba7d21a"
     }
   ],
-  "gameVersion": "21.3.9",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.9-r1",
-  "gameSha256": "78bfa550a9633293da21a6416889ac67c619f985188c6dd18dbb28d0b3f4c9ec"
+  "gameVersion": "21.4.0",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.4.0-r1",
+  "gameSha256": "95e992300470bfd3bee1d4438ddc00e38aac0aa21f18bfb666867b85ca7055e2"
 }
