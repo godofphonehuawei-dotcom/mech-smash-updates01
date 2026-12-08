@@ -1,6 +1,6 @@
 {
-  "version": "21.7.1",
-  "releaseNotes": "เวอร์ชัน 21.7.1: ตู้อีโวแบบแบนเนอร์ มีปุ่ม > ด้านข้าง",
+  "version": "21.7.2",
+  "releaseNotes": "เวอร์ชัน 21.7.2: โค้ดทดสอบอีโว · ปรับปุ่มกลับล็อบบี้",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -218,7 +218,7 @@
       "sha256": "f8a0c7b355dd924b1342da8e27056431b54f31544070599acae17374ab01098f"
     }
   ],
-  "gameVersion": "21.7.1",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.7.1-r1",
-  "gameSha256": "072a254d24e7bf1b722294656aaa148a51dad28dab2622a518d928c49c384f90"
+  "gameVersion": "21.7.2",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.7.2-r1",
+  "gameSha256": "def5820b523e47a6260e469b06f77b1fe595be3665e2f03b13b769232bf6ec3f"
 }
