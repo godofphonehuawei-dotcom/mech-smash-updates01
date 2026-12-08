@@ -1,6 +1,6 @@
 {
-  "version": "21.3.4",
-  "releaseNotes": "เวอร์ชัน 21.3.4: หน้าตู้สุ่มดาวแบบ 3D ใช้โมเดลหุ่นจริง, View Characters, สลับตัวอย่างตู้ และเพิ่มฉากเปิดกล่อง Astro เดิมพร้อมออร่า/วงแหวนพลังงาน",
+  "version": "21.3.7",
+  "releaseNotes": "เวอร์ชัน 21.3.7: ฉากสุ่ม Astro ใหม่ อัลติ Saw/Toxic และแก้ป้ายเรท",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -200,10 +200,10 @@
     {
       "id": "star-summon-showcase-v2134",
       "url": "patches/release-v2134.mjs",
-      "sha256": "f5c7b6ad966da1f6cb2fc09789d7f1bd17305e4bcc5a7f00fcda24c0d86a85f6"
+      "sha256": "7ff14c3f2e2b6013b1544663890a6a2968a2eca86fb10e357ddba121ccf323e0"
     }
   ],
-  "gameVersion": "21.3.4",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.4-r1",
-  "gameSha256": "1d2e76fb4ffb7b4028c17cd7952bcfb569bcfea987a132fbf4c9629cc521aaca"
+  "gameVersion": "21.3.7",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.7-r1",
+  "gameSha256": "5a6b935db39294ecd494b1414efe5bc407e9e0d301ae99f79bce2527b3d355e6"
 }

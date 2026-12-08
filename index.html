@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="th">
-<!-- MECH SMASH v21.3.4 · ASTRO STAR SUMMON RELEASE --><head>
+<!-- MECH SMASH v21.3.7 · ASTRO STAR SUMMON RELEASE --><head>
 <script>/* online update: manifest.json beside this page when hosted over https; set manifestUrl by hand to override */
-window.MECH_SMASH_UPDATE_CONFIG={manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.4-r1',checkOnStart:true};
+window.MECH_SMASH_UPDATE_CONFIG={manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.7-r1',checkOnStart:true};
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1237,13 +1237,13 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='21.3.4';
+window.MECH_SMASH_APP_VERSION='21.3.7';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='21.3.4';
+ const BASE_VERSION='21.3.7';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
- const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.4-r1',checkOnStart:true};
+ const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.7-r1',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
  const frameHooks=[],hitHooks=[],basicAttackHooks=[];let currentVersion=BASE_VERSION;
  const api={
@@ -4236,6 +4236,16 @@ function crack(S,x,y){const c=S.kc.getContext('2d');c.lineCap='round';for(let k=
 function shatter(S){S.kc.getContext('2d').clearRect(0,0,S.kc.width,S.kc.height);fl(S);for(let i=0;i<48;i++){const s=document.createElement('div'),a=Math.random()*6.28,d=300+Math.random()*500,cl=Math.random();s.className='sh';s.style.cssText+=`left:${(i%8)*12.5}%;top:${((i/8)|0)*16.7}%;width:13%;height:17.5%;background:linear-gradient(135deg,#fff9,#9cf5);border:1px solid #fff;clip-path:polygon(${cl*30}% 0,100% ${cl*40}%,${70+cl*30}% 100%,0 ${70+cl*30}%);transition:transform .9s cubic-bezier(.3,0,.8,1),opacity .9s`;S.v.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+350}px) rotate(${Math.random()*720-360}deg)`;s.style.opacity=0}));setTimeout(()=>s.remove(),1000)}}
 const tapN=(S,n,msg,f)=>new Promise(ok=>{let k=0;S.t.innerHTML='<p class="tp">'+msg+' <b id="agn">0</b>/'+n+'</p>';S.v.onpointerdown=e=>{k++;$g('agn').textContent=k;f&&f(e,k);if(k>=n){S.v.onpointerdown=null;S.t.innerHTML='';ok()}}});
 const typeTo=async(el,ls)=>{let s='';for(const l of ls){for(const ch of l){s+=ch;el.textContent=s;await wait(32)}s+='\n';await wait(280)}};
+/* v21.3.7 : merged Astro summon scenes */
+const gm=(c,o)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
+const rr=(a,b)=>a+Math.random()*(b-a);
+const say=(S,s)=>S.t.innerHTML='<h1 class="warn">'+s+'</h1>';
+async function mxCity(S){const g=new T.Group();for(let i=0;i<18;i++){const h=rr(3,9),m=new T.Mesh(new T.BoxGeometry(1.4,h,1.4),new T.MeshBasicMaterial({color:0x32507a}));m.position.set((i-8.5)*1.8,-9+h/2,-14-rr(0,6));g.add(m)}S.sc.add(g);say(S,'เมืองเตือนภัย');siren();let n=0;await dur(S,3,t=>{while(n<18&&t>n*.14){g.children[(n*7)%18].material.color.setHex(0x0b0f18);n++;snd(120,.1,'square',.07)}if(Math.random()<.3)burst(S,new T.Vector3(rr(-8,8),-6,-8),0x887766,3,6)});S.sc.remove(g);S.t.innerHTML=''}
+function mxHole(S){const h=new T.Group();h.add(new T.Mesh(new T.CircleGeometry(5,48),new T.MeshBasicMaterial({color:0})));[0xff8a2a,0xb36bff,0x35e0ff].forEach((c,i)=>h.add(new T.Mesh(new T.RingGeometry(5+i*1.5,5.8+i*1.8,48,1,0,5.2),gm(c,.8))));h.position.set(0,5,-32);S.sc.add(h);S.fx.push(dt=>h.children.forEach((q,i)=>q.rotation.z-=dt*i*1.3));return h}
+async function mxShadow(S){say(S,'');const g=mdl('astro',20);g.traverse(q=>{if(q.isMesh)q.material=new T.MeshBasicMaterial({color:0x020208})});g.position.set(0,-7,-28);const sun=new T.Mesh(new T.CircleGeometry(11,48),gm(0xffa040,.9));sun.position.set(0,5,-31);const eye=[-.8,.8].map(x=>{const e=new T.Mesh(new T.SphereGeometry(.45,10,8),gm(0xff3b10,1));e.position.set(x,10,-24);e.visible=false;return e});S.sc.add(sun,g,...eye);snd(40,3,'sawtooth',.2,70);await wait(1800);eye.forEach(e=>e.visible=true);fl(S);snd(55,1,'square',.25,30);await wait(1300);S.sc.remove(sun,g,...eye)}
+async function mxDive(S,as){as.scale.setScalar(1);const fire=gm(0xff7a20,.6),f=new T.Mesh(new T.ConeGeometry(2.6,11,18,1,true),fire);f.position.y=9;as.add(f);snd(900,1.4,'sawtooth',.15,60);await dur(S,1.4,t=>{const u=Math.min(1,t/1.4);as.position.y=30*(1-u*u)});as.remove(f);as.position.y=0;fl(S);S.amp=50;grand(S,new T.Vector3(0,.5,-9));burst(S,as.position,0xff9a3a,120,18);
+ say(S,'ประกอบร่างพลัง');for(let i=0;i<6;i++){const p=new T.Vector3(i%2?2:-2,1+i,-8);burst(S,p,i%2?0x35e0ff:0xff8a2a,30,7);ring(S,p,0xffffff,1);snd(200+i*90,.18,'square',.12);S.amp=14;await wait(380)}S.t.innerHTML=''}
+async function mxLaser(S,hole){S.t.innerHTML='';const ls=[-1.5,1.5].map(x=>{const a=new T.Vector3(x,5,-8),b=hole.position,d=b.clone().sub(a),m=new T.Mesh(new T.CylinderGeometry(.35,.35,d.length(),10),gm(x<0?0x35e0ff:0xff8a2a,.9));m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());S.sc.add(m);return m});snd(70,2,'sawtooth',.3,400);await dur(S,2,t=>{S.amp=20+t*10;ls.forEach(m=>m.scale.x=m.scale.z=1+Math.sin(t*50)*.3)});fl(S);burst(S,hole.position,0xffffff,150,22);rays(S,hole.position,0xffd24d,18,4);S.sc.remove(hole,...ls)}
 /* ---------- ฉากเปิดลัคกี้บล็อก ---------- */
 async function openBlocks(res){const S=stage(),n=res.length,asp=innerWidth/innerHeight,cols=n===1?1:asp<1?3:5,rows=Math.ceil(n/cols),th=Math.tan(.3927),dist=Math.max(7,cols*2.7/(2*th*asp)+2.5,rows*2.7/(2*th)+2.5);
  S.cam.position.set(0,0,dist);const bl=res.map((k,i)=>{const m=blockMesh(),r=(i/cols)|0,rc=Math.min(cols,n-r*cols);m.position.set((i%cols-(rc-1)/2)*2.7,((rows-1)/2-r)*2.7,0);m.userData.k=k;S.sc.add(m);return m});
@@ -4244,11 +4254,11 @@ async function openBlocks(res){const S=stage(),n=res.length,asp=innerWidth/inner
  if(ai<0){for(const m of bl){const tx=m.userData.k==='toxic';if(tx){S.amp=12;fl(S);ring(S,m.position,CN.toxic,2.5);snd(90,.25,'sawtooth',.15)}else snd(300,.08,'triangle',.1);burst(S,m.position,CN[m.userData.k],tx?60:26);S.sc.remove(m);await wait(tx?420:n===1?350:110)}fl(S);await wait(350)}
  else{const a=bl[ai];heart(S,6);bars(S);bl.forEach((m,i)=>{if(i!==ai){burst(S,m.position,0xffffff,10);S.sc.remove(m)}});await wait(300);const p0=a.position.clone(),z0=S.cam.position.z;
   await dur(S,1.8,t=>{const k=Math.min(1,t/1.8),e=k*k*(3-2*k);a.position.lerpVectors(p0,new T.Vector3(0,0,0),e);S.cam.position.z=z0+(4.8-z0)*e;a.rotation.z=Math.sin(t*90)*.09*k;S.amp=Math.max(S.amp,4+k*14);a.rotation.y+=.25;a.userData.gl.scale.setScalar(6+k*7)});
-  S.amp=18;vig(S,'#f00');siren();S.t.innerHTML='<h1 class="warn">⚠ WARNING! ⚠</h1>';await wait(1800);S.t.innerHTML='';fl(S);burst(S,a.position,0xffffff,70,14);S.sc.remove(a);
+  await mxCity(S);S.amp=18;vig(S,'#f00');siren();S.t.innerHTML='<h1 class="warn">⚠ WARNING! ⚠</h1>';await wait(1800);S.t.innerHTML='';fl(S);burst(S,a.position,0xffffff,70,14);S.sc.remove(a);
   const shell=new T.Mesh(new T.IcosahedronGeometry(3,1),new T.MeshStandardMaterial({color:0x1a2433,metalness:.9,roughness:.35,emissive:0x0a3a55,emissiveIntensity:.6,flatShading:true}));shell.position.set(0,3,-9);S.sc.add(shell);const shellAura=new T.Group();shell.add(shellAura);[0,1,2].forEach(i=>{const q=new T.Mesh(new T.TorusGeometry(3.25+i*.42,.055,8,72),new T.MeshBasicMaterial({color:[0xff8a2a,0x35e0ff,0xb36bff][i],transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false}));q.rotation.x=Math.PI/2+i*.28;shellAura.add(q)});const shellCore=new T.PointLight(0xff8a2a,3.5,15);shell.add(shellCore);S.fx.push((dt,t)=>{shellAura.rotation.y+=dt*.8;shellAura.rotation.z+=dt*.35;shellCore.intensity=2.4+Math.sin(t*8)*1.1});S.cam.position.set(0,3.2,14);S.cam.lookAt(0,3,0);
   let sh=0;S.fx.push((dt,t)=>{shell.rotation.y+=dt*.5;sh*=.9;shell.position.x=Math.sin(t*80)*sh});
   await tapN(S,25,'แตะหน้าจอรัวๆ ให้จอแตก!',(e,k)=>{crack(S,e.clientX,e.clientY);sh=.5+k*.04;S.amp=5+k*.7;snd(140+k*28,.12,'square',.08);if(k%5===0){fl(S);ring(S,shell.position,0x35e0ff,1+k*.15);snd(55,.4,'sawtooth',.18)}S.v.style.transform=`translate(${(Math.random()-.5)*14}px,${(Math.random()-.5)*14}px)`;setTimeout(()=>S.v.style.transform='',60);shell.material.emissiveIntensity=.6+k*.05});
-  S.amp=40;snd(70,1,'sawtooth',.3,25);shatter(S);ring(S,shell.position,0xffffff,5);await wait(500);
+  S.amp=40;snd(70,1,'sawtooth',.3,25);shatter(S);ring(S,shell.position,0xffffff,5);const hole=mxHole(S);await wait(1500);
   const mk=(k,x)=>{const g=mdl(k,5.5);g.position.set(x,0,-3);S.sc.add(g);return g},sw=mk('saw',-3.4),tx=mk('toxic',3.4),gs=[sw,tx];
   S.fx.push((dt,t)=>gs.forEach(g=>{const u=g.userData.m.userData.upd;if(u)try{u(dt,t)}catch(_){}}));
   await dur(S,2.2,t=>gs.forEach(g=>g.position.z=-3+6*Math.min(1,t/2.2)));S.amp=18;snd(50,.6,'sawtooth',.25,30);ring(S,new T.Vector3(0,-.5,3),0xffffff,4);
@@ -4258,8 +4268,8 @@ async function openBlocks(res){const S=stage(),n=res.length,asp=innerWidth/inner
   await dur(S,2.4,(t,dt)=>{S.amp=Math.max(S.amp,5+t*4);tf-=dt;if(tf<=0){tf=.09;gs.forEach((g,i)=>bolt(S,mz(g),tg,i?CN.toxic:CN.saw,()=>{sh=.35;shell.material.emissiveIntensity=.6+(++hits)*.04}))}});
   await wait(500);fl(S);burst(S,tg,0x35e0ff,90,16);burst(S,tg,0xffffff,40,10);S.sc.remove(shell);grand(S,tg);field(S);
   const as=mdl('astro',7);as.position.set(0,0,-9);as.scale.setScalar(.1);S.sc.add(as);const astroAura=new T.Group();astroAura.position.set(0,3.1,0);as.add(astroAura);[0,1,2].forEach(i=>{const q=new T.Mesh(new T.TorusGeometry(3.2+i*.55,.045,8,80),new T.MeshBasicMaterial({color:[0xff8a2a,0x35e0ff,0xb36bff][i],transparent:true,opacity:.78,blending:T.AdditiveBlending,depthWrite:false}));q.rotation.x=Math.PI/2+i*.34;astroAura.add(q)});const astroLight=new T.PointLight(0xff8a2a,3.2,18);astroLight.position.set(0,3.4,1);as.add(astroLight);S.fx.push((dt,t)=>{const u=as.userData.m.userData.upd;if(u)try{u(dt,t)}catch(_){}astroAura.rotation.y+=dt*.72;astroAura.rotation.z-=dt*.31;astroLight.intensity=2.2+Math.sin(t*5)*1.2;as.rotation.y+=dt*.12;as.position.y=Math.sin(t*2.4)*.12;const B=as.userData.m.userData.B;if(B){if(B.Head)B.Head.rotation.x=Math.sin(t*2)*.05;if(B.Arm_L)B.Arm_L.rotation.z=-.12+Math.sin(t*1.7)*.06;if(B.Arm_R)B.Arm_R.rotation.z=.12-Math.sin(t*1.7)*.06}});
-  await dur(S,1.4,t=>as.scale.setScalar(.1+.9*Math.min(1,t/1.4)));S.t.innerHTML='<pre class="mx" id="agm"></pre>';await typeTo($g('agm'),['> SYSTEM BOOTING…','> ASTRO CORE ONLINE']);
-  S.t.innerHTML=TTL;confetti(S,6);orbit(S,as.position,4);snd(660,.8,'triangle',.15,1320);await wait(4200)}
+  as.visible=false;await mxShadow(S);as.visible=true;await mxDive(S,as);S.t.innerHTML='<pre class="mx" id="agm"></pre>';await typeTo($g('agm'),['> SYSTEM BOOTING…','> ASTRO CORE ONLINE']);
+  await mxLaser(S,hole);S.t.innerHTML=TTL.replace('0.5%',(window.__lastRate||.5)+'%');confetti(S,6);orbit(S,as.position,4);snd(660,.8,'triangle',.15,1320);await wait(4200)}
  S.end()}
 /* ---------- v19.9.9b อลังการ: เอฟเฟกต์ / ดาว 10 ดวง / อัปเกรดในคลัง / ไอเทมโชค ---------- */
 {const e=document.createElement('style');e.textContent='.agb{position:absolute;left:0;right:0;height:0;background:#000;transition:height .8s;z-index:3;pointer-events:none}.agvg{position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 140px 50px var(--vc,#f00);animation:agH .6s infinite alternate}@keyframes agH{from{opacity:.1}to{opacity:.9}}.agT{font-weight:900;font-size:min(9vw,52px);line-height:1.1;background:linear-gradient(90deg,#ff8a2a,#ffe14d,#35e0ff,#b36bff,#ff8a2a);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #f80);animation:agT .9s cubic-bezier(.2,2,.4,1) both,agG 2s linear infinite}@keyframes agT{from{transform:scale(.1) rotate(-8deg);opacity:0}}@keyframes agG{to{background-position:300%}}#agi{width:min(96vw,780px);max-height:40vh;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:6px}.agtab{display:flex;gap:6px}.agtab button{flex:1;padding:6px 8px;font-size:15px}';document.head.appendChild(e)}
@@ -4339,10 +4349,10 @@ const summary=(title,cards,foot)=>new Promise(ok=>{const w=document.createElemen
 const card=(img,c,name,l1,l2)=>'<div class="cdr" style="border-color:'+c+';color:'+c+'">'+(img?'<img src="'+img+'">':'')+'<b>'+name+'</b><br>'+l1+'<br>'+l2+'</div>';
 let busy=0;
 async function pull(n){if(busy)return;const c=n*100;if(G.gems<c){tst('เพรชไม่พอ (ต้องใช้ '+c+')');return}busy=1;G.gems-=c;const res=[],I={saw:{n:0,nw:0,d:0},toxic:{n:0,nw:0,d:0},astro:{n:0,nw:0,d:0}};let rf=0;
- for(let i=0;i<n;i++)res.push(pick());const wasL=G.lk>0;if(wasL)G.lk--;res.forEach(k=>{I[k].n++;if(G.own[k]>0){rf+=RF[k];I[k].d++}else I[k].nw++;G.own[k]++});G.gems+=rf;save();refresh();
+ for(let i=0;i<n;i++)res.push(pick());const wasL=G.lk>0;if(wasL)G.lk--;window.__lastRate=wasL?1:.5;res.forEach(k=>{I[k].n++;if(G.own[k]>0){rf+=RF[k];I[k].d++}else I[k].nw++;G.own[k]++});G.gems+=rf;save();refresh();
  if(wasL)tst('🍀 โชค x2 เหลือ '+G.lk+' ครั้ง');try{await openBlocks(res)}catch(e){console.error(e);document.querySelectorAll('.agv').forEach(x=>x.remove())}
  const r=wasL?{saw:80,toxic:19,astro:1}:rates();await summary('ผลการสุ่ม',['astro','toxic','saw'].filter(k=>I[k].n).map(k=>card(imgM(k),COL[k],NM[k],'เรทออก '+r[k]+'%','×'+I[k].n+(I[k].nw?' · ✨NEW':'')+(I[k].d?' · ซ้ำ '+I[k].d+' (+'+I[k].d*RF[k]+' เพรช)':''))),rf?'ได้เพรชคืนจากตัวซ้ำ +'+rf:'');busy=0}
-async function spull(n){if(busy)return;const c=n*80;if(G.gems<c){tst('เพรชไม่พอ (ต้องใช้ '+c+')');return}busy=1;G.gems-=c;const res=[],I={saw:{n:0,o:0},toxic:{n:0,o:0},astro:{n:0,o:0}};let rf=0;
+async function spull(n){if(busy)return;window.__lastRate=.5;const c=n*80;if(G.gems<c){tst('เพรชไม่พอ (ต้องใช้ '+c+')');return}busy=1;G.gems-=c;const res=[],I={saw:{n:0,o:0},toxic:{n:0,o:0},astro:{n:0,o:0}};let rf=0;
  for(let i=0;i<n;i++)res.push((()=>{const x=Math.random()*100;return x<.5?"astro":x<19.5?"toxic":"saw"})());res.forEach(k=>{I[k].n++;if(G.star[k]+G.sti[k]<MAX[k])G.sti[k]++;else{I[k].o++;rf+=SRF}});G.gems+=rf;save();refresh();
  try{await starAnim(res)}catch(e){console.error(e);document.querySelectorAll('.agv').forEach(x=>x.remove())}
  await summary('ผลสุ่มดาว',KS.filter(k=>I[k].n).map(k=>card(imgS(k),SC[k],k.toUpperCase()+' ★','ดาวสำรอง '+G.sti[k]+' ดวง · ไปกดอัปที่คลัง','ได้ ×'+I[k].n+(I[k].o?' · ดาวเต็ม '+I[k].o+' (+'+I[k].o*SRF+' เพรช)':''))),rf?'ได้เพรชคืนจากดาวเกิน +'+rf:'');busy=0}
@@ -4362,6 +4372,24 @@ if(eb&&ei)eb.addEventListener('click',e=>{const c=String(ei.value||'').trim().to
  if(G.used.includes(c))tst('โค้ดนี้ใช้ไปแล้ว');else{G.used.push(c);G.gems+=CODES[c];save();refresh();tst('ได้เพรช +'+CODES[c].toLocaleString())}ei.value=''},true);
 const o=window.__tp;window.__tp=n=>{if(o)o(n);if(n==='topup'){ent=performance.now();refresh();startSV()}else{if(SVoff)SVoff();if(n==='inv'){ent=performance.now();invRender()}}};
 }catch(e){console.error('[v19.9.9 gacha]',e)}})();
+</script>
+<script>/* v21.3.7 : summon banner */
+(()=>{let tries=0;(function init(){const tp=document.getElementById('tp'),T=window.THREE,M=window.__tpMk;if(!tp||!T||!M||!window.__tpSet){if(++tries<60)setTimeout(init,300);return}
+const st=document.createElement('style');st.textContent='#tpc,#tpk{display:none!important}#bn{width:100%;flex:none;color:#fff}#bnv{display:block;margin:0 0 6px auto;padding:9px 14px;border:2px solid #ddd;border-radius:10px;background:#333a;color:#fff;font-weight:900}#bnf{position:relative;height:300px;border:6px solid #e8b43a;border-radius:14px;overflow:hidden;box-shadow:0 0 24px #ffb13c}#bnf i{position:absolute;inset:-60%;background:repeating-conic-gradient(#7b3cff88 0 4deg,#12062c 9deg 15deg,#1fd8ff66 18deg,#12062c 24deg 31deg);animation:bnS 7s linear infinite}@keyframes bnS{to{transform:rotate(360deg)}}#bnc{position:absolute;inset:0;width:100%;height:100%}#bnn{position:absolute;left:8px;right:48px;bottom:8px;text-align:center;font:900 italic 28px sans-serif;color:#ffd24d;text-shadow:0 0 12px #f40,2px 3px 0 #300}#bng{position:absolute;right:0;top:0;bottom:0;width:40px;border:0;background:#c99a22;color:#fff;font:900 28px sans-serif}#bnm{position:fixed;inset:0;z-index:100100;background:#000d;display:none;align-items:center;justify-content:center;color:#fff}';document.head.appendChild(st);
+const el=document.createElement('div');el.id='bn';el.innerHTML='<button id="bnv">View Characters</button><div id="bnf"><i></i><canvas id="bnc"></canvas><div id="bnn"></div><button id="bng" aria-label="สลับตู้">&gt;</button></div>';tp.insertBefore(el,tp.children[2]);
+const md=document.createElement('div');md.id='bnm';document.body.appendChild(md);md.onclick=()=>md.style.display='none';
+const $=s=>el.querySelector(s),cv=$('#bnc'),r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);sc.add(new T.HemisphereLight(0xdde6ff,0x2a1040,1.3));[[0xffb066,-6,8,8],[0x35dfff,8,5,-4],[0xb36bff,-8,3,-4]].forEach(([c,x,y,z])=>{const l=new T.DirectionalLight(c,1.8);l.position.set(x,y,z);sc.add(l)});
+const m=M.ASTRO();m.updateMatrixWorld(true);let b=new T.Box3().setFromObject(m);const k=7/(b.max.y-b.min.y),hero=new T.Group();m.scale.setScalar(k);m.position.y=-b.min.y*k;hero.add(m);sc.add(hero);
+const stars=new T.Group(),sh=new T.Shape();for(let i=0;i<10;i++){const a=i*Math.PI/5+Math.PI/2,q=i%2?.45:1;sh[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}const sg=new T.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:false});[0x35e0ff,0xff8a2a,0x7dff3a].forEach((c,i)=>{const s=new T.Mesh(sg,new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.6}));s.position.set((i-1)*2.4,i===1?5.4:4.4,0);s.scale.setScalar(i===1?1.5:1);stars.add(s)});sc.add(stars);
+const N=160,a=new Float32Array(N*3);for(let i=0;i<N;i++){a[i*3]=(Math.random()-.5)*14;a[i*3+1]=Math.random()*10;a[i*3+2]=(Math.random()-.5)*6}const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(a,3));sc.add(new T.Points(pg,new T.PointsMaterial({color:0xcfe8ff,size:.11,blending:T.AdditiveBlending})));
+$('#bng').onclick=()=>window.__tpSet(window.__tpPg?0:1);
+$('#bnv').onclick=()=>{const star=window.__tpPg,g=window.ASTRO_GACHA.get(),R=!star&&g.lk>0?[1,19,80]:[.5,19,80.5];md.innerHTML='<div style="padding:20px;border:3px solid #e8b43a;border-radius:16px;background:#151b35;line-height:2.4"><b>'+(star?'ตู้สุ่มดาว':'ตู้ Titan')+'</b>'+['Astro','Toxic','Saw'].map((n,i)=>'<div>'+n+(star?' ★':' Titan Cameraman')+' — '+R[i]+'%</div>').join('')+'<small>แตะเพื่อปิด</small></div>';md.style.display='flex'};
+(function loop(now){requestAnimationFrame(loop);if(!cv.offsetParent||!cv.clientWidth)return;const t=now/1000,w=cv.clientWidth,h=cv.clientHeight,star=!!window.__tpPg;r.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,4.6,12);cam.lookAt(0,4.7,0);cam.updateProjectionMatrix();
+ hero.visible=!star;stars.visible=star;$('#bnn').textContent=star?'★ STAR SUMMON ★':'ASTRO TITAN';
+ const u=m.userData.upd;if(u)try{u(.016,t)}catch(_){}const B=m.userData.B||{};if(B.Arm_R)B.Arm_R.rotation.x=-1.35;if(B.Arm_L){B.Arm_L.rotation.x=.7;B.Arm_L.rotation.z=-.35}if(B.Head)B.Head.rotation.x=.18;
+ hero.rotation.set(.08,-.45+Math.sin(t*.8)*.08,-.1);hero.position.y=Math.sin(t*1.6)*.12;stars.children.forEach((s,i)=>s.rotation.y=t*1.5+i);
+ for(let i=0;i<N;i++){a[i*3+1]+=.04;if(a[i*3+1]>10)a[i*3+1]=0}pg.attributes.position.needsUpdate=true;r.render(sc,cam)})(0)})()})();
 </script>
 </body></html>
 
@@ -4908,7 +4936,60 @@ function astro2Scene(ctx){const{sc,cam,hemi}=ctx;hemi.intensity=.6;const m=mdl('
   else if(t<5.8){SKY.visible=false;st.visible=true;orbM.visible=false;m.visible=t<4;ea.visible=true;const u=ease(cl(t,3.6,5.8));cam.position.set(0,6+u*10,14+u*60);cam.lookAt(0,-6,-60);ea.rotation.y+=dt*.4;ctx.cap(u>.5?'EARTH':'')}
   else if(t<7.4){if(ph<2){ph=2;ctx.fl(1)}ctx.cap('');const u=cl(t,5.8,7.4);ea.scale.setScalar(1+u*.5);ea.material.emissive.setHex(0x6ad8ff);ea.material.emissiveIntensity=u*2;wave.visible=true;wave.position.copy(ea.position);wave.scale.setScalar(8+u*70);wave.material.opacity=.7*(1-u*.4);if(u>.35)ea.visible=false;ctx.sk=.8*(1-u);ctx.fl(Math.max(0,1-(t-5.8)*2.4))}
   else{const u=cl(t,7.4,9.4);wave.position.copy(ea.position);wave.scale.setScalar(70+u*600);wave.material.opacity=.5;ctx.fl(u*.9);st.scale.setScalar(1+u*3);ctx.cap('UNIVERSE BLAST')}}}
-const SCENES={saw:{fn:sawScene,dur:8.6,col:'#35e0ff'},toxic:{fn:toxicScene,dur:9.2,col:'#7dff3a'},astro1:{fn:astro1Scene,dur:6,col:'#ff8a2a'},astro2:{fn:astro2Scene,dur:9.4,col:'#35e8ff'}};
+/* v21.3.7 : Astro ultimates, 30s */
+const warp=(K,t)=>{for(let i=1;i<K.length;i++)if(t<=K[i][0]){const[a,x]=K[i-1],[b,y]=K[i];return x+(y-x)*(t-a)/(b-a)}return K[K.length-1][1]};
+let EAC;function tone(f,d,v,type,f2){try{EAC=EAC||new(window.AudioContext||window.webkitAudioContext)();EAC.resume();const t=EAC.currentTime,o=EAC.createOscillator(),g=EAC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(EAC.destination);o.start();o.stop(t+d)}catch(e){}}
+const bell=()=>[110,220,277,415].forEach((f,i)=>tone(f,3,.14/(i+1)));
+const boom=()=>{tone(70,1.8,.3,'sawtooth',22);tone(45,2.2,.35,'sine',20)};
+function runes(sc){const g=new T.Group();[[6,0xffb347],[8.5,0x35e8ff],[11,0xb36bff]].forEach(([R0,c],i)=>{const q=new T.Group();q.add(new T.Mesh(new T.TorusGeometry(R0,.09,8,90),bmat(c,.85)),new T.Mesh(new T.TorusGeometry(R0-.7,.04,6,90),bmat(c,.6)));for(let j=0;j<16+i*8;j++){const a=j/(16+i*8)*6.283,m=new T.Mesh(new T.BoxGeometry(.18,j%3?.45:.9,.05),bmat(c,.9));m.position.set(Math.cos(a)*(R0-.35),Math.sin(a)*(R0-.35),0);m.rotation.z=a+(j%2?1.57:.6);q.add(m)}g.add(q)});g.visible=false;sc.add(g);return g}
+const spin=(g,dt,s)=>{g.children.forEach((q,i)=>q.rotation.z+=dt*(i%2?-1:1)*(.4+i*.2));g.scale.setScalar(s)};
+function eclipse(sc){const g=new T.Group();g.add(new T.Mesh(new T.CircleGeometry(9,48),new T.MeshBasicMaterial({color:0})));for(let i=0;i<3;i++){const r=new T.Mesh(new T.RingGeometry(9+i*1.2,9.6+i*2,64),bmat(0xff9a3a,.8-i*.25));r.position.z=-.1-i*.1;g.add(r)}g.position.set(0,26,-75);sc.add(g);return g}
+function pillars(sc,c){return[...Array(7)].map((_,i)=>{const m=new T.Mesh(new T.CylinderGeometry(.5,1.1,80,12,1,true),bmat(c,.5)),a=i/7*6.283;m.position.set(Math.cos(a)*14,40,-14+Math.sin(a)*14);m.visible=false;sc.add(m);return m})}
+function astro1Epic(ctx){const{sc,cam}=ctx,base=astro1Scene(ctx),K=[[0,0],[5,0],[11,1.59],[15,1.599],[21,3.6],[28,5.6],[30,6]];
+ const ru=runes(sc),ec=eclipse(sc),pl=pillars(sc,0xffd36a);ru.position.set(0,6,-4);
+ const N=500,a=new Float32Array(N*3);for(let i=0;i<N;i++){a[i*3]=R(-30,30);a[i*3+1]=R(0,30);a[i*3+2]=R(-40,14)}const gm=new T.BufferGeometry();gm.setAttribute('position',new T.BufferAttribute(a,3));const rain=new T.Points(gm,new T.PointsMaterial({color:0xaacfff,size:.16}));sc.add(rain);
+ let prev=0,n=0;const cue=[[.1,bell],[1.8,bell],[3.5,bell],[11,bell],[15,boom],[21,boom],[26,boom],[28,bell]];
+ return(t,dt)=>{const o=warp(K,t),od=Math.max(0,o-prev);prev=o;base(o,od);while(n<cue.length&&t>=cue[n][0])cue[n++][1]();
+  const frozen=t>11&&t<15.5;if(!frozen&&t<26){for(let i=0;i<N;i++){a[i*3+1]-=dt*28;if(a[i*3+1]<0)a[i*3+1]=30}gm.attributes.position.needsUpdate=true}rain.visible=t<26;
+  ec.visible=t<21;ec.rotation.z+=dt*.2;
+  if(t<5){const u=t/5;cam.position.set(0,1+u,16-u*4);cam.lookAt(0,22-u*19,-20+u*20);if(Math.random()<.05){cbolt(ctx,R(-20,20),R(-40,-20),0xbfd8ff);ctx.fl(.35)}else ctx.fl(0);ctx.cap(t>1.8?'วันพิพากษาเมืองเหล็ก':'')}
+  ru.visible=t>11&&t<21;if(ru.visible)spin(ru,dt,Math.min(1,(t-11)/2));
+  if(frozen){ctx.sk=.05+(t-11)*.04;ctx.cap('ผนึกสามชั้น ปลดปล่อย')}
+  if(t>15&&t<15.4)ctx.fl((15.4-t)*2);
+  pl.forEach((m,i)=>{m.visible=t>25+i*.25;m.scale.x=m.scale.z=1+Math.sin(t*9+i)*.2});
+  if(t>27)ctx.cap('ASTRO · คำพิพากษาสิ้นสุด')}}
+function astro2Epic(ctx){const{sc,cam}=ctx,base=astro2Scene(ctx),K=[[0,0],[5,0],[8,1.6],[15,2.8],[17,2.8],[19,3.5],[22,5.8],[25,7.4],[30,9.4]];
+ const ru=runes(sc),ec=eclipse(sc),pl=pillars(sc,0x9b6bff);
+ const met=[...Array(24)].map(()=>{const m=new T.Mesh(new T.ConeGeometry(.5,6,8),bmat(0xff8a3a,.85));m.position.set(R(-35,35),R(15,60),R(-60,-10));m.rotation.z=2.6;m.visible=false;sc.add(m);return m});
+ const hero=mdl('astro',7);hero.visible=false;sc.add(hero);
+ let prev=0,n=0;const cue=[[.1,bell],[4,bell],[8,boom],[13,boom],[14,boom],[19,bell],[22,boom],[26,bell],[28.5,boom]];
+ return(t,dt)=>{const o=warp(K,t),od=Math.max(0,o-prev);prev=o;base(o,od);while(n<cue.length&&t>=cue[n][0])cue[n++][1]();
+  ec.visible=t<19;ec.rotation.z+=dt*.15;
+  if(t<5){const u=t/5;cam.position.set(0,1.5,18-u*5);cam.lookAt(0,24-u*20,-60+u*60);ctx.cap(t>1.5?'พิธีดับจักรวาล':'')}
+  ru.visible=(t>4&&t<17)||t>25.5;
+  if(ru.visible&&t<17){ru.position.set(0,9,-6);spin(ru,dt,t<15?Math.min(1.2,(t-4)/3):Math.max(.05,1.2-(t-15)*.6))}
+  met.forEach(m=>{m.visible=t>8&&t<15;if(m.visible){m.position.x-=dt*14;m.position.y-=dt*24;if(m.position.y<0){sparksAt(ctx,m.position,5,0xff8a3a);m.position.set(R(-20,45),R(35,60),R(-60,-10))}}});
+  pl.forEach(m=>{m.visible=t>8&&t<15;m.rotation.y+=dt*3});
+  if(t>15&&t<17){ctx.sk=0;ctx.cap('…')}
+  if(t>25.5){const u=Math.min(1,(t-25.5)/3);hero.visible=true;hero.position.copy(cam.position);hero.position.z-=26-u*5;hero.position.y-=4;hero.rotation.y=Math.PI*(1-ease(u));ru.position.copy(hero.position);ru.position.y+=4;ru.position.z-=3;spin(ru,dt,u*.9);upd0(hero,t,dt,t<28.5?'idle':'core');
+   ctx.fl(t>28.5?Math.max(0,1-(t-28.5)*1.2):0);ctx.cap(t>27.5?'UNIVERSE BLAST':'')}}}
+/* v21.3.7 : orbital strikes + shockwaves */
+const moreFx=(base,times,col)=>ctx=>{const up=base(ctx),{sc}=ctx,live=[];let n=0;
+ const hit=()=>{for(let i=0;i<5;i++){const x=R(-22,22),z=R(-45,-6),b=new T.Mesh(new T.CylinderGeometry(.7,.7,90,10,1,true),bmat(i%2?col:0xffffff,.8));b.position.set(x,45,z);const w=new T.Mesh(new T.RingGeometry(.8,1,40),bmat(col,.9));w.rotation.x=-Math.PI/2;w.position.set(x,.3,z);sc.add(b,w);live.push({b,w,l:0});sparksAt(ctx,V3(x,1,z),14,col)}ctx.sk=.6;boom()};
+ return(t,dt)=>{up(t,dt);while(n<times.length&&t>=times[n]){n++;hit()}
+  for(let i=live.length-1;i>=0;i--){const q=live[i];q.l+=dt;q.b.scale.x=q.b.scale.z=Math.max(.01,1-q.l);q.w.scale.setScalar(1+q.l*18);q.b.material.opacity=q.w.material.opacity=Math.max(0,1-q.l);if(q.l>=1){sc.remove(q.b,q.w);live.splice(i,1)}}}};
+/* v21.3.7 : Saw / Toxic ultimates */
+function sawEpic(ctx){const base=sawScene(ctx),{sc}=ctx,K=[[0,0],[3,3],[4.5,3.8],[10,5.8],[12.5,7],[15,8.6]];let prev=0,half=null,l=0;
+ return(t,dt)=>{const o=warp(K,t),od=Math.max(0,o-prev);prev=o;base(o,od);
+  if(o>3.8&&o<5.8){sparksAt(ctx,V3(R(-1,1),R(3,6),-15),8,0xffb040);ctx.cap('เลื่อยผ่าเกราะ')}
+  if(o>6.6&&!half){half=[-1,1].map(s=>{const m=new T.Mesh(new T.BoxGeometry(2.5,7,3),new T.MeshStandardMaterial({color:0x3a2a30,emissive:0x35e0ff,emissiveIntensity:.5}));m.position.set(0,3.5,-20+s*1.4);sc.add(m);return{m,s}});boom()}
+  if(half){l+=dt;half.forEach(({m,s})=>{m.position.z=-20+s*(1.4+l*3);m.rotation.x=s*Math.min(1.5,l*l);m.position.y=Math.max(1.3,3.5-l*l)});if(t>12.5)ctx.cap('ผ่าเมือง')}}}
+function toxicEpic(ctx){const base=toxicScene(ctx),{sc}=ctx,K=[[0,0],[5.7,5.7],[7,6.5],[11,7.6],[13,8.5],[16,9.2]];let prev=0,cloud=null,l=0,next=7;
+ return(t,dt)=>{const o=warp(K,t),od=Math.max(0,o-prev);prev=o;base(o,od);
+  if(t>next&&t<11){next+=.35;sparksAt(ctx,V3(R(-3,3),R(2,8),-27),30,0x7dff3a);ctx.sk=.5;tone(90,.2,.25,'square',40);ctx.cap('คอมโบพิษ')}
+  if(t>13&&!cloud){cloud=new T.Group();[[0,0,5],[-4,9,4],[4,9,4],[0,11,6],[0,4,2.5]].forEach(([x,y,r])=>{const m=new T.Mesh(new T.SphereGeometry(r,18,14),bmat(0x6dff2a,.75));m.position.set(x,y,0);cloud.add(m)});cloud.position.set(0,6,-100);sc.add(cloud);ctx.fl(1);boom()}
+  if(cloud){l+=dt;cloud.scale.setScalar(.2+Math.min(1.3,l));ctx.fl(Math.max(0,1-l*2));ctx.cap('ส่ง G-MAN ออกนอกโลก')}}}
+const SCENES={saw:{fn:moreFx(sawEpic,[10.5,12],0x35e0ff),dur:15,col:'#35e0ff'},toxic:{fn:moreFx(toxicEpic,[11,13],0x7dff3a),dur:16,col:'#7dff3a'},astro1:{fn:moreFx(astro1Epic,[16,19,23,26.5],0xff8a2a),dur:30,col:'#ff8a2a'},astro2:{fn:moreFx(astro2Epic,[9,12,14,28.6],0x35e8ff),dur:30,col:'#35e8ff'}};
 /* ===== หลังจบฉากหนัง กลับเข้าเกม ===== */
 function afterCinema(k){const x=P.x,z=P.z;P.inv=Math.max(P.inv,1.4);try{const c=({saw:0x35e0ff,toxic:0x7dff3a,astro1:0xb0d8ff,astro2:0x35e8ff})[k]||0x35e8ff;storm(x,z,c,k==='astro2'?30:20,28,1.6);skyBurst(x,z,c);veins(x,z,c);dome(x,z,c,40,.9);dome(x,z,0xffffff,24,.6);shake=3}catch(e){}
  if(k==='saw'){boomAll(0x35e0ff,BAL.saw.u1,0)}
