@@ -210,12 +210,12 @@
     {
       "id": "hyper-uts-playable-v2150",
       "url": "patches/release-v2150.mjs",
-      "sha256": "7b7cf14072b2dd3babe9d5c7f9eff88314dcaa4e7a7a1aad466f8ad553204f7f"
+      "sha256": "0365945de63f99ff7917d9b9da5ddb21412d4a1084fb316c3c3d57c3c5833f1e"
     },
     {
       "id": "release-v2170",
       "url": "patches/release-v2170.mjs",
-      "sha256": "42f27b8c7e5e35be85f4243241a887b971b7dd4d471db69283fd95e246e61631"
+      "sha256": "f8a0c7b355dd924b1342da8e27056431b54f31544070599acae17374ab01098f"
     }
   ],
   "gameVersion": "21.7.0",
