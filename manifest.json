@@ -1,6 +1,6 @@
 {
-  "version": "21.3.7",
-  "releaseNotes": "เวอร์ชัน 21.3.7: ฉากสุ่ม Astro ใหม่ อัลติ Saw/Toxic และแก้ป้ายเรท",
+  "version": "21.3.8",
+  "releaseNotes": "เวอร์ชัน 21.3.8: แก้หุ่นหันหลังให้ศัตรูในฉากอัลติ",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -203,7 +203,7 @@
       "sha256": "7ff14c3f2e2b6013b1544663890a6a2968a2eca86fb10e357ddba121ccf323e0"
     }
   ],
-  "gameVersion": "21.3.7",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.7-r1",
-  "gameSha256": "5a6b935db39294ecd494b1414efe5bc407e9e0d301ae99f79bce2527b3d355e6"
+  "gameVersion": "21.3.8",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.8-r1",
+  "gameSha256": "38d262a3d6ed20041aeba23d9e054239d846cfc25fe66e0219964e1387efddf7"
 }
