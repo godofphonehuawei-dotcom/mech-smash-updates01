@@ -1,7 +1,7 @@
 export default async function(api){
 'use strict';
 if(window.__MS_FULL_UPDATER__)return;window.__MS_FULL_UPDATER__=true;
-const MANIFEST='https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json',DB='mech-smash-update-cache',STORE='patches',ID='full-game-html';
+const MANIFEST='https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.1-r2',DB='mech-smash-update-cache',STORE='patches',ID='full-game-html';
 const cmp=(a,b)=>{const x=String(a||'0').match(/\d+/g)||['0'],y=String(b||'0').match(/\d+/g)||['0'];for(let i=0;i<Math.max(x.length,y.length);i++){const d=(+(x[i]||0))-(+(y[i]||0));if(d)return d}return 0};
 const open=()=>new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const get=async id=>{const d=await open();return new Promise((ok,no)=>{const r=d.transaction(STORE).objectStore(STORE).get(id);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error)})};
