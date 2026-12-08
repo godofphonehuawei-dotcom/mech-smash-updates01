@@ -65,7 +65,7 @@
     {
       "id": "full-game-updater-v1",
       "url": "full-game-updater.mjs",
-      "sha256": "8dbe6c49375800be79725b9abd2ace276b82eec720fea94a2374ee3061181d75"
+      "sha256": "899647e78b9e0ff3457584c34de0b4d9ec86368b2e66564f183e177ac161188c"
     },
     {
       "id": "release-v1961",
@@ -194,6 +194,6 @@
     }
   ],
   "gameVersion": "21.3.2",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.1-r2",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.3.2-r3",
   "gameSha256": "771aceb15ba4056234c6b4bd13a3765b55242bc970ee6025e647289bbd1d3dd1"
 }
