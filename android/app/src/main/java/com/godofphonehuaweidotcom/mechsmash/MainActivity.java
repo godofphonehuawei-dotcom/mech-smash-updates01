@@ -22,8 +22,8 @@ import java.security.MessageDigest;
 
 public class MainActivity extends Activity {
     private static final String BASE_URL = "https://godofphonehuawei-dotcom.github.io/mech-smash-updates01/";
-    private static final String MANIFEST_URL = "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.3-r4";
-    private static final String ASSET_VERSION = "21.3.3";
+    private static final String MANIFEST_URL = "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.3.4-r1";
+    private static final String ASSET_VERSION = "21.3.4";
     private WebView webView;
     private TextView status;
     private Button updateButton;
