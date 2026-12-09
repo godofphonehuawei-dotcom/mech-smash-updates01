@@ -1,6 +1,6 @@
 {
-  "version": "21.7.3",
-  "releaseNotes": "เวอร์ชัน 21.7.3: Hyper UTS ลอยเจ็ทแพ็คตอนเคลื่อนที่ · อัลติ 1 ตึกถล่ม หายตัว ระเบิดพลัง บินขึ้น",
+  "version": "21.7.4",
+  "releaseNotes": "เวอร์ชัน 21.7.4: อัลติ 1 Hyper UTS ตึกล้มถล่มทับตัว ซากตึกกองทับมิด แล้วพลังระเบิดออกมาพร้อมซากกระเด็นทุกทิศ",
   "patches": [
     {
       "id": "combat-juice-v2",
@@ -220,10 +220,15 @@
     {
       "id": "release-v2173",
       "url": "patches/release-v2173.mjs",
-      "sha256": "5acb3e436141ee50f4e4e4fa4b99ae00b1293d7b59382d29e83942c41283ff7d"
+      "sha256": "2b22346d32b7e76e0fc9f67d4bb23ece80ca8287978085a23b9fcea561fa2579"
+    },
+    {
+      "id": "release-v2174",
+      "url": "patches/release-v2174.mjs",
+      "sha256": "aaf75e3a2409c50840c11d2b8080db9cad02d9bd7714f9a7a67f6a6a20470aad"
     }
   ],
-  "gameVersion": "21.7.3",
-  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.7.3-r1",
-  "gameSha256": "6da5968f4b9436822a93e511c9378489fbe1c9df94afb4e558bd3401fd17434e"
+  "gameVersion": "21.7.4",
+  "gameUrl": "https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/index.html?v=21.7.4-r1",
+  "gameSha256": "2e7b3f5d0149ee0b0a8b85abf93929fb4e69aebeec75740e4167f746bac3dd2a"
 }
