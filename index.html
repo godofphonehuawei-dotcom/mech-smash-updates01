@@ -1239,11 +1239,11 @@ let fa=0,fn=0,fl=0;function hk(now,dt){const rd=Math.min(.1,(now-(fl||now))/1000
 // Do not force-pause the match: that can leave the game stuck before the first wave.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});
 
-window.MECH_SMASH_APP_VERSION='21.7.4';
+window.MECH_SMASH_APP_VERSION='21.7.5';
 // ===== MECH SMASH ONLINE INCREMENTAL UPDATER =====
 (()=>{
  'use strict';
- const BASE_VERSION='21.7.4';
+ const BASE_VERSION='21.7.5';
  // Set this to the HTTPS URL of the hosted manifest.json when publishing the game.
  const CONFIG=window.MECH_SMASH_UPDATE_CONFIG||{manifestUrl:'https://raw.githubusercontent.com/godofphonehuawei-dotcom/mech-smash-updates01/main/manifest.json?v=21.4.0-r1',checkOnStart:true};
  const DB_NAME='mech-smash-update-cache',DB_VERSION=1,STORE='patches';
@@ -5566,6 +5566,8 @@ const hSc1=ctx=>{const{sc,cam}=ctx,F=hFl(ctx);
  const rb=[];for(let i=0;i<140;i++){const r=Math.pow(Math.random(),.8)*5.4,a=R(0,6.283),hh=Math.max(.8,9*(1-r/6)),m=new T.Mesh(new T.BoxGeometry(R(1,3.2),R(.8,2.4),R(1,3.2)),new T.MeshStandardMaterial({color:0x2a2630,roughness:.9,emissive:0x220808}));m.userData={tx:Math.cos(a)*r,tz:Math.sin(a)*r,ty:R(.5,hh),t0:16.6+R(0,1.8),y0:R(34,70),rs:V3(R(-3,3),R(-3,3),R(0,0)),bv:null,hit:0};m.visible=false;m.rotation.set(R(0,3),R(0,3),R(0,3));sc.add(m);rb.push(m)}
  const gl=new T.Mesh(hBallG,bmat(0xff3a20,.4));gl.visible=false;sc.add(gl);
  const puff=(x,z,mx)=>{const m=new T.Mesh(hBallG,bmat(0x7a5238,.7));m.position.set(x,.8,z);m.scale.setScalar(.1);sc.add(m);exp.push({m,t0:T0,mx,life:3,flat:true})};
+ const cks=[],ckM=new T.MeshStandardMaterial({color:0x2a2630,roughness:.9,emissive:0x2a0c06});
+ const hKill=q=>{const a=Math.atan2(q.z0,q.x0);for(let i=0;i<8;i++){const s=R(0,q.h*.9),sz=R(1,3.4),m=new T.Mesh(new T.BoxGeometry(sz,sz*R(.5,1),sz*R(.7,1.2)),ckM);m.position.set(q.x0+q.dx*s,R(1,5),q.z0+q.dz*s);m.rotation.set(R(0,3),R(0,3),R(0,3));sc.add(m);const sp=R(8,30);cks.push({m,v:V3(Math.cos(a)*sp+R(-5,5),R(8,28),Math.sin(a)*sp+R(-5,5)),h:sz*.45,r:V3(R(-5,5),R(-5,5),R(-5,5))})}boom(q.x0,R(2,6),q.z0,R(10,16),R(1.2,1.8));puff(q.x0,q.z0,R(18,30));ctx.sk=Math.max(ctx.sk,.45);if(Math.random()<.4)F.hit(.5)};
  return(t,dt)=>{T0=t;F.step(dt);M.W.updateMatrixWorld(true);
   const p0=t<4,p1=t>=4&&t<9,p2=t>=9&&t<16,p3=t>=16;
   st.power=p0?.6+.1*t/4:p1?.8+.5*cl(t,4,9):p2?1.6:t<tB?1.6-.9*cl(t,16,19.8):2.6;
@@ -5608,7 +5610,7 @@ const hSc1=ctx=>{const{sc,cam}=ctx,F=hFl(ctx);
   for(let i=exp.length-1;i>=0;i--){const e=exp[i],a=(t-e.t0)/e.life;if(a>=1){sc.remove(e.m);exp.splice(i,1);continue}const s=Math.max(.1,e.mx*Math.min(1,a*3.2));e.m.scale.set(s,e.flat?s*.45:s,s);e.m.material.opacity=.85*(1-a*a);e.m.position.y+=dt*(e.flat?.3:1.2)}
   /* ตึกล้มทับตัว Hyper UTS + ซากตึกกองทับ */
   if(t>=16){for(const q of bl){
-   if(bur){if(q.bv){q.bv.y-=24*dt;q.b.position.addScaledVector(q.bv,dt);q.b.rotateOnWorldAxis(hAx.set(q.dz,0,-q.dx),dt*q.sp);if(q.b.position.y<3){q.b.position.y=3;q.bv.set(0,0,0)}}continue}
+   if(bur){if(!q.dead&&t>=q.td){q.dead=1;q.b.visible=false;hKill(q)}continue}
    const u=cl((t-q.t0)/q.dur,0,1);
    if(u>0){if(!q.p){q.p=1;puff(q.x0,q.z0,R(12,20))}const th=1.5*Math.pow(u,2.2);q.b.quaternion.setFromAxisAngle(hAx.set(q.dz,0,-q.dx),th);q.b.position.set(q.x0,3*Math.sin(th),q.z0).add(hUp.set(0,q.h/2,0).applyQuaternion(q.b.quaternion));if(u>=1&&!q.p2){q.p2=1;puff(q.x0+q.dx*q.h*.6,q.z0+q.dz*q.h*.6,R(14,24));ctx.sk=Math.max(ctx.sk,.55);F.hit(.4)}}}
    for(const m of rb){const u=m.userData;
@@ -5632,9 +5634,10 @@ const hSc1=ctx=>{const{sc,cam}=ctx,F=hFl(ctx);
    const bb=new T.Mesh(hBallG,bmat(0xffffff,.95));bb.position.set(0,3.3,0);add(bb,26,1.1,'b');
    for(const m of deb){const u=m.userData,a=Math.atan2(m.position.z+4,m.position.x);u.bv=V3(Math.cos(a)*R(8,26),R(12,28),Math.sin(a)*R(8,26))}
    for(const m of rb){const u=m.userData,a=Math.atan2(u.tz,u.tx);u.bv=V3(Math.cos(a)*R(10,30),R(14,34),Math.sin(a)*R(10,30))}
-   for(const q of bl){q.bv=V3(-q.dx*R(6,18),R(8,20),-q.dz*R(6,18));q.sp=R(-1.5,1.5)}}
+   for(const q of bl){q.td=tB+Math.hypot(q.x0,q.z0)/70+R(0,.15);q.dead=0}}
   if(t>=tB+.4&&t<tB+5.5){lr-=dt;if(lr<=0){lr=.45;const w=t-tB,m=new T.Mesh(hRingG,bmat(0xffb060,.8));m.position.set(0,3*w+2.2*w*w,0);m.rotation.x=Math.PI/2;sc.add(m);bx.push({m,t0:t,mx:9,life:1.2,k:'t'})}}
   for(let i=bx.length-1;i>=0;i--){const q=bx[i],a=(t-q.t0)/q.life;if(a>=1){sc.remove(q.m);bx.splice(i,1);continue}if(q.k==='b')q.m.scale.setScalar(q.mx*Math.min(1,a*3));else if(q.k==='p')q.m.scale.x=q.m.scale.z=1+a*1.4;else q.m.scale.setScalar(1+a*q.mx);q.m.material.opacity=.95*(1-a)*(q.k==='b'?1-a:1)}
+  for(const c of cks){if(c.v){c.v.y-=24*dt;c.m.position.addScaledVector(c.v,dt);c.m.rotation.x+=c.r.x*dt;c.m.rotation.z+=c.r.z*dt;if(c.m.position.y<c.h){c.m.position.y=c.h;c.v=null}}}
   if(t>=9)for(const m of emb){m.visible=true;m.position.y+=m.userData.v*dt;if(m.position.y>25)m.position.y=0}}};
 
 /* ULT 2 : RESONANT GENESIS (25 วินาที) */
