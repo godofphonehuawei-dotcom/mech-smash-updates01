@@ -216,11 +216,6 @@
       "id": "release-v2170",
       "url": "patches/release-v2170.mjs",
       "sha256": "f8a0c7b355dd924b1342da8e27056431b54f31544070599acae17374ab01098f"
-    },
-    {
-      "id": "release-v2174",
-      "url": "patches/release-v2174.mjs",
-      "sha256": "aaf75e3a2409c50840c11d2b8080db9cad02d9bd7714f9a7a67f6a6a20470aad"
     }
   ],
   "gameVersion": "21.7.4",
